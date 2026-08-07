@@ -558,7 +558,7 @@ const MerchantOnboarding = () => {
                             </div>
 
                             {/* Checklist */}
-                           <div
+                            <div
                                 className="
                                             bg-gradient-to-br
                                             from-pink-500
@@ -578,42 +578,42 @@ const MerchantOnboarding = () => {
                                                 p-8
                                                 "
                                 >
-                                <h2 className="text-3xl font-semibold text-[#093A66] mb-4">
-                                    Next Steps: Document Checklist
-                                </h2>
+                                    <h2 className="text-3xl font-semibold text-[#093A66] mb-4">
+                                        Next Steps: Document Checklist
+                                    </h2>
 
-                                <p className="text-gray-600 mb-8">
-                                    To complete your verification, please ensure you have the following documents ready for the next step:
-                                </p>
+                                    <p className="text-gray-600 mb-8">
+                                        To complete your verification, please ensure you have the following documents ready for the next step:
+                                    </p>
 
-                                {[
-                                    {
-                                        title: "Proof of Business Registration",
-                                        description: "Articles of Incorporation or Business License",
-                                    },
-                                    {
-                                        title: "Bank Statement",
-                                        description: "Official statement from the last 3 months",
-                                    },
-                                    {
-                                        title: "Identity Verification",
-                                        description: "Government-issued ID of the primary business owner",
-                                    },
-                                ].map((item) => (
-                                    <div key={item.title} className="flex gap-4 mb-5">
-                                        <CheckCircle className="text-pink-600 w-6 h-6 mt-1 flex-shrink-0" />
+                                    {[
+                                        {
+                                            title: "Proof of Business Registration",
+                                            description: "Articles of Incorporation or Business License",
+                                        },
+                                        {
+                                            title: "Bank Statement",
+                                            description: "Official statement from the last 3 months",
+                                        },
+                                        {
+                                            title: "Identity Verification",
+                                            description: "Government-issued ID of the primary business owner",
+                                        },
+                                    ].map((item) => (
+                                        <div key={item.title} className="flex gap-4 mb-5">
+                                            <CheckCircle className="text-pink-600 w-6 h-6 mt-1 flex-shrink-0" />
 
-                                        <div>
-                                            <p className="font-semibold text-[#093A66]">
-                                                {item.title}
-                                            </p>
-                                            <p className="text-sm text-gray-500">
-                                                {item.description}
-                                            </p>
+                                            <div>
+                                                <p className="font-semibold text-[#093A66]">
+                                                    {item.title}
+                                                </p>
+                                                <p className="text-sm text-gray-500">
+                                                    {item.description}
+                                                </p>
+                                            </div>
                                         </div>
-                                    </div>
-                                ))}
-                            </div>
+                                    ))}
+                                </div>
                             </div>
 
 
@@ -665,7 +665,9 @@ const MerchantOnboarding = () => {
                             )}
 
                             {verificationStep === 4 && (
-                                <FinalReviewSubmit onEdit={handleEditSection} />
+                                <FinalReviewSubmit onEdit={handleEditSection}
+                                    onComplete={() => setActiveTab("security")}
+                                />
                             )}
                         </>
                     )}

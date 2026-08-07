@@ -8,14 +8,14 @@ import {
   FaRocket,
 } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
-  // {
-  //   name: "Free Trial",
-  //   price: "14 Days Free",
-  //   features: [
-  //     "Full Growth Plan Features",
-  //     "No Credit Card Required",
-  //   ],
-  // },
+// {
+//   name: "Free Trial",
+//   price: "14 Days Free",
+//   features: [
+//     "Full Growth Plan Features",
+//     "No Credit Card Required",
+//   ],
+// },
 const plans = [
 
   {
@@ -111,171 +111,302 @@ const freeTrialFeatures = [
 ];
 const Membership = () => {
   const navigate = useNavigate();
-  
-      const scrollRef = useRef(null);
 
-        useEffect(() => {
-              const container = scrollRef.current;
-              let scrollAmount = 0;
-      
-              const scroll = () => {
-                  if (!container) return;
-                  scrollAmount += 0.5;
-                  container.scrollLeft = scrollAmount;
-      
-                  if (scrollAmount >= container.scrollWidth / 2) {
-                      scrollAmount = 0;
-                  }
-              };
-      
-              const interval = setInterval(scroll, 10);
-              return () => clearInterval(interval);
-          }, []);
+  const scrollRef = useRef(null);
+
+  useEffect(() => {
+    const container = scrollRef.current;
+    let scrollAmount = 0;
+
+    const scroll = () => {
+      if (!container) return;
+      scrollAmount += 0.5;
+      container.scrollLeft = scrollAmount;
+
+      if (scrollAmount >= container.scrollWidth / 2) {
+        scrollAmount = 0;
+      }
+    };
+
+    const interval = setInterval(scroll, 10);
+    return () => clearInterval(interval);
+  }, []);
   return (
-    <div className="max-w-8xl mx-auto  py-16 bg-[#faea94ff]">
-      
-<section className=" px-6 bg-[#faea94ff] overflow-hidden">
+    <div className="max-w-8xl mx-auto  py-10 bg-gradient-to-br from-pink-50 via-white to-blue-50">
 
-  <div className="text-center max-w-3xl mx-auto mb-10">
-    <h2 className="text-3xl md:text-5xl font-bold">
-      <span className="text-[#EC3186]">Free Trial</span>{" "}
-      <span className="text-[#0B61FF]">Benefits</span>
-    </h2>
 
-    <p className="text-gray-600 mt-4 text-lg">
-      Experience Perkyyy before committing to a subscription.
-    </p>
-  </div>
+      {/* Background Glow */}
 
-  <div
-    ref={scrollRef}
-    className="flex gap-6 overflow-x-hidden"
-  >
-    {[...freeTrialFeatures, ...freeTrialFeatures].map((item, index) => (
-      <div
-        key={index}
-        className="min-w-[320px] md:min-w-[380px] bg-white rounded-3xl p-6 "
-      >
-        <div className="w-14 h-14 rounded-full bg-[#EC3186]/10 text-[#EC3186] flex items-center justify-center text-2xl mb-4">
-          {item.icon}
+      <div className="absolute top-10 left-0 w-96 h-96 bg-pink-400/10 blur-[120px] rounded-full" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-400/10 blur-[120px] rounded-full" />
+
+      <section className="relative px-6 overflow-hidden pb-6">
+
+        <div className="relative max-w-8xl mx-auto">
+
+          {/* Header */}
+          <div className="text-center max-w-3xl mx-auto mb-8">
+
+
+            <h2 className=" text-5xl lg:text-6xl font-bold text-[#1e1b4b]">
+              Free Trial Benefits
+            </h2>
+
+            <p className="mt-5 text-xl text-gray-500 leading-8">
+              Experience everything Perkyyy offers before choosing the plan that's
+              right for your business.
+            </p>
+
+          </div>
+
+          {/* Slider */}
+          <div
+            ref={scrollRef}
+            className="flex gap-8 overflow-x-hidden py-4"
+          >
+
+            {[...freeTrialFeatures, ...freeTrialFeatures].map((item, index) => (
+
+              <div
+                key={index}
+                className="
+          min-w-[330px]
+          md:min-w-[380px]
+          bg-gradient-to-br
+          from-pink-500
+          via-purple-700
+          to-blue-600
+          p-[1px]
+          rounded-[30px]
+     
+          hover:scale-[1.03]
+          hover:shadow-purple-300/40
+          transition-all
+          duration-300
+          "
+              >
+
+                <div
+                  className="
+            relative
+            bg-white/95
+            backdrop-blur-xl
+            rounded-[30px]
+            p-8
+            h-full
+            overflow-hidden
+            "
+                >
+
+                  {/* Glow */}
+                  <div className="absolute -top-10 -right-10 w-32 h-32 bg-pink-400/10 rounded-full blur-3xl" />
+
+                  {/* Icon */}
+                  <div
+                    className="
+              w-16
+              h-16
+              rounded-2xl
+              bg-gradient-to-br
+              from-pink-500
+              via-purple-700
+              to-blue-600
+              text-white
+              flex
+              items-center
+              justify-center
+              text-2xl
+              shadow-xl
+              mb-6
+              "
+                  >
+                    {item.icon}
+                  </div>
+
+                  {/* Title */}
+                  <h3 className="text-2xl font-bold text-[#1e1b4b] mb-4">
+                    {item.title}
+                  </h3>
+
+                  {/* Description */}
+                  <p className="text-gray-500 text-lg leading-8">
+                    {item.description}
+                  </p>
+
+                </div>
+
+              </div>
+
+            ))}
+
+          </div>
+
+          {/* CTA */}
+          <div className="flex justify-center mt-6">
+
+            <button
+              onClick={() => navigate("/pricing")}
+              className="
+        inline-flex
+        items-center
+        gap-3
+        px-10
+        py-5
+        rounded-2xl
+        bg-gradient-to-r
+        from-pink-500
+        via-purple-700
+        to-blue-600
+        text-white
+        text-lg
+        font-semibold
+        hover:scale-105
+        transition-all
+        duration-300
+        "
+            >
+              Learn More About Free Trial →
+            </button>
+
+          </div>
+
         </div>
 
-        <h3 className="text-xl font-bold text-[#103373] mb-3">
-          {item.title}
-        </h3>
-
-        <p className="text-gray-600">
-          {item.description}
-        </p>
-      </div>
-    ))}
-  </div>
-
-  <div className="flex justify-center mt-10">
-    <button
-      onClick={() => navigate("/pricing")}
-      className="bg-[#EC3186] text-white px-8 py-4 rounded-full font-semibold hover:scale-105 transition"
-    >
-      Learn More About Free Trial →
-    </button>
-  </div>
-
-</section>
+      </section>
       {/* Header */}
-      
 
-      <div className="text-center mb-12 pt-4">
-        <h1 className="text-4xl md:text-5xl font-bold text-transparent bg-[#EC3186] bg-clip-text pb-4">
-          Perkyyy<span className="pl-2 text-blue-600">Membership</span> Tiers
+
+      <div className="text-center mb-16">
+
+        {/* Heading */}
+        <h1 className="mt-6 text-5xl lg:text-6xl font-bold text-[#1e1b4b] leading-tight">
+          Perkyyy{" "}
+          <span className="bg-gradient-to-r from-pink-500 via-purple-700 to-blue-600 bg-clip-text text-transparent">
+            Membership
+          </span>{" "}
+          Tiers
         </h1>
-        <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-          Choose the plan that best fits your business needs and start building
-          customer loyalty today.
+
+        {/* Description */}
+        <p className="mt-6 text-xl text-gray-500 max-w-3xl mx-auto leading-8">
+          Choose the membership plan that best fits your business and start building
+          stronger customer loyalty with Perkyyy.
         </p>
+
       </div>
 
       {/* Pricing Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16  px-20 items-start">
-        {plans.map((plan, index) => (
-          <div
-            key={index}
-            className={`relative rounded-[30px] shadow-lg overflow-hidden transition-transform duration-300 hover:scale-105 ${
-              plan.name === "Enterprise"
-                ? "bg-gradient-to-r from-[#ff7cb7ff] to-[#EC3186] text-white"
-                : "bg-white text-gray-800"
-            }`}
-          >
-            {/* Plan Header */}
-            <div
-              className={`m-4 rounded-2xl px-6 py-3 ${
-                plan.name === "Enterprise"
-                  ? "bg-white text-[#FF6A4D]"
-                  : "bg-gradient-to-r from-[#ff7cb7ff] to-[#EC3186] text-white"
-              }`}
-            >
-              <h3 className="text-xl font-bold text-center">{plan.name}</h3>
-            </div>
+                <div className="max-w-8xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-6 px-10">
 
-            {/* Price */}
-            <div className="px-4 text-center">
-              <p
-                className={`text-lg font-bold ${
-                  plan.name === "Enterprise" ? "text-white" : "text-[#0C2661]"
-                }`}
-              >
-                {plan.price}
-              </p>
-            </div>
+                    {plans.map((plan, index) => (
+                        <div
+                            key={index}
+                            className={`
+bg-gradient-to-br
+from-pink-500
+via-purple-700
+to-blue-600
+p-[1px]
+rounded-[30px]
+shadow-2xl
+hover:shadow-purple-300/40
+hover:scale-[1.03]
+transition-all
+duration-300
+`}
+                        >
+                            <div
+                                className="
+    bg-white/95
+    backdrop-blur-xl
+    rounded-[30px]
+    h-full
+    overflow-hidden
+    relative
+    "
+                            >
 
-            {/* Features */}
-            <div className="px-6 py-2">
-              <ul className="space-y-2">
-                {(plan.features || []).map((feature, featureIndex) => (
-                  <li
-                    key={featureIndex}
-                    className="flex items-start space-x-3"
-                  >
-                    <Check
-                      className={`w-5 h-5 flex-shrink-0 mt-0.5 ${
-                        plan.name === "Enterprise" ? "text-white" : "text-[#FF6A4D]"
-                      }`}
-                    />
-                    <span
-                      className={`text-sm leading-relaxed ${
-                        plan.name === "Enterprise" ? "text-white" : "text-gray-600"
-                      }`}
-                    >
-                      {feature}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                                <div className="absolute -top-12 right-0 w-40 h-40 bg-pink-400/10 rounded-full blur-3xl"></div>
+                                {/* HEADER */}
+                                <div
+                                    className="
+m-6
+rounded-2xl
+px-6
+py-2.5
+bg-gradient-to-r
+from-pink-500
+via-purple-700
+to-blue-600
+text-white
+shadow-lg
+"
+                                >
+                                    <h3 className="text-xl font-bold text-center">{plan.name}</h3>
+                                </div>
 
-            {/* CTA Button */}
-            <div className="px-6 py-6 flex justify-center">
-              <NeonGradientButton
-  label={plan.name === "Enterprise Plan" ? "Contact Us" : "Select Plan"}
-  onClick={() => {
-    if (plan.name === "Enterprise Plan") {
-      navigate("/contact");
-    } else {
-      navigate("/pricing");
-    }
-  }}
-  rounded="full"
-  customColors={{
-    from: "#ff7cb7ff",
-    via: "#EC3186",
-    to: "#ff7cb7ff",
-    shadow: "#EC3186",
-  }}
-  className="px-6 sm:px-8 py-4 sm:py-3 w-full sm:w-auto text-lg sm:text-xl"
-/>
-            </div>
-          </div>
-        ))}
-      </div>
+                                {/* PRICE */}
+                                <div className="text-center ">
+                                    <h2
+          className={`text-4xl font-bold mb-4 ${
+            plan.name === "Enterprise"
+              ? "text-white"
+              : "text-[#1e1b4b]"
+          }`}
+        >
+          {plan.price}
+        </h2>
+                                   
+                                </div>
+
+                                {/* FEATURES */}
+                                <div className="px-6 py-2">
+                                    <ul className="space-y-2">
+                                        {plan.features.map((f, i) => (
+                                            <li key={i} className="flex gap-2 items-start">
+                                                <Check
+                                                    className={`w-5 h-5 mt-1 ${plan.name === "Enterprise"
+                                                        ? "text-white"
+                                                        : "text-[#EC3186]"
+                                                        }`}
+                                                />
+                                                <span className="text-sm">{f}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+
+                                {/* CTA Button */}
+                                <div className="px-6 py-6 flex justify-center border-t border-purple-100">
+                                    <NeonGradientButton
+          label={
+            plan.name === "Enterprise"
+              ? "Contact Us"
+              : "Select Plan"
+          }
+          onClick={() => {
+            if (plan.name === "Enterprise") {
+              navigate("/contact");
+            } else {
+              navigate("/pricing");
+            }
+          }}
+          rounded="full"
+          customColors={{
+            from: "#ff7cb7",
+            via: "#7e22ce",
+            to: "#2563eb",
+            shadow: "#7e22ce",
+          }}
+          className="w-full py-4 text-lg"
+        />
+
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+
+                </div>
     </div>
   );
 };

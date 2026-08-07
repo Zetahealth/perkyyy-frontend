@@ -543,12 +543,12 @@ const StampTemplate = () => {
                     <Pencil size={16} />
                   </button>
 
-                  <button
+                  {/* <button
                     onClick={() => handleShare(card)}
                     className="bg-gradient-to-r from-blue-500 to-purple-700 p-2 rounded-full text-white"
                   >
                     <Share2 size={16} />
-                  </button>
+                  </button> */}
 
                   <button
                     onClick={() => handleDelete(card)}

@@ -243,175 +243,275 @@ const CreateBusiness = () => {
   };
 
   return (
-    <div className="relative flex flex-col mx-6 py-12 pt-24 mt-12 items-center justify-start min-h-screen bg-[#ffd900ff] overflow-hidden px-6 md:px-12">
+    <div className="relative flex flex-col mx-6 py-12 pt-24 mt-12 items-center justify-start min-h-screen overflow-hidden px-6 md:px-12">
       {/* 🧾 Merchant Details (Top Section) */}
       {currentUser && (
         <div className="w-full mb-8">
-          <h2 className="text-4xl font-bold text-[#EC3186] mb-2">
+          <h2 className="text-4xl font-bold text-[#1e1b4b] mb-2">
             {isEditing ? "Edit Business" : "Create Business"} <span>: {currentUser.full_name}</span>
           </h2>
-          <p className="text-gray-800 text-lg mb-4">
+          <p className="text-gray-500 text-lg mb-4">
             Manage your business creation and referrals.
           </p>
         </div>
       )}
 
-      <div className="px-12 relative z-10 bg-white rounded-3xl shadow-lg p-6 w-full">
+      <div className=" relative z-10 bg-white rounded-3xl shadow-lg  w-full bg-gradient-to-br
+                      from-pink-500
+                      via-purple-700
+                      to-blue-600
+                      p-[1px]
+                      rounded-[32px]
+                      shadow-2xl
+                      hover:shadow-purple-300/40
+                      transition-all
+                      duration-300
+                    ">
+                                    <div
+                className="
+                        relative
+                        bg-white/95
+                        backdrop-blur-xl
+                        rounded-[32px]
+                   
+                        overflow-hidden
+                        text-center
+                      "
+              >
         {toast && (
           <p className="text-center mb-4 text-[#FF6748] font-medium">{toast}</p>
         )}
 
         {/* ✅ If business is created, show success card */}
         {createdBusiness ? (
-          <div className="flex flex-col items-center text-center py-8">
+<div
+  className="
+  bg-gradient-to-br
+  from-pink-500
+  via-purple-700
+  to-blue-600
+  p-[1px]
+  rounded-[32px]
+  shadow-2xl
+"
+>
+  <div
+    className="
+    relative
+    bg-white/95
+    backdrop-blur-xl
+    rounded-[32px]
+    overflow-hidden
+    p-8
+    lg:p-10
+    "
+  >
+    {/* Glow */}
+    <div className="absolute -top-16 right-0 w-72 h-72 bg-pink-400/10 rounded-full blur-[120px]" />
+    <div className="absolute bottom-0 -left-10 w-72 h-72 bg-blue-400/10 rounded-full blur-[120px]" />
 
-            {/* 🏢 Name */}
-            <h2 className="text-3xl font-bold text-[#EC3186] mb-2">
-              {createdBusiness.name}
-            </h2>
+    <div className="relative">
 
-            {/* 👤 Owner */}
-            <p className="text-gray-700 text-lg mb-4">
-              Owned by :
-              <span className="font-semibold">
-                {createdBusiness.owner_name || "Merchant"}
-              </span>
-            </p>
+      {/* Badge */}
+      {/* <div className="flex  mb-5">
+        <span className="inline-flex px-5 py-2 rounded-full bg-gradient-to-r from-pink-100 via-purple-100 to-blue-100 text-[#EC3186] font-semibold">
+          Business Profile
+        </span>
+      </div> */}
 
-            {/* 📷 QR */}
-            {qrCode && (
-              <div className="flex flex-col items-center">
-                <img
-                  src={qrCode}
-                  alt="Business QR Code"
-                  className="w-56 h-56 border-4 border-[#EC3186] rounded-2xl shadow-lg"
-                />
-                <p className="text-gray-600 mt-3 font-medium">
-                  Scan this QR to connect with your business
-                </p>
-              </div>
-            )}
+      {/* Business Name */}
+      <h2 className="text-4xl font-bold text-[#1e1b4b] text-center">
+        {createdBusiness.name}
+      </h2>
 
-            {/* 📊 DETAILS */}
-            <div className="mt-6 w-full max-w-3xl grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700 text-lg">
+      <p className="text-gray-500 text-lg text-center mt-2">
+        Owned by
+        <span className=" text-xl font-semibold text-[#1e1b4b] ml-2">
+          {createdBusiness.owner_name || "Merchant"}
+        </span>
+      </p>
 
-              <p className="flex items-center gap-2">
-                <Mail className="text-[#EC3186]" size={20} />
-                {createdBusiness.email}
-              </p>
-
-              <p className="flex items-center gap-2">
-                <Phone className="text-[#EC3186]" size={20} />
-                {createdBusiness.phone}
-              </p>
-
-              <p className="flex items-center gap-2">
-                <Globe className="text-[#EC3186]" size={20} />
-                {createdBusiness.address}
-              </p>
-
-              <p className="flex items-center gap-2">
-                <Globe className="text-[#EC3186]" size={20} />
-                {createdBusiness.website}
-              </p>
-
-              <p className="flex items-center gap-2">
-                <Award className="text-[#EC3186]" size={20} />
-                GSTIN: <span className="font-semibold">{createdBusiness.gstin}</span>
-              </p>
-
-              <p className="flex items-center gap-2">
-                <Award className="text-[#EC3186]" size={20} />
-                Referral: <span className="font-semibold">{createdBusiness.referral_token}</span>
-              </p>
-
-              <p className="flex items-center gap-2">
-                <User className="text-[#EC3186]" size={20} />
-                Points: <span className="font-semibold">{createdBusiness.points_per_referral}</span>
-              </p>
-
-              <p className="flex items-center gap-2">
-                <Globe className="text-[#EC3186]" size={20} />
-                Country: {createdBusiness.country || "Not set"}
-              </p>
-
-              <p className="flex items-center gap-2">
-                <Globe className="text-[#EC3186]" size={20} />
-                Currency: {createdBusiness.currency || "Not set"}
-              </p>
-
-              <p className="flex items-center gap-2">
-                <Globe className="text-[#EC3186]" size={20} />
-                Timezone: {createdBusiness.time_zone || "Not set"}
-              </p>
-
-              <p className="flex items-center gap-2">
-                <Award className="text-[#EC3186]" size={20} />
-                Status: {createdBusiness.status || "Pending"}
-              </p>
-
-              <p className="flex items-center gap-2">
-                <Award className="text-[#EC3186]" size={20} />
-                Progress: {createdBusiness.onboarding_progress}%
-              </p>
-
-              {/* FULL WIDTH ROW */}
-              <p className="md:col-span-2 flex items-center gap-2 justify-center">
-                <Award className="text-[#EC3186]" size={20} />
-                {createdBusiness.progress_message}
-              </p>
-
-            </div>
-
-            {/* 🔘 BUTTON */}
-            <div className="mt-8 w-full md:w-1/2">
-              <NeonGradientButton
-                onClick={() => navigate("/business-profile")}
-                label=" Business Profile"
-                customColors={{
-                  from: "#ff7cb7ff",
-                  via: "#EC3186",
-                  to: "#ff7cb7ff",
-                  shadow: "#EC3186",
-                }}
-                icon={<ChevronsRight size={20} />}
-                className="py-4 text-lg w-full"
-              />
-              <NeonGradientButton
-                onClick={() => handleEdit()}
-                label=" Edit Business"
-                customColors={{
-                  from: "#4facfe",
-                  via: "#00f2fe",
-                  to: "#4facfe",
-                  shadow: "#00c6ff",
-                }}
-                className="py-4 text-lg w-full mt-4"
-              />
-            </div>
+      {/* QR */}
+      {qrCode && (
+        <div className="flex justify-center mt-4">
+          <div className="bg-gradient-to-r from-pink-50 via-purple-50 to-blue-50 border border-purple-100 rounded-[28px] p-6 shadow-lg">
+            <img
+              src={qrCode}
+              alt="Business QR Code"
+              className="w-56 h-56 bg-white rounded-2xl  shadow"
+            />
 
           </div>
+        </div>
+      )}
+
+      {/* Details */}
+
+      <div className="grid md:grid-cols-2 gap-5 mt-10">
+
+        <div className=" flex gap-1 bg-gradient-to-r from-pink-50 via-purple-50 to-blue-50 rounded-2xl border border-purple-100 p-5">
+          <Mail className="text-[#EC3186] mb-3 w-8 h-8" />
+          <p className="text-lg text-gray-500">Email: {" "}</p>
+          <p className=" text-xl font-semibold text-[#1e1b4b] break-all">
+            {createdBusiness.email}
+          </p>
+        </div>
+
+        <div className=" flex gap-1 bg-gradient-to-r from-pink-50 via-purple-50 to-blue-50 rounded-2xl border border-purple-100 p-5">
+          <Phone className="text-[#EC3186] mb-3 w-8 h-8" />
+          <p className="text-xl text-gray-500">Phone: {" "}</p>
+          <p className=" text-xl font-semibold text-[#1e1b4b]">
+            {createdBusiness.phone}
+          </p>
+        </div>
+
+        <div className=" flex gap-1 bg-gradient-to-r from-pink-50 via-purple-50 to-blue-50 rounded-2xl border border-purple-100 p-5">
+          <Globe className="text-[#EC3186] mb-3 w-8 h-8" />
+          <p className="text-xl text-gray-500">Address: {" "}</p>
+          <p className=" text-xl font-semibold text-[#1e1b4b]">
+            {createdBusiness.address}
+          </p>
+        </div>
+
+        <div className=" flex gap-1 bg-gradient-to-r from-pink-50 via-purple-50 to-blue-50 rounded-2xl border border-purple-100 p-5">
+          <Globe className="text-[#EC3186] mb-3 w-8 h-8" />
+          <p className="text-xl text-gray-500">Website: {" "}</p>
+          <p className=" text-xl font-semibold text-[#1e1b4b] break-all">
+            {createdBusiness.website}
+          </p>
+        </div>
+
+        <div className=" flex gap-1 bg-gradient-to-r from-pink-50 via-purple-50 to-blue-50 rounded-2xl border border-purple-100 p-5">
+          <Award className="text-[#EC3186] mb-3 w-8 h-8" />
+          <p className="text-xl text-gray-500">GSTIN: {" "}</p>
+          <p className=" text-xl font-semibold text-[#1e1b4b]">
+            {createdBusiness.gstin}
+          </p>
+        </div>
+
+        <div className=" flex gap-1 bg-gradient-to-r from-pink-50 via-purple-50 to-blue-50 rounded-2xl border border-purple-100 p-5">
+          <Award className="text-[#EC3186] mb-3 w-8 h-8" />
+          <p className="text-xl text-gray-500">Referral Code: {" "}</p>
+          <p className=" text-xl font-semibold text-[#1e1b4b]">
+            {createdBusiness.referral_token}
+          </p>
+        </div>
+
+        <div className=" flex gap-1 bg-gradient-to-r from-pink-50 via-purple-50 to-blue-50 rounded-2xl border border-purple-100 p-5">
+          <User className="text-[#EC3186] mb-3 w-8 h-8" />
+          <p className="text-xl text-gray-500">Referral Points: {" "}</p>
+          <p className=" text-xl font-semibold text-[#1e1b4b]">
+            {createdBusiness.points_per_referral}
+          </p>
+        </div>
+
+        <div className=" flex gap-1 bg-gradient-to-r from-pink-50 via-purple-50 to-blue-50 rounded-2xl border border-purple-100 p-5">
+          <Globe className="text-[#EC3186] mb-3 w-8 h-8" />
+          <p className="text-xl text-gray-500">Country: {" "}</p>
+          <p className=" text-xl font-semibold text-[#1e1b4b]">
+            {createdBusiness.country || "Not set"}
+          </p>
+        </div>
+
+        <div className=" flex gap-1 bg-gradient-to-r from-pink-50 via-purple-50 to-blue-50 rounded-2xl border border-purple-100 p-5">
+          <Globe className="text-[#EC3186] mb-3 w-8 h-8" />
+          <p className="text-xl text-gray-500">Currency: {" "}</p>
+          <p className=" text-xl font-semibold text-[#1e1b4b]">
+            {createdBusiness.currency || "Not set"}
+          </p>
+        </div>
+
+        <div className=" flex gap-1 bg-gradient-to-r from-pink-50 via-purple-50 to-blue-50 rounded-2xl border border-purple-100 p-5">
+          <Globe className="text-[#EC3186] mb-3 w-8 h-8" />
+          <p className="text-xl text-gray-500">Timezone: {" "}</p>
+          <p className=" text-xl font-semibold text-[#1e1b4b]">
+            {createdBusiness.time_zone || "Not set"}
+          </p>
+        </div>
+
+        <div className=" flex gap-1 bg-gradient-to-r from-pink-50 via-purple-50 to-blue-50 rounded-2xl border border-purple-100 p-5">
+          <Award className="text-[#EC3186] mb-3 w-8 h-8" />
+          <p className="text-xl text-gray-500">Status</p>
+
+          <span className="inline-flex px-4 py-2 rounded-full bg-green-100 text-green-700 font-semibold">
+            {createdBusiness.status || "Pending"}
+          </span>
+        </div>
+
+        <div className=" flex gap-1 bg-gradient-to-r from-pink-50 via-purple-50 to-blue-50 rounded-2xl border border-purple-100 p-5">
+          <Award className="text-[#EC3186] mb-3 w-8 h-8" />
+          <p className="text-xl text-gray-500">Onboarding Progress</p>
+          <p className=" text-xl font-semibold text-[#1e1b4b]">
+            {createdBusiness.onboarding_progress}%
+          </p>
+        </div>
+
+        <div className="md:col-span-2 bg-gradient-to-r from-pink-50 via-purple-50 to-blue-50 rounded-2xl border border-purple-100 p-6 text-center">
+          <p className="text-gray-500 mb-2">Progress Message</p>
+          <p className=" text-xl font-semibold text-[#1e1b4b]">
+            {createdBusiness.progress_message}
+          </p>
+        </div>
+
+      </div>
+
+      {/* Buttons */}
+
+      <div className="flex flex-col md:flex-row gap-5 mt-10">
+
+        <NeonGradientButton
+          onClick={() => navigate("/business-profile")}
+          label="Business Profile"
+          icon={<ChevronsRight size={20} />}
+          className="flex-1 py-4 text-lg"
+        />
+
+        <NeonGradientButton
+          onClick={handleEdit}
+          label="Edit Business"
+          customColors={{
+            from: "#4facfe",
+            via: "#00c6fe",
+            to: "#4facfe",
+            shadow: "#00c6fe",
+          }}
+          className="flex-1 py-4 text-lg"
+        />
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
         ) : (
           // ✅ Show form only when business not created
           <>
             {/* QR Code Display (if already available) */}
-            {qrCode && (
-              <div className="flex flex-col items-center mb-4">
-                <img
-                  src={qrCode}
-                  alt="Business QR Code"
-                  className="w-48 h-48 border-4 border-[#EC3186] rounded-xl p-2"
-                />
-                <p className="text-gray-600 mt-2 font-medium">
-                  Share this QR with your users
-                </p>
-              </div>
-            )}
+           {qrCode && (
+  <div className="flex flex-col items-center mb-4 pt-6 ">
+
+    <div className=" border-2 border-purple-100 rounded-[28px] shadow-lg">
+
+      <img
+        src={qrCode}
+        alt="Business QR Code"
+        className="w-56 h-56 rounded-2xl bg-white p-2 shadow-md"
+      />
+
+    </div>
+
+    <p className="text-gray-500 mt-5 text-lg">
+      Share this QR code with your customers
+    </p>
+
+  </div>
+)}
 
             {/* Form Section */}
             <form
               onSubmit={handleSubmit}
-              className="grid grid-cols-1 md:grid-cols-2 gap-4 text-black"
+              className="grid grid-cols-1 md:grid-cols-2 gap-4 text-black px-8 items-left"
             >
               <InputField
                 label="Business Name"
@@ -528,7 +628,7 @@ const CreateBusiness = () => {
                     value={businessData.password}
                     onChange={handleChange}
                     placeholder="Enter password"
-                    className="w-full p-3 focus:outline-none focus:ring-2 focus:ring-[#FF6748]"
+                    className="w-full p-3 focus:outline-none focus:ring-2 focus:ring-purple-500"
                   />
 
                   {/* 👁️ React Icon Button */}
@@ -561,7 +661,7 @@ const CreateBusiness = () => {
                   onChange={handleChange}
                   placeholder="Enter business description..."
                   rows={4}
-                  className="border-2 border-[#EC3186] rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-[#FF6748]"
+                  className="border-2 border-[#EC3186] rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-purple-500"
                 />
               </div>
 
@@ -591,7 +691,7 @@ const CreateBusiness = () => {
               </div>
             </form>
 
-            <p className="mt-4 text-center text-lg">
+            <p className="mt-4 text-center text-lg pb-4">
 
               <Link to="/merchant-business" className="text-[#EC3186] hover:underline">
                 Go to Business
@@ -601,6 +701,7 @@ const CreateBusiness = () => {
         )}
       </div>
     </div>
+    </div>
   );
 };
 
@@ -608,7 +709,7 @@ const CreateBusiness = () => {
 const InputField = ({ label, icon, name, type, value, onChange, placeholder }) => (
   <div className="flex flex-col">
     <label className="text-gray-600 font-medium mb-1">{label}</label>
-    <div className="flex items-center border-2 border-[#EC3186] rounded-lg px-3">
+    <div className="flex items-center border-2 border-[#EC3186] rounded-lg pl-3">
       {icon && <div className="mr-2">{icon}</div>}
       <input
         type={type}
@@ -616,7 +717,7 @@ const InputField = ({ label, icon, name, type, value, onChange, placeholder }) =
         value={value}
         onChange={onChange}
         placeholder={placeholder}
-        className="w-full p-3 focus:outline-none focus:ring-2 focus:ring-[#FF6748]"
+        className="w-full p-3 focus:outline-none focus:ring-2 focus:ring-purple-500 rounded-lg"
       />
     </div>
   </div>

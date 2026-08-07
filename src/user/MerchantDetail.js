@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { MapPin, Star, Clock, Gift, Award, CheckCircle, Heart, MessageCircle } from "lucide-react";
+import { MapPin, Star, Clock, Gift, Award, CheckCircle, Heart, MessageCircle, Users } from "lucide-react";
 import { useToast } from "../components/Toast/toastContext";
 
 import { useLocation, useNavigate, useParams } from "react-router-dom";
@@ -629,6 +629,12 @@ function MerchantDetail() {
                 min_purchase_amount: card.min_purchase,
                 total_members: 0,
                 joined: card.joined,
+                // NEW
+                reward_ready: card.reward_ready,
+                reward_redeemed: card.reward_redeemed,
+                reward_status: card.reward_status,
+
+
               }))  // ❗ NO STAMP CARDS if not joined
             };
           });
@@ -638,43 +644,47 @@ function MerchantDetail() {
 
 
 
-const mappedUserPrograms = (response.active_stamp_cards || []).flatMap(group => {
-  // Find corresponding program
-  const program = (response.active_loyalty_programs || []).find(
-    p => p.id === group.program_id
-  );
+        const mappedUserPrograms = (response.active_stamp_cards || []).flatMap(group => {
+          // Find corresponding program
+          const program = (response.active_loyalty_programs || []).find(
+            p => p.id === group.program_id
+          );
 
-  // Skip if program not joined or expired
-  if (
-    !program ||
-    !program.joined ||
-    program.status !== "active" ||
-    program.ends_at < today
-  ) {
-    return [];
-  }
+          // Skip if program not joined or expired
+          if (
+            !program ||
+            !program.joined ||
+            program.status !== "active" ||
+            program.ends_at < today
+          ) {
+            return [];
+          }
 
-  return group.cards
-    .filter(
-      card =>
-        card.joined === true &&
-        card.valid_till >= today
-    )
-    .map(card => ({
-      id: card.stamp_id,
-      program_name: group.program_title,
-      card_title: card.card_title,
-      reward_title: card.reward_title,
-      reward_image: card.image_url || m.logo_url,
-      required_stamps: card.required_stamps,
-      collected_stamps: card.stamps_collected,
-      expiry_date: card.valid_till,
-      last_stamp_date: card.last_stamp_date,
-      total_visits: card.stamps_collected,
-      points_earned: card.points_earned,
-      status: card.reward_ready ? "completed" : "active",
-    }));
-});
+          return group.cards
+            .filter(
+              card =>
+                card.joined === true &&
+                card.valid_till >= today
+            )
+            .map(card => ({
+              id: card.stamp_id,
+              program_name: group.program_title,
+              card_title: card.card_title,
+              reward_title: card.reward_title,
+              reward_image: card.image_url || m.logo_url,
+              required_stamps: card.required_stamps,
+              collected_stamps: card.stamps_collected,
+              expiry_date: card.valid_till,
+              last_stamp_date: card.last_stamp_date,
+              total_visits: card.stamps_collected,
+              points_earned: card.points_earned,
+
+              reward_ready: card.reward_ready,
+              reward_redeemed: card.reward_redeemed,
+              reward_status: card.reward_status,
+              status: card.reward_ready ? "completed" : "active",
+            }));
+        });
 
         setUserPrograms(mappedUserPrograms);
 
@@ -774,7 +784,7 @@ const mappedUserPrograms = (response.active_stamp_cards || []).flatMap(group => 
     )
   }
   return (
-    <div className="min-h-screen bg-pink-50/30 px-6 md:px-16 py-20">
+    <div className="min-h-screen bg-pink-50/30 px-6 md:px-24 py-20">
 
 
       {/* =========================
@@ -783,7 +793,16 @@ const mappedUserPrograms = (response.active_stamp_cards || []).flatMap(group => 
       <section className="mb-20">
 
         {/* Cover Image */}
-        <div className="relative h-72 md:h-96 rounded-3xl overflow-hidden shadow-lg">
+        <div
+          className="
+relative
+h-[420px]
+rounded-[32px]
+overflow-hidden
+shadow-2xl
+"
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
           <img
             src={merchant.logo_url}
             alt="cover"
@@ -798,7 +817,16 @@ const mappedUserPrograms = (response.active_stamp_cards || []).flatMap(group => 
             <img
               src={merchant.logo_url}
               alt={merchant.name}
-              className="w-28 h-28 rounded-2xl object-cover border-4 border-white shadow-xl"
+              className="
+w-36
+h-36
+rounded-3xl
+border-[5px]
+border-white
+shadow-2xl
+bg-white
+object-cover
+"
             />
 
             <div className="text-white">
@@ -829,91 +857,180 @@ const mappedUserPrograms = (response.active_stamp_cards || []).flatMap(group => 
 
           {/* Rating + Distance */}
           <div className="flex flex-wrap items-center gap-6 text-gray-600 mb-6">
-            <div className="flex items-center">
-              <Star className="w-5 h-5 text-yellow-500 mr-1" />
+            <div className="flex items-center bg-gradient-to-r
+from-pink-50
+via-purple-50
+to-blue-50
+border
+border-purple-100
+rounded-2xl
+p-5">
+              <Star className="w-8 h-8 mr-3 text-yellow-500 " />
               {merchant.rating} ({merchant.total_reviews} reviews)
             </div>
-            <div className="flex items-center">
-              <Heart className="w-5 h-5 text-[#EC3186] mr-1" />
+            <div className="flex items-center bg-gradient-to-r
+from-pink-50
+via-purple-50
+to-blue-50
+border
+border-purple-100
+rounded-2xl
+p-5 ">
+              <Heart className="w-8 h-8 mr-3 text-[#EC3186] mr-1" />
               {likesCount} Likes
             </div>
 
-            <div className="flex items-center">
-              <MapPin className="w-5 h-5 text-[#EC3186] mr-1" />
+            <div className="flex items-center bg-gradient-to-r
+from-pink-50
+via-purple-50
+to-blue-50
+border
+border-purple-100
+rounded-2xl
+p-5">
+              <MapPin className="w-8 h-8 mr-3 text-[#EC3186] mr-1" />
               {merchant.distance_km} km away
             </div>
 
-            <div className="flex items-center">
-              <Clock className="w-5 h-5 text-[#EC3186] mr-1" />
+            <div className="flex items-center bg-gradient-to-r
+from-pink-50
+via-purple-50
+to-blue-50
+border
+border-purple-100
+rounded-2xl
+p-5 ">
+              <Clock className="w-8 h-8 mr-3 text-[#EC3186] mr-1" />
               {merchant.open_hours}
             </div>
           </div>
 
-          {/* Description */}
-          <p className="text-gray-700 mb-6">
-            {merchant.description}
-          </p>
+          <div className="bg-gradient-to-r
+from-pink-50
+via-purple-50
+to-blue-50
+rounded-2xl
+border
+border-purple-100
+p-4 mb-4">
+            {/* Description */}
+            <p className="text-gray-700 mb-6">
+              {merchant.description}
+            </p>
 
-          {/* Contact Info */}
-          <div className="grid md:grid-cols-2 gap-6 text-sm text-gray-600 mb-8">
-            <div>
-              <p><strong>Address:</strong> {merchant.address}</p>
-              <p><strong>Phone:</strong> {merchant.phone}</p>
-              <p><strong>Email:</strong> {merchant.email}</p>
-            </div>
+            {/* Contact Info */}
+            <div className="grid md:grid-cols-2 gap-6 text-sm text-gray-600 mb-8">
+              <div>
+                <p><strong>Address:</strong> {merchant.address}</p>
+                <p><strong>Phone:</strong> {merchant.phone}</p>
+                <p><strong>Email:</strong> {merchant.email}</p>
+              </div>
 
-            <div>
-              {/* <p><strong>Website:</strong> {merchant.website}</p> */}
-              <p><strong>Total Members:</strong> {merchant.total_members}</p>
-              <p><strong>Active Programs:</strong> {merchant.total_programs}</p>
-              <p><strong>Followers:</strong> {followersCount}</p>
+              <div>
+                {/* <p><strong>Website:</strong> {merchant.website}</p> */}
+                <p><strong>Total Members:</strong> {merchant.total_members}</p>
+                <p><strong>Active Programs:</strong> {merchant.total_programs}</p>
+                <p><strong>Followers:</strong> {followersCount}</p>
+              </div>
             </div>
           </div>
 
           {/* Action Buttons */}
 
-          <div className="flex gap-4 items-center flex-wrap">
+          <div className="flex flex-wrap items-center justify-between gap-4 mt-8">
 
-            {/* LEFT SIDE BUTTONS */}
-            <div className="flex gap-4 flex-wrap">
-              {/* FOLLOW BUTTON */}
+            {/* Left Actions */}
+            <div className="flex flex-wrap gap-4">
+
+              {/* Follow */}
               <button
                 onClick={handleFollowToggle}
-                className={`px-6 py-3 rounded-full font-semibold transition ${isFollowing
-                  ? "bg-gray-200 text-gray-800"
-                  : "bg-gradient-to-r from-[#EC3186] to-[#FF6D48] text-white"
-                  }`}
+                className={`
+        flex items-center gap-2
+        px-7 py-3.5
+        rounded-2xl
+        font-semibold
+        shadow-lg
+        transition-all
+        duration-300
+        hover:scale-105
+        ${isFollowing
+                    ? "bg-gradient-to-r from-green-500 to-emerald-600 text-white"
+                    : "bg-gradient-to-r from-pink-500 via-purple-700 to-blue-600 text-white"
+                  }
+      `}
               >
-                {isFollowing ? "Following ✓" : "Follow Merchant"}
+                <Users className="w-5 h-5" />
+                {isFollowing ? "Following" : "Follow Merchant"}
               </button>
 
-              {/* ❤️ LIKE BUTTON */}
+              {/* Like */}
               <button
                 onClick={() => toggleFavorite(merchant.id)}
-                className="flex items-center gap-2 px-5 py-3 rounded-full border border-[#EC3186] hover:bg-pink-50 transition"
+                className="
+        flex
+        items-center
+        justify-center
+        gap-2
+        px-5
+        py-3.5
+        rounded-2xl
+        bg-white/90
+        backdrop-blur-xl
+        border
+        border-purple-100
+        shadow-lg
+        hover:shadow-xl
+        hover:scale-105
+        transition-all
+      "
               >
                 <Heart
-                  className={`w-5 h-5 transition transform ${isLiked
-                    ? "fill-[#EC3186] text-[#EC3186] scale-110"
-                    : "text-gray-500"
-                    }`}
+                  className={`
+          w-6 h-6
+          transition-all
+          ${isLiked
+                      ? "fill-pink-500 text-pink-500 scale-110"
+                      : "text-gray-500"
+                    }
+        `}
                 />
+
+                <span className="font-semibold text-[#1e1b4b]">
+                  {likesCount}
+                </span>
               </button>
+
             </div>
 
-            {/* RIGHT SIDE BUTTON */}
-            <div className="ml-auto">
-              <button
-                onClick={() => {
-                  setShowFeedbackModal(true);
-                  localStorage.removeItem(`feedback_dismissed_${merchantId}`);
-                }}
-                className="flex items-center gap-2 px-5 py-3 rounded-full border border-[#EC3186] text-[#EC3186] hover:bg-pink-50 transition"
-              >
-                <MessageCircle className="w-5 h-5" />
-                Give Feedback
-              </button>
-            </div>
+            {/* Feedback */}
+            <button
+              onClick={() => {
+                setShowFeedbackModal(true);
+                localStorage.removeItem(`feedback_dismissed_${merchantId}`);
+              }}
+              className="
+      flex
+      items-center
+      gap-3
+      px-7
+      py-3.5
+      rounded-2xl
+      bg-gradient-to-r
+      from-pink-500
+      via-purple-700
+      to-blue-600
+      text-white
+      font-semibold
+      shadow-lg
+      hover:shadow-2xl
+      hover:scale-105
+      transition-all
+    "
+            >
+              <MessageCircle className="w-5 h-5" />
+              Give Feedback
+            </button>
 
           </div>
         </div>
@@ -923,10 +1040,23 @@ const mappedUserPrograms = (response.active_stamp_cards || []).flatMap(group => 
       {/* =========================
     ACTIVE PROGRAMS
 ========================== */}
-      <section className="mb-20">
-        <h2 className="text-3xl font-bold text-[#EC3186] mb-10">
-          Active Loyalty Programs
-        </h2>
+      <section className="mb-24">
+
+        <div className="flex items-center gap-4 mb-8">
+
+
+
+          <div>
+            <h2 className="text-4xl font-bold text-[#1e1b4b]">
+              Active Loyalty Programs
+            </h2>
+
+            <p className="text-gray-500 text-lg">
+              Join stamp programs and unlock exciting rewards.
+            </p>
+          </div>
+
+        </div>
 
         {joinedPrograms.length === 0 ? (
           <p className="text-gray-600">
@@ -937,20 +1067,39 @@ const mappedUserPrograms = (response.active_stamp_cards || []).flatMap(group => 
             <div key={program.id} className="mb-16">
 
               {/* Program Header */}
-              <div className="flex items-center gap-3 mb-3">
-                <Gift className="text-[#EC3186]" />
-                <h3 className="text-2xl font-bold text-gray-800">
-                  {program.name}
-                </h3>
+              <div className="flex items-center justify-between mb-6">
+
+                <div className="flex items-center gap-4">
+
+                  <div
+                    className="
+      w-14
+      h-14
+      rounded-2xl
+      bg-gradient-to-br
+      from-pink-500
+      to-purple-700
+      flex
+      items-center
+      justify-center
+      "
+                  >
+                    <Gift className="text-white" />
+                  </div>
+
+                  <div>
+                    <h3 className="text-3xl font-bold text-[#1e1b4b]">
+                      {program.name}
+                    </h3>
+
+                    <p className="text-gray-500">
+                      {program.total_stampcards} Stamp Cards
+                    </p>
+                  </div>
+
+                </div>
+
               </div>
-
-              <p className="text-gray-600 mb-2">
-                {program.description}
-              </p>
-
-              <p className="text-sm text-gray-500 mb-6">
-                Total Stamp Cards: {program.total_stampcards}
-              </p>
 
               {/* Stampcards Grid (ONE ROW STYLE) */}
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -959,31 +1108,62 @@ const mappedUserPrograms = (response.active_stamp_cards || []).flatMap(group => 
                     (card.collected_stamps / card.required_stamps) * 100;
 
                   return (
+
                     <div
                       key={card.id}
-                      className="bg-white rounded-3xl shadow-md overflow-hidden hover:shadow-xl transition"
+                      className="
+    mb-12
+    bg-gradient-to-br
+    from-pink-500
+    via-purple-700
+    to-blue-600
+    p-[1px]
+    rounded-[30px]
+    shadow-2xl
+  "
                     >
-                      {/* Reward Image */}
-                      <img
-                        src={card.reward_image || merchant.logo_url}
-                        alt={card.reward_title}
-                        className="w-full h-40 object-cover"
-                      />
+                      <div
+                        className="
+      bg-white/95
+      backdrop-blur-xl
+      rounded-[30px]
 
-                      <div className="p-5">
-                        <div className="flex justify-between items-center">
-                          <h4 className="font-semibold text-gray-800">
-                            {card.title}
-                          </h4>
-                          <Award className="w-4 h-4 text-[#EC3186]" />
-                        </div>
+    "
+                      >
+                        {/* Reward Image */}
+                        <img
+                          src={card.reward_image || merchant.logo_url}
+                          alt={card.reward_title}
+                          className="w-full h-56 object-cover   rounded-t-[30px]"
+                        />
+                        <div className="p-6 flex flex-col flex-1">
+                          <div className="flex justify-between items-center">
+                            <h4 className="font-semibold text-gray-800">
+                              {card.title}
+                            </h4>
+                            <div
+                              className="
+w-10
+h-10
+rounded-xl
+bg-gradient-to-br
+from-pink-500
+to-purple-700
+flex
+items-center
+justify-center
+"
+                            >
+                              <Gift className="text-white w-5 h-5" />
+                            </div>
+                          </div>
 
-                        <p className="text-sm text-gray-600 mt-2">
-                          {card.reward_description}
-                        </p>
+                          <p className="text-sm text-gray-600 mt-2">
+                            {card.reward_description}
+                          </p>
 
-                        {/* Progress Bar */}
-                        {/* <div className="mt-4">
+                          {/* Progress Bar */}
+                          {/* <div className="mt-4">
                         <div className="w-full bg-gray-200 rounded-full h-3">
                           <div
                             className="bg-gradient-to-r from-[#EC3186] to-[#FF6D48] h-3 rounded-full transition-all duration-500"
@@ -996,46 +1176,55 @@ const mappedUserPrograms = (response.active_stamp_cards || []).flatMap(group => 
                         </p>
                       </div> */}
 
-                        {/* Extra Info */}
-                        <div className="mt-4 text-xs text-gray-500 space-y-1">
-                          <p>Minimum Purchase: ₹{card.min_purchase_amount}</p>
-                          <p>Valid Till: {card.expiry_date}</p>
-                          <p>Members Joined: {card.total_members}</p>
+                          {/* Extra Info */}
+                          <div className="mt-4 text-xs text-gray-500 space-y-1">
+                            <p>Minimum Purchase: ₹{card.min_purchase_amount}</p>
+                            <p>Valid Till: {card.expiry_date}</p>
+                            <p>Members Joined: {card.total_members}</p>
+                          </div>
+
+                          {!card.joined ? (
+                            <button
+                              onClick={() => handleJoinStampCard(card.id)}
+                              className="mt-4 w-full bg-gradient-to-r from-[#EC3186] to-[#FF6D48] text-white py-2 rounded-full font-semibold"
+                            >
+                              Join Stamp Card
+                            </button>
+                          ) : (
+                            <>
+                              {card.reward_redeemed && card.reward_status === "redeemed" ? (
+                                <div className="flex items-center justify-center text-blue-600 text-sm font-semibold mt-5">
+                                  <CheckCircle className="w-4 h-4 mr-2" />
+                                  Reward Redeemed
+                                </div>
+                              ) : (
+                                <>
+                                  {/* Progress Bar */}
+                                  <div className="mt-4">
+                                    <div className="w-full bg-gray-200 rounded-full h-3">
+                                      <div
+                                        className="bg-gradient-to-r from-[#EC3186] to-[#FF6D48] h-3 rounded-full"
+                                        style={{ width: `${progress}%` }}
+                                      />
+                                    </div>
+
+                                    <p className="text-xs mt-2 text-gray-600">
+                                      {card.collected_stamps} / {card.required_stamps} Stamps
+                                    </p>
+                                  </div>
+
+                                  {card.reward_ready ||
+                                    card.collected_stamps >= card.required_stamps ? (
+                                    <div className="flex items-center text-green-600 text-sm font-semibold mt-3">
+                                      <CheckCircle className="w-4 h-4 mr-1" />
+                                      Reward Ready to Redeem
+                                    </div>
+                                  ) : null}
+                                </>
+                              )}
+                            </>
+                          )}
                         </div>
-
-                        {/* Reward Status */}
-                        {/* JOIN STAMP CARD */}
-                        {!card.joined ? (
-                          <button
-                            onClick={() => handleJoinStampCard(card.id)}
-                            className="mt-4 w-full bg-gradient-to-r from-[#EC3186] to-[#FF6D48] text-white py-2 rounded-full font-semibold"
-                          >
-                            Join Stamp Card
-                          </button>
-                        ) : (
-                          <>
-                            {/* Progress Bar */}
-                            <div className="mt-4">
-                              <div className="w-full bg-gray-200 rounded-full h-3">
-                                <div
-                                  className="bg-gradient-to-r from-[#EC3186] to-[#FF6D48] h-3 rounded-full"
-                                  style={{ width: `${progress}%` }}
-                                ></div>
-                              </div>
-
-                              <p className="text-xs mt-2 text-gray-600">
-                                {card.required_stamps}   /  {card.collected_stamps}Stamps
-                              </p>
-                            </div>
-
-                            {card.collected_stamps >= card.required_stamps && (
-                              <div className="flex items-center text-green-600 text-sm font-semibold mt-3">
-                                <CheckCircle className="w-4 h-4 mr-1" />
-                                Reward Ready to Redeem
-                              </div>
-                            )}
-                          </>
-                        )}
                       </div>
                     </div>
                   );
@@ -1046,6 +1235,7 @@ const mappedUserPrograms = (response.active_stamp_cards || []).flatMap(group => 
               <div className="mt-12 border-t border-pink-100"></div>
 
             </div>
+
           ))
         )}
       </section>
@@ -1054,7 +1244,7 @@ const mappedUserPrograms = (response.active_stamp_cards || []).flatMap(group => 
     AVAILABLE PROGRAMS
 ========================== */}
       <section className="mt-20">
-        <h2 className="text-3xl font-bold text-[#EC3186] mb-8">
+        <h2 className="text-3xl font-bold text-[#1e1b4b] mb-8">
           Discover More Programs
         </h2>
 
@@ -1067,59 +1257,88 @@ const mappedUserPrograms = (response.active_stamp_cards || []).flatMap(group => 
             {availablePrograms.map((program) => (
               <div
                 key={program.id}
-                className="bg-white rounded-3xl shadow-lg p-6 hover:shadow-xl transition"
+                className="bg-gradient-to-br
+from-pink-500
+via-purple-700
+to-blue-600
+p-[1px]
+rounded-3xl
+shadow-xl shadow-md rounded-3xl p- border border-pink-100"
               >
-                <img
-                  src={merchant.logo_url}
-                  className="w-full h-48 object-cover rounded-xl"
-                  alt={program.merchantName}
-                />
+                <div className="bg-white/95
+backdrop-blur-xl
+rounded-3xl
+">
 
-                <h3 className="flex justify-between text-xl text-black font-bold py-2">
-                  {program.merchantName}
-                  <span className="flex items-center gap-2 ml-1 font-semibold text-gray-700">
-                    <Star className="w-5 h-5 fill-yellow-400" />
-                    {merchant.rating}
-                  </span>
-                </h3>
+                  <img
+                    src={merchant.logo_url}
+                    className="w-full h-48 object-cover rounded-t-3xl"
+                    alt={program.merchantName}
+                  />
+                  <div className=" px-6">
+                    <h3 className="flex justify-between text-xl text-black font-bold py-2">
+                      {program.merchantName}
+                      <span className="flex items-center gap-2 ml-1 font-semibold text-gray-700">
+                        <Star className="w-5 h-5 fill-yellow-400" />
+                        {merchant.rating}
+                      </span>
+                    </h3>
 
-                <h3 className="text-xl font-bold text-gray-800">
-                  {program.name}
-                </h3>
+                    <h3 className="text-xl font-bold text-gray-800">
+                      {program.name}
+                    </h3>
 
-                <p className="text-sm text-gray-600 mt-2">
-                  {program.description}
-                </p>
+                    <p className="text-sm text-gray-600 mt-2">
+                      {program.description}
+                    </p>
 
-                <p className="text-xs text-gray-500 mt-2">
-                  Total Stamp Cards: {program.total_stampcards}
-                </p>
-                <p className="text-gray-600 text-sm">
-                  Category: {program.category}
-                </p>
+                    <p className="text-xs text-gray-500 mt-2">
+                      Total Stamp Cards: {program.total_stampcards}
+                    </p>
+                    <p className="text-gray-600 text-sm">
+                      Category: {program.category}
+                    </p>
 
-                <div className="text-sm text-gray-500">
-                  📍 {program.location} • {program.distanceKm} km
-                </div>
+                    <div className="text-sm text-gray-500">
+                      📍 {program.location} • {program.distanceKm} km
+                    </div>
 
-                <button
-                  onClick={() =>
-                    navigate(`/user/program/${program.id}`, {
-                      state: {
-                        program: {
-                          ...program,
-                          merchantLogo: merchant.logo_url,
-                          merchantName: merchant.name,
-                          location: merchant.address,
-                          merchantRating: merchant.rating,
-                        }
+                    <button
+                      onClick={() =>
+                        navigate(`/user/program/${program.id}`, {
+                          state: {
+                            program: {
+                              ...program,
+                              merchantLogo: merchant.logo_url,
+                              merchantName: merchant.name,
+                              location: merchant.address,
+                              merchantRating: merchant.rating,
+                            }
+                          }
+                        })
                       }
-                    })
-                  }
-                  className="mt-4 w-full bg-gradient-to-r from-[#EC3186] to-[#FF6D48] text-white py-2 rounded-full font-semibold"
-                >
-                  View Details
-                </button>
+                      className="mt-4 w-full  text-xl mb-6
+      items-center
+      gap-3
+      px-7
+      py-3.5
+      rounded-2xl
+      bg-gradient-to-r
+      from-pink-500
+      via-purple-700
+      to-blue-600
+      text-white
+      font-semibold
+      shadow-lg
+      hover:shadow-2xl
+      hover:scale-105
+      transition-all"
+                    >
+
+                      View Details
+                    </button>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
@@ -1170,19 +1389,23 @@ const mappedUserPrograms = (response.active_stamp_cards || []).flatMap(group => 
                     </p>
 
                     {/* Progress Bar */}
-                    <div className="mt-4">
-                      <div className="w-full bg-gray-200 rounded-full h-3">
-                        <div
-                          className="bg-gradient-to-r from-[#EC3186] to-[#FF6D48] h-3 rounded-full transition-all duration-500"
-                          style={{ width: `${progress}%` }}
-                        ></div>
-                      </div>
+                    {/* Progress */}
+                    {!(userProgram.reward_redeemed &&
+                      userProgram.reward_status === "redeemed") && (
+                        <div className="mt-4">
+                          <div className="w-full bg-gray-200 rounded-full h-3">
+                            <div
+                              className="bg-gradient-to-r from-[#EC3186] to-[#FF6D48] h-3 rounded-full transition-all duration-500"
+                              style={{ width: `${progress}%` }}
+                            />
+                          </div>
 
-                      <p className="text-xs mt-2 text-gray-600">
-                        {userProgram.collected_stamps} /{" "}
-                        {userProgram.required_stamps} Stamps Collected
-                      </p>
-                    </div>
+                          <p className="text-xs mt-2 text-gray-600">
+                            {userProgram.collected_stamps} / {userProgram.required_stamps} Stamps
+                            Collected
+                          </p>
+                        </div>
+                      )}
 
                     {/* Stats */}
                     <div className="mt-4 text-sm text-gray-600 space-y-1">
@@ -1193,7 +1416,18 @@ const mappedUserPrograms = (response.active_stamp_cards || []).flatMap(group => 
                     </div>
 
                     {/* Status */}
-                    {userProgram.status === "completed" ? (
+
+                    {userProgram.reward_redeemed &&
+                      userProgram.reward_status === "redeemed" ? (
+
+                      <div className="flex items-center mt-5 text-blue-600 font-semibold">
+                        <CheckCircle className="w-5 h-5 mr-2" />
+                        Reward Redeemed
+                      </div>
+
+                    ) : userProgram.reward_ready ||
+                      userProgram.status === "completed" ? (
+
                       <div className="flex items-center justify-between mt-4">
                         <div className="flex items-center text-green-600 text-sm font-semibold">
                           <CheckCircle className="w-4 h-4 mr-1" />
@@ -1204,12 +1438,14 @@ const mappedUserPrograms = (response.active_stamp_cards || []).flatMap(group => 
                           Redeem
                         </button>
                       </div>
+
                     ) : (
+
                       <div className="mt-4 text-sm text-[#EC3186] font-semibold">
-                        {userProgram.required_stamps -
-                          userProgram.collected_stamps}{" "}
-                        more stamps to unlock reward
+                        {userProgram.required_stamps - userProgram.collected_stamps} more stamps to
+                        unlock reward
                       </div>
+
                     )}
                   </div>
                 </div>
@@ -1218,6 +1454,8 @@ const mappedUserPrograms = (response.active_stamp_cards || []).flatMap(group => 
           </div>
         )}
       </section>
+
+
       {showFeedbackModal && (
         <div className="fixed inset-0 z-50 flex items-center text-black justify-center bg-black/50">
 

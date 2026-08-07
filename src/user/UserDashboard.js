@@ -137,28 +137,28 @@ const UserDashboard = () => {
 
   const userStats = [
     {
-      icon: <Gift className="w-10 h-10 text-[#EC3186]" />,
+      icon: <Gift className="w-10 h-10 text-white" />,
       title: "Rewards",
       value: dashboard?.cards?.rewards ?? 0,
     },
     {
-      icon: <Users className="w-10 h-10 text-[#EC3186]" />,
+      icon: <Users className="w-10 h-10 text-white" />,
       title: "Stamp Cards",
       value: dashboard?.cards?.stamp_cards ?? 0,
     },
     {
-      icon: <Star className="w-10 h-10 text-[#EC3186]" />,
+      icon: <Star className="w-10 h-10 text-white" />,
       title: "Total Points",
       value: dashboard?.user?.total_points ?? 0,
     },
   ];
 
-const pointsData = (
-  dashboard?.charts?.points_over_time || []
-).map((item) => ({
-  month: item.date,
-  points: item.points,
-}));
+  const pointsData = (
+    dashboard?.charts?.points_over_time || []
+  ).map((item) => ({
+    month: item.date,
+    points: item.points,
+  }));
 
   console.log("📊 Points chart data:", pointsData);
 
@@ -180,31 +180,51 @@ const pointsData = (
 
       <main className="px-4 sm:px-6 md:px-10 lg:px-16 space-y-10">
         {/* Greeting */}
-        <div className="pt-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          {/* Left side text */}
-          <div>
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+
+          <div className="flex items-center gap-4">
+
+            <div
+              className="
+      w-20
+      h-20
+      rounded-3xl
+      bg-gradient-to-br
+      from-pink-500
+      to-purple-700
+      flex
+      items-center
+      justify-center
+      shadow-xl
+      "
+            >
+              <Users className="text-white w-10 h-10" />
+            </div>
+
             <div>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-2">
-                Welcome back, {dashboard?.user?.name || "User"}!
+              <h1 className="text-5xl font-bold text-[#1e1b4b]">
+                Welcome back, {dashboard?.user?.name}
               </h1>
 
-              <p className="text-white text-lg">Track your rewards, stamps, points, and favorite merchants.</p>
+              <p className="text-xl text-gray-600 mt-2">
+                Track rewards, loyalty cards, points and favorite merchants.
+              </p>
             </div>
+
           </div>
 
           {/* Right side button */}
           <div className="flex md:block">
             <NeonGradientButton
-              label="QR Code"
+              label="My QR Code"
+              icon={<QrCode size={22} />}
               onClick={() => navigate("/user/qrcode")}
-              customColors={{
-                from: "#ff7cb7ff",
-                via: "#EC3186",
-                to: "#ff7cb7ff",
-                shadow: "#EC3186",
-              }}
-              icon={<QrCode size={24} />}
-              className="py-3 px-5 text-lg md:text-xl"
+              className="
+    px-8
+    py-4
+    rounded-2xl
+    shadow-xl
+  "
             />
           </div>
         </div>
@@ -216,24 +236,52 @@ const pointsData = (
           {userStats.map((stat, index) => (
             <div
               key={index}
-              className={`relative overflow-hidden rounded-2xl shadow-xl cursor-pointer transform hover:scale-105 transition-all duration-300`}
-              style={{
-                background: "#FFFFFF",
-              }}
+              className="
+                          bg-gradient-to-br
+                          from-pink-500
+                          via-purple-700
+                          to-blue-600
+                          p-[1px]
+                          rounded-3xl
+                          shadow-2xl
+                          hover:scale-[1.02]
+                          transition-all
+                          "
             >
-              {/* Decorative Glow Circle */}
-              <div className="absolute -top-6 -right-6 w-24 h-24 rounded-full opacity-20 bg-white blur-3xl"></div>
+              <div
+                className="
+bg-white/95
+backdrop-blur-xl
+rounded-3xl
 
-              <div className="relative z-10 p-6 flex flex-col gap-3">
-                {/* Top Row: Title + Icon */}
-                <div className="flex justify-between items-center">
-                  <span className="text-[#EC3186] font-semibold text-xl md:text-2xl">{stat.title}</span>
-                  <div className="p-3 rounded-full bg-white/20">{stat.icon}</div>
+"
+              >
+                {/* Decorative Glow Circle */}
+                <div className="absolute -top-6 -right-6 w-24 h-24 rounded-full opacity-20 bg-white blur-3xl"></div>
+
+                <div className="relative z-10 p-6 flex flex-col gap-3">
+                  {/* Top Row: Title + Icon */}
+                  <div className="flex justify-between items-center">
+                    <span className="text-[#1e1b4b] font-medium font-semibold text-xl md:text-2xl">{stat.title}</span>
+                    <div
+                      className="
+w-14
+h-14
+rounded-2xl
+bg-gradient-to-br
+from-pink-500
+to-purple-700
+flex
+items-center
+justify-center
+"
+                    >{stat.icon}</div>
+                  </div>
+
+                  {/* Main Value */}
+                  <span className="text-[#1e1b4b] text-3xl md:text-4xl font-bold">{stat.value}</span>
+
                 </div>
-
-                {/* Main Value */}
-                <span className="text-[#EC3186] text-3xl md:text-4xl font-bold">{stat.value}</span>
-
               </div>
             </div>
           ))}
@@ -241,63 +289,230 @@ const pointsData = (
 
 
         {/* Charts */}
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-10">
-          {/* Points Earned Line Chart */}
-          <div className="relative bg-white rounded-3xl shadow-xl p-6 overflow-hidden">
-            <div className="absolute -top-6 -right-6 w-28 h-28 rounded-full opacity-20 bg-[#EC3186] blur-3xl"></div>
+        <section className="grid grid-cols-1 xl:grid-cols-2 gap-8 mt-10">
 
-            <h3 className="text-3xl font-bold mb-4 text-[#EC3186] ">Points Earned Over Time</h3>
-            <div className="h-80">
-              {pointsData.length === 0 ? (
-                <div className="h-80 flex items-center justify-center text-gray-400">
-                  No points activity yet
+          {/* Points Chart */}
+          <div
+            className="
+    relative
+    overflow-hidden
+    bg-gradient-to-br
+    from-pink-500
+    via-purple-700
+    to-blue-600
+    p-[1px]
+    rounded-3xl
+    shadow-2xl
+    "
+          >
+            {/* Glow */}
+            <div className="absolute -top-20 -right-20 w-56 h-56 bg-pink-400/30 blur-[120px] rounded-full" />
+
+            <div
+              className="
+      relative
+      bg-white/95
+      backdrop-blur-xl
+      rounded-3xl
+      p-6
+      "
+            >
+
+              {/* Heading */}
+              <div className="flex items-center gap-4 mb-6">
+
+                <div
+                  className="
+          w-14
+          h-14
+          rounded-2xl
+          bg-gradient-to-br
+          from-pink-500
+          to-purple-700
+          flex
+          items-center
+          justify-center
+          shadow-lg
+          "
+                >
+                  <Star className="text-white" size={26} />
                 </div>
-              ) : (
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={pointsData}>
-                    <CartesianGrid stroke="#f0f0f0" />
-                    <XAxis dataKey="month" />
-                    <YAxis />
-                    <Tooltip />
-                    <Line type="monotone" dataKey="points" stroke="#EC3186" strokeWidth={3} dot={{ r: 5 }} activeDot={{ r: 7 }} />
-                  </LineChart>
-                </ResponsiveContainer>
-              )}
+
+                <div>
+                  <h3 className="text-2xl font-bold text-[#1e1b4b]">
+                    Points Earned
+                  </h3>
+
+                  <p className="text-gray-500">
+                    Monthly loyalty points
+                  </p>
+                </div>
+
+              </div>
+
+              <div
+                className="
+        h-80
+        rounded-2xl
+        bg-gradient-to-r
+        from-pink-50
+        via-purple-50
+        to-blue-50
+        border
+        border-purple-100
+        p-3
+        "
+              >
+                {pointsData.length === 0 ? (
+                  <div className="h-full flex items-center justify-center text-gray-400">
+                    No points activity yet
+                  </div>
+                ) : (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={pointsData}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
+
+                      <XAxis
+                        dataKey="month"
+                        tick={{ fill: "#6B7280" }}
+                      />
+
+                      <YAxis
+                        tick={{ fill: "#6B7280" }}
+                      />
+
+                      <Tooltip />
+
+                      <Line
+                        type="monotone"
+                        dataKey="points"
+                        stroke="#7C3AED"
+                        strokeWidth={4}
+                        dot={{
+                          fill: "#EC3186",
+                          strokeWidth: 2,
+                          r: 5,
+                        }}
+                        activeDot={{
+                          r: 8,
+                        }}
+                      />
+                    </LineChart>
+                  </ResponsiveContainer>
+                )}
+              </div>
 
             </div>
           </div>
 
-          {/* Rewards Distribution Pie Chart */}
-          <div className="relative bg-white rounded-3xl shadow-xl p-6 overflow-hidden">
-            <div className="absolute -top-6 -right-6 w-28 h-28 rounded-full opacity-20 bg-[#FFD600] blur-3xl"></div>
+          {/* Rewards Distribution */}
 
-            <h3 className="text-3xl font-bold mb-4 text-[#EC3186]">Rewards Distribution</h3>
-            <div className="h-80 flex items-center justify-center">
-              {rewardsData.length === 0 ? (
-                <div className="h-80 flex items-center justify-center text-gray-400">
-                  No rewards claimed yet
+          <div
+            className="
+    relative
+    overflow-hidden
+    bg-gradient-to-br
+    from-pink-500
+    via-purple-700
+    to-blue-600
+    p-[1px]
+    rounded-3xl
+    shadow-2xl
+    "
+          >
+
+            <div className="absolute -bottom-20 -left-20 w-56 h-56 bg-blue-400/30 blur-[120px] rounded-full" />
+
+            <div
+              className="
+      relative
+      bg-white/95
+      backdrop-blur-xl
+      rounded-3xl
+      p-6
+      "
+            >
+
+              <div className="flex items-center gap-4 mb-6">
+
+                <div
+                  className="
+          w-14
+          h-14
+          rounded-2xl
+          bg-gradient-to-br
+          from-pink-500
+          to-purple-700
+          flex
+          items-center
+          justify-center
+          shadow-lg
+          "
+                >
+                  <Gift className="text-white" size={26} />
                 </div>
-              ) : (
-                <ResponsiveContainer width="80%" height="100%">
-                  <PieChart>
-                    <Pie
-                      data={rewardsData}
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={40}
-                      outerRadius={80}
-                      dataKey="value"
-                      label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
-                    >
-                      {rewardsData.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={COLORS[index]} />
-                      ))}
-                    </Pie>
-                  </PieChart>
-                </ResponsiveContainer>
-              )}
+
+                <div>
+                  <h3 className="text-2xl font-bold text-[#1e1b4b]">
+                    Rewards Distribution
+                  </h3>
+
+                  <p className="text-gray-500">
+                    Claimed rewards overview
+                  </p>
+                </div>
+
+              </div>
+
+              <div
+                className="
+        h-80
+        rounded-2xl
+        bg-gradient-to-r
+        from-pink-50
+        via-purple-50
+        to-blue-50
+        border
+        border-purple-100
+        flex
+        items-center
+        justify-center
+        "
+              >
+                {rewardsData.length === 0 ? (
+                  <div className="text-gray-400">
+                    No rewards claimed yet
+                  </div>
+                ) : (
+                  <ResponsiveContainer width="90%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={rewardsData}
+                        cx="50%"
+                        cy="50%"
+                        outerRadius={95}
+                        innerRadius={55}
+                        paddingAngle={3}
+                        dataKey="value"
+                      >
+                        {rewardsData.map((entry, index) => (
+                          <Cell
+                            key={index}
+                            fill={COLORS[index % COLORS.length]}
+                          />
+                        ))}
+                      </Pie>
+
+                      <Tooltip />
+                    </PieChart>
+                  </ResponsiveContainer>
+                )}
+              </div>
+
             </div>
+
           </div>
+
         </section>
 
 
@@ -307,7 +522,12 @@ const pointsData = (
             <div
               key={index}
               onClick={() => navigate(action.route)}
-              className="relative overflow-hidden rounded-3xl shadow-lg transform hover:scale-105 hover:shadow-2xl transition-all duration-300 cursor-pointer bg-gradient-to-br from-[#EC3186] to-[#FF6D48] p-6 flex flex-col items-center justify-center"
+              className="relative overflow-hidden rounded-3xl shadow-lg transform hover:scale-105 hover:shadow-2xl transition-all duration-300 cursor-pointer bg-gradient-to-br
+from-pink-500
+via-purple-700
+to-blue-600
+rounded-3xl
+shadow-2xl p-6 flex flex-col items-center justify-center"
             >
               {/* Glow circles */}
               <div className="absolute -top-8 -right-8 w-24 h-24 rounded-full opacity-20 bg-white blur-2xl"></div>
@@ -326,7 +546,29 @@ const pointsData = (
 
         {/* Notifications */}
         <section className="mt-10">
-          <h2 className="text-3xl font-bold mb-6">Notifications</h2>
+          <div className="flex items-center gap-3 mb-6">
+
+            <div
+              className="
+w-14
+h-14
+rounded-2xl
+bg-gradient-to-br
+from-pink-500
+to-purple-700
+flex
+items-center
+justify-center
+"
+            >
+              <Bell className="text-white" />
+            </div>
+
+            <h2 className="text-4xl font-bold text-[#1e1b4b]">
+              Notifications
+            </h2>
+
+          </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {notifications.length === 0 ? (
               <div className="text-gray-400 text-center py-10">
@@ -334,25 +576,41 @@ const pointsData = (
               </div>
             ) : (
               notifications.map((note, index) => (
-               <div
-  key={index}
-  onClick={() => navigate("/user/notifications")}
-  className="relative overflow-hidden rounded-2xl shadow-lg bg-white p-6 cursor-pointer hover:shadow-xl transition-all duration-300"
->
-              
-                  <div className="flex items-start gap-3 sm:gap-4">
-                    <div className="p-3 bg-[#EC3186] rounded-full">
-                      <Bell className="w-6 h-6 text-white" />
-                    </div>
+                <div
+                  key={index}
+                  onClick={() => navigate("/user/notifications")}
+                  className="relative overflow-hidden rounded-2xl shadow-lg bg-gradient-to-br
+                      from-pink-500
+                      via-purple-700
+                      to-blue-600
+                      p-[1px]
+                      rounded-3xl
+                      shadow-xl p-6 cursor-pointer hover:shadow-xl transition-all duration-300"
+                >
+                  <div
+                    className="
+                      bg-white/95
+                      backdrop-blur-xl
+                      rounded-3xl
+                      p-6
+                      "
+                  >
+                    <div className="flex items-start gap-3 sm:gap-4">
+                      <div className="p-3 bg-gradient-to-br
+                      from-pink-500
+                      to-purple-700 rounded-full">
+                        <Bell className="w-6 h-6 text-white" />
+                      </div>
 
-                    <div>
-                      <h3 className="font-semibold text-gray-800 text-lg">
-                        {note.title}
-                      </h3>
-                      <p className="text-gray-600">{note.message}</p>
-                      <p className="text-xs text-gray-400 mt-1">
-                        {new Date(note.created_at).toLocaleString()} • {note.status}
-                      </p>
+                      <div>
+                        <h3 className="font-semibold text-gray-800 text-lg">
+                          {note.title}
+                        </h3>
+                        <p className="text-gray-600">{note.message}</p>
+                        <p className="text-xs text-gray-400 mt-1">
+                          {new Date(note.created_at).toLocaleString()} • {note.status}
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </div>

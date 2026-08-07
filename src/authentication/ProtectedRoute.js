@@ -23,7 +23,9 @@ const currentUser = JSON.parse(stored);
 // Support different possible role fields used across codebases
 const userRole = currentUser?.role || currentUser?.user_role || currentUser?.userType || null;
 
-
+console.log("Current User:", currentUser);
+console.log("User Role:", userRole);
+console.log("Required Role:", role);
 // If no role restriction, let any authenticated user pass
 if (!role) return <Outlet />;
 

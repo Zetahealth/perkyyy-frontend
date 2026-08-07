@@ -48,40 +48,107 @@ const features = [
 
 function AudienceSection() {
     return (
-        <section className="relative bg-[#ffed88ff] py-16 px-6 flex justify-center overflow-hidden">
-            {/* Circular overlay */}
-            <div className="absolute w-[730px] h-[730px] bg-[#FCDD27] rounded-full top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0"></div>
+<section className="relative py-24 px-6 overflow-hidden bg-gradient-to-br from-pink-50 via-white to-blue-50">
 
-            {/* Content */}
-            <div className="relative flex flex-col items-center z-10 w-full max-w-7xl py-16">
-                <h2 className="text-4xl md:text-6xl text-[#EC3186] font-bold mb-12 py-4 text-center">
-                    Our <span className='text-blue-600'>Target</span> Audience
-                </h2>
+    {/* Background Glow */}
+    <div className="absolute top-0 left-0 w-96 h-96 bg-pink-400/10 blur-[140px] rounded-full" />
+    <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-400/10 blur-[140px] rounded-full" />
 
-                <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-8 w-full">
-                    {features.map((feature, idx) => (
+    <div className="relative max-w-7xl mx-auto">
+
+        {/* Header */}
+        <div className="text-center mb-16">
+
+
+            <h2 className="mt-6 text-5xl lg:text-6xl font-bold text-[#1e1b4b]">
+                Our Target Audience
+            </h2>
+
+            <p className="mt-5 text-xl text-gray-500 max-w-3xl mx-auto leading-8">
+                Perkyyy helps businesses across multiple industries create
+                engaging loyalty programs and retain more customers.
+            </p>
+
+        </div>
+
+        {/* Grid */}
+        <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-8">
+
+            {features.map((feature, idx) => (
+
+                <div
+                    key={idx}
+                    className="
+                    bg-gradient-to-br
+                    from-pink-500
+                    via-purple-700
+                    to-blue-600
+                    p-[1px]
+                    rounded-[30px]
+                    shadow-2xl
+                    hover:scale-105
+                    hover:shadow-purple-300/30
+                    transition-all
+                    duration-300
+                    "
+                >
+
+                    <div
+                        className="
+                        relative
+                        bg-white/95
+                        backdrop-blur-xl
+                        rounded-[30px]
+                        p-8
+                        h-full
+                        overflow-hidden
+                        text-center
+                        "
+                    >
+
+                        {/* Glow */}
+                        <div className="absolute -top-10 -right-10 w-32 h-32 bg-pink-400/10 rounded-full blur-3xl" />
+
+                        {/* Image */}
                         <div
-                            key={idx}
-                            className="bg-white p-4 px-8 rounded-3xl shadow flex flex-col items-center text-center 
-                           
+                            className="
+                            w-24
+                            h-24
+                            mx-auto
+                            rounded-3xl
+                            bg-gradient-to-br
+                            from-pink-100
+                            via-purple-100
+                            to-blue-100
+                            flex
+                            items-center
+                            justify-center
+                            mb-6
                             "
-                            //  hover:border-2 border-[#EC3186] hover:scale-105 transition-transform duration-300
                         >
-                            {/* Image */}
                             <img
                                 src={feature.img}
                                 alt={feature.title}
-                                className="w-24 h-24 object-contain mb-6"
+                                className="w-16 h-16 object-contain"
                             />
-                            {/* Title */}
-                            <h3 className="text-xl md:text-2xl font-bold text-[#EC3186] ">
-                                {feature.title}
-                            </h3>
                         </div>
-                    ))}
+
+                        {/* Title */}
+                        <h3 className="text-xl font-bold text-[#1e1b4b] leading-8">
+                            {feature.title}
+                        </h3>
+
+                    </div>
+
                 </div>
-            </div>
-        </section>
+
+            ))}
+
+        </div>
+
+    </div>
+
+</section>
     )
 }
 

@@ -89,6 +89,8 @@ const MerchantDashboard = () => {
   const [showRedeemModal, setShowRedeemModal] = useState(false);
   const [showRedeemConfirm, setShowRedeemConfirm] = useState(false);
   const [redeemCard, setRedeemCard] = useState(null);
+  const [stampConditions, setStampConditions] = useState([]);
+  const [conditionsLoading, setConditionsLoading] = useState(false);
 
 
   const scannerRef = useRef(null);
@@ -125,49 +127,47 @@ const MerchantDashboard = () => {
   /* -------------------- QR SCANNING -------------------- */
   useEffect(() => {
     if (isScanning && !scanned) {
-      const html5QrCode = new Html5Qrcode("qr-reader");
 
-      const facingMode = navigator.userAgent.match(/Mobi/)
-        ? { exact: "environment" }
-        : "user";
+      const cameraConfig = {
+        facingMode: "environment",
+      };
 
-      navigator.mediaDevices
-        .getUserMedia({ video: true })
-        .then(() => {
-          html5QrCode.start(
-            { facingMode },
-            { fps: 10, qrbox: { width: 320, height: 320 } },
-            (decodedText) => {
-              if (hasScannedRef.current) return; // ⛔ HARD LOCK
+const html5QrCode = new Html5Qrcode("qr-reader");
 
-              hasScannedRef.current = true;
+html5QrCode.start(
+  { facingMode: "environment" },
+  {
+    fps: 10,
+    qrbox: 250,
+  },
+  (decodedText) => {
+    if (hasScannedRef.current) return;
 
-              console.log("📸 QR Scanned:", decodedText);
+    hasScannedRef.current = true;
 
-              const userId = extractUserIdFromQR(decodedText);
-              if (!userId) {
-                setError("Invalid QR code");
-                return;
-              }
+    console.log("QR Scanned:", decodedText);
 
-              setScanned(true);
-              setIsScanning(false);
-              setError("");
+    const userId = extractUserIdFromQR(decodedText);
 
-              hardStopScanner();       // ⛔ kill camera loop
-              fetchUserProfile(userId);
-            },
-            (err) => {
-              if (err?.name !== "NotFoundException") {
-                console.warn("QR scan error:", err);
-              }
-            }
+    if (!userId) {
+      setError("Invalid QR code");
+      return;
+    }
 
-          );
-        })
-        .catch(() => setError("Camera access denied or unsupported"));
+    setScanned(true);
+    setIsScanning(false);
+    setError("");
 
-      scannerRef.current = html5QrCode;
+    hardStopScanner();
+    fetchUserProfile(userId);
+  },
+  (errorMessage) => {
+    // Ignore "not found" while scanning
+    if (!String(errorMessage).includes("NotFound")) {
+      console.log("Scanner:", errorMessage);
+    }
+  }
+);
     }
 
     // return () => stopScanner();
@@ -354,50 +354,50 @@ const MerchantDashboard = () => {
   };
 
 
-const handleRedeemStamp = async () => {
-  if (!redeemCard) return;
+  const handleRedeemStamp = async () => {
+    if (!redeemCard) return;
 
-  if (redeemCard?.reward_redeemed) {
-    alert("❌ Reward already redeemed");
-    return;
-  }
-
-  try {
-    setRedeemLoading(true);
-
-    const merchant = JSON.parse(localStorage.getItem("currentUser"));
-
-    const res = await cashierRewardService.redeemStamp({
-      user_id: userProfile.id,
-      business_id: merchant.business_id, // ✅ FIXED
-      cashier_id: merchant.id,           // (backend expects actor_id)
-      stamp_id: redeemCard.stamp_id,
-    });
-
-    console.log("🎁 Redeem Response:", res);
-
-    setRedeemResult(res);
-    setShowRedeemModal(true);
-
-    await fetchUserProfile(userProfile.id);
-
-  } catch (err) {
-    console.error("❌ Redeem failed", err);
-
-    const errorData = err?.response?.data;
-
-    if (errorData) {
-      setRedeemResult(errorData);
-      setShowRedeemModal(true);
-    } else {
-      setError("Failed to redeem reward");
+    if (redeemCard?.reward_redeemed) {
+      alert("❌ Reward already redeemed");
+      return;
     }
-  } finally {
-    setRedeemLoading(false);
-    setShowRedeemConfirm(false);
-    setRedeemCard(null);
-  }
-};
+
+    try {
+      setRedeemLoading(true);
+
+      const merchant = JSON.parse(localStorage.getItem("currentUser"));
+
+      const res = await cashierRewardService.redeemStamp({
+        user_id: userProfile.id,
+        business_id: merchant.business_id, // ✅ FIXED
+        cashier_id: merchant.id,           // (backend expects actor_id)
+        stamp_id: redeemCard.stamp_id,
+      });
+
+      console.log("🎁 Redeem Response:", res);
+
+      setRedeemResult(res);
+      setShowRedeemModal(true);
+
+      await fetchUserProfile(userProfile.id);
+
+    } catch (err) {
+      console.error("❌ Redeem failed", err);
+
+      const errorData = err?.response?.data;
+
+      if (errorData) {
+        setRedeemResult(errorData);
+        setShowRedeemModal(true);
+      } else {
+        setError("Failed to redeem reward");
+      }
+    } finally {
+      setRedeemLoading(false);
+      setShowRedeemConfirm(false);
+      setRedeemCard(null);
+    }
+  };
 
   /* -------------------- ADD POINTS -------------------- */
   // const handleAddPoints = async () => {
@@ -457,6 +457,41 @@ const handleRedeemStamp = async () => {
     hardStopScanner(); // stop camera
   };
 
+
+  const fetchStampConditions = async (stampId) => {
+    try {
+
+      setConditionsLoading(true);
+
+      const res =
+        await cashierRewardService.getStampConditions(
+          stampId
+        );
+
+      console.log(
+        "📋 Stamp Conditions:",
+        res
+      );
+
+      setStampConditions(
+        res?.conditions || []
+      );
+
+    } catch (error) {
+
+      console.error(
+        "❌ Failed loading conditions:",
+        error
+      );
+
+      setStampConditions([]);
+
+    } finally {
+
+      setConditionsLoading(false);
+    }
+  };
+
   // 🖨 PRINT
   const handlePrint = () => {
     window.print();
@@ -504,60 +539,120 @@ const handleRedeemStamp = async () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#fcd600ff] text-white font-sans pt-32 px-4 md:px-12 relative overflow-hidden">
+    <div className="min-h-screen  text-white font-sans pt-32 px-4 md:px-12 relative overflow-hidden">
 
 
       {/* Dashboard */}
       <div className="flex-1 overflow-y-auto flex justify-center relative z-10">
         <div className="w-full max-w-7xl space-y-6">
           {/* Greeting */}
-          <div className="w-full max-w-3xl mx-auto space-y-6">
-            <div className=" bg-white shadow rounded-lg p-6 text-center">
-              <h2 className="text-3xl md:text-5xl font-bold text-[#FF6748]">
-                Hello, {currentUser.full_name?.split(" ")[0] || "Merchant"}!
-              </h2>
-              <p className="text-gray-400 text-xl mt-2">
-                Manage your loyalty program with QR codes
-              </p>
+          <div className="w-full max-w-3xl mx-auto space-y-6 ">
+            <div className=" p-6 text-center bg-gradient-to-br from-pink-500 via-purple-700 to-blue-600 
+                                    p-[1px] rounded-3xl shadow-2xl">
+              <div className="bg-white/95 backdrop-blur-xl p-5 rounded-3xl h-full">
+                <h2 className="text-3xl md:text-5xl font-bold text-[#FF6748]">
+                  Hello, {currentUser.full_name?.split(" ")[0] || "Merchant"}!
+                </h2>
+                <p className="text-gray-400 text-xl my-2">
+                  Manage your loyalty program with QR codes
+                </p>
+                <div className=" 
+                          px-4
+                          py-2
+                          rounded-full
+                          bg-gradient-to-r
+                          from-pink-100
+                          via-purple-100
+                          to-blue-100
+                          text-[#EC3186]
+                          text-sm
+                          font-semibold
+                          shadow rounded-lg p-6 text-center">
+                  <h3 className="text-2xl font-semibold text-gray-800 mb-2">
+                    Merchant Information
+                  </h3>
+                  <p className="text-gray-700 text-lg">
+                    <strong>Email:</strong> {currentUser.email}
+                  </p>
+                  <p className="text-gray-700 text-lg">
+                    <strong>Phone:</strong> {currentUser.phone_number}
+                  </p>
+                  {/* <p className="text-gray-700">
+                                    <strong>Role:</strong> {currentUser.role}
+                                  </p> */}
+                </div>
+              </div>
             </div>
 
             {/* Merchant Info */}
-            <div className="  bg-white shadow rounded-lg p-6 text-center">
-              <h3 className="text-lg font-semibold text-gray-800 mb-2">
-                Merchant Information
-              </h3>
-              <p className="text-gray-700">
-                <strong>Email:</strong> {currentUser.email}
-              </p>
-              <p className="text-gray-700">
-                <strong>Phone:</strong> {currentUser.phone_number}
-              </p>
-              <p className="text-gray-700">
-                <strong>Role:</strong> {currentUser.role}
-              </p>
-            </div>
+
 
             {/* Merchant QR Code */}
-            <div className=" bg-white shadow rounded-lg p-6 text-center">
-              <h3 className="text-lg md:text-xl font-semibold text-gray-800 mb-4">
-                Your Merchant QR Code
-              </h3>
-              <div className="bg-[#FFD9D1] rounded-lg flex justify-center p-4 my-3">
-                {currentUser.qr_code_url ? (
-                  <img
-                    src={currentUser.qr_code_url}
-                    alt="Merchant QR Code"
-                    className="w-64 h-64 md:w-72 md:h-72 object-contain"
-                  />
-                ) : (
-                  <p className="text-gray-500">QR Code not available</p>
-                )}
+            <div
+              className="
+                      bg-gradient-to-br
+                      from-pink-500
+                      via-purple-700
+                      to-blue-600
+                      p-[1px]
+                      rounded-[32px]
+                      shadow-2xl
+                      hover:shadow-purple-300/40
+                      transition-all
+                      duration-300
+                    "
+            >
+              <div
+                className="
+                        relative
+                        bg-white/95
+                        backdrop-blur-xl
+                        rounded-[32px]
+                        p-8
+                        overflow-hidden
+                        text-center
+                      "
+              >
+                {/* Glow */}
+                <div className="absolute -top-10 -right-10 w-40 h-40 bg-pink-400/10 rounded-full blur-3xl"></div>
+
+                {/* Badge */}
+                <div className="inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-pink-100 via-purple-100 to-blue-100 text-[#EC3186] font-semibold text-sm mb-6">
+                  Merchant QR
+                </div>
+
+                {/* Heading */}
+                {/* <h3 className="text-2xl font-bold text-[#1e1b4b] mb-8">
+                        Your Merchant QR Code
+                      </h3> */}
+
+                {/* QR Container */}
+                <div className="rounded-3xl bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 border border-purple-100 p-6 flex justify-center items-center shadow-inner">
+
+                  {currentUser.qr_code_url ? (
+                    <img
+                      src={currentUser.qr_code_url}
+                      alt="Merchant QR Code"
+                      className="w-64 h-64 md:w-72 md:h-72 object-contain rounded-2xl bg-white shadow-lg"
+                    />
+                  ) : (
+                    <p className="text-gray-500 text-lg">
+                      QR Code not available
+                    </p>
+                  )}
+
+                </div>
+
+                {/* Description */}
+                <p className="mt-6 text-gray-500 text-lg leading-7 max-w-md mx-auto">
+                  Share this QR code with customers so they can quickly scan,
+                  join stamp cards, and participate in your loyalty program.
+                </p>
               </div>
-              <p className="text-gray-400 text-sm mt-2">
-                Share this QR with customers to let them scan and earn stamps
-              </p>
             </div>
           </div>
+
+
           <div className="flex flex-row gap-4 items-center justify-center">
             {/* Apple Wallet Link */}
             {currentUser.apple_wallet_pass_url && (
@@ -605,44 +700,69 @@ const handleRedeemStamp = async () => {
                 {scanned && userProfile ? (
                   <>
                     {/* USER INFO */}
-                    <div className="bg-white shadow-lg rounded-3xl p-8">
-                      <div className="flex items-center gap-4">
-                        <div className="w-20 h-20 bg-[#EC3186]/10 rounded-full flex items-center justify-center">
-                          <User className="w-12 h-12 text-[#EC3186]" />
+                    <div className="
+                                  bg-gradient-to-br
+                                  from-pink-500
+                                  via-purple-700
+                                  to-blue-600
+                                  p-[1px]
+                                  rounded-3xl
+                                  shadow-2xl
+                                  ">
+                      <div
+                        className="
+                                  bg-white/95
+                                  backdrop-blur-xl
+                                  rounded-3xl
+                                  p-8
+                                  "
+                      >
+                        <div className="flex items-center gap-4">
+                          <div className="w-20 h-20 bg-[#EC3186]/10 rounded-full flex items-center justify-center">
+                            <User className="w-12 h-12 text-[#EC3186]" />
+                          </div>
+                          <div>
+                            <h2 className="text-2xl font-bold">{userProfile.name}</h2>
+                            <p className="text-gray-600">{userProfile.email}</p>
+                            <p className="text-[#EC3186] font-semibold">
+                              {userProfile.program_name}
+                            </p>
+                          </div>
+                          <button onClick={handleRescan} className="ml-auto text-red-500">
+                            <X />
+                          </button>
                         </div>
-                        <div>
-                          <h2 className="text-2xl font-bold">{userProfile.name}</h2>
-                          <p className="text-gray-600">{userProfile.email}</p>
-                          <p className="text-[#EC3186] font-semibold">
-                            {userProfile.program_name}
-                          </p>
-                        </div>
-                        <button onClick={handleRescan} className="ml-auto text-red-500">
-                          <X />
-                        </button>
-                      </div>
-                      <div className="mt-4 text-gray-700 space-y-1 ">
-                        <p className="text-lg font-semibold text-yellow-600 bg-yellow-100 px-3 py-1 rounded-full inline-block w-fit">
-                          🌟 Tier: {userProfile.tier}
-                        </p>
 
-                        <p>Member Since: <span className="font-semibold text-black">{userProfile.member_since}</span></p>
-                        <p>Last Visit: <span className="font-semibold">{userProfile.last_visit}</span></p>
-                        <p>Favorite item: <span className="font-semibold">{userProfile.favorite_item}</span></p>
-                        <p>User Streak: <span className="font-semibold">{userProfile.streak_days}</span></p>
+                        <div className="mt-4 text-gray-700 space-y-1 ">
+                          <p className="text-lg font-semibold text-yellow-600 bg-yellow-100 px-3 py-1 rounded-full inline-block w-fit">
+                            🌟 Tier: {userProfile.tier}
+                          </p>
+
+                          <p>Member Since: <span className="font-semibold text-black">{userProfile.member_since}</span></p>
+                          <p>Last Visit: <span className="font-semibold">{userProfile.last_visit}</span></p>
+                          <p>Favorite item: <span className="font-semibold">{userProfile.favorite_item}</span></p>
+                          <p>User Streak: <span className="font-semibold">{userProfile.streak_days}</span></p>
+                        </div>
                       </div>
                     </div>
                     {/* POINTS */}
-                    <div className="bg-[#fff2f9] p-6 rounded-2xl border-2 border-[#EC3186] grid grid-cols-3 text-center">
+                    <div className="bg-gradient-to-r
+                  from-pink-50
+                  via-purple-50
+                  to-blue-50
+                  border
+                  border-purple-100
+                  rounded-3xl  p-6 grid grid-cols-3 text-center">
+
                       <div>
                         <span>Current Points</span>
-                        <h3 className="text-2xl font-bold text-[#EC3186]">
+                        <h3 className="text-4xl font-bold text-[#1e1b4b]">
                           {userProfile.points ?? 0}
                         </h3>
                       </div>
                       <div>
                         <span>Total Rewards</span>
-                        <h3 className="text-2xl font-bold text-[#EC3186]">
+                        <h3 className="text-4xl font-bold text-[#1e1b4b]">
                           {rewardHistory.length}
                         </h3>
                       </div>
@@ -707,15 +827,13 @@ const handleRedeemStamp = async () => {
 
             {/* STAMP CARDS */}
             {scanned && userProfile && (
-              <div className="pt-12">
+              <div className="">
                 <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                   <Gift /> Stamp Cards
                 </h3>
 
                 {joinedStamps.length === 0 ? (
-                  <div>
-                    <p className="text-gray-500">No stamp cards found</p>
-                  </div>
+                  <p className="text-gray-500">No stamp cards found</p>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {sortedStamps.map((card) => {
@@ -734,8 +852,8 @@ const handleRedeemStamp = async () => {
                       return (
                         <div
                           key={card.stamp_id}
-                          className={`bg-white p-5 space-y-3 rounded-2xl shadow-lg border 
-              ${isExpired ? "opacity-60 border-red-300" : ""}`}
+                          className={`bg-white p-5 space-y-3 rounded-2xl text-black shadow-lg border 
+                        ${isExpired ? "opacity-60 border-red-300" : ""}`}
                         >
                           {/* IMAGE */}
                           <img
@@ -745,7 +863,7 @@ const handleRedeemStamp = async () => {
                               "https://via.placeholder.com/300"
                             }
                             alt={card.card_title}
-                            className="w-full h-48 object-cover rounded-2xl"
+                            className="w-full h-56 object-cover rounded-2xl"
                           />
 
                           {/* HEADER */}
@@ -754,7 +872,7 @@ const handleRedeemStamp = async () => {
                               {card.merchant?.name}
                             </h2>
 
-                            <span className="text-xs font-semibold bg-[#EC3186]/10 text-[#EC3186] px-2 py-1 rounded-full">
+                            <span className="text-xs font-semibold bg-gradient-to-br from-pink-500 to-purple-700 text-white px-2 py-1 rounded-full">
                               {card.program_title}
                             </span>
                           </div>
@@ -826,7 +944,12 @@ const handleRedeemStamp = async () => {
                             )}
                           </div>
 
+
+
                           {/* ACTION */}
+
+                          {/* ACTION */}
+
                           {isExpired ? (
                             <button
                               disabled
@@ -834,6 +957,7 @@ const handleRedeemStamp = async () => {
                             >
                               Expired
                             </button>
+
                           ) : card.reward_redeemed ? (
                             <button
                               disabled
@@ -841,6 +965,7 @@ const handleRedeemStamp = async () => {
                             >
                               ✅ Already Redeemed
                             </button>
+
                           ) : card.remaining_stamps === 0 ? (
                             <button
                               onClick={() => {
@@ -852,13 +977,27 @@ const handleRedeemStamp = async () => {
                             >
                               Redeem Reward
                             </button>
+
                           ) : (
                             <button
-                              onClick={() => {
+                              onClick={async () => {
+
                                 setSelectedCard(card);
+
+                                // ✅ call conditions API
+                                await fetchStampConditions(
+                                  card.stamp_id
+                                );
+
                                 setShowStampModal(true);
                               }}
-                              className="w-full bg-gradient-to-r from-[#EC3186] to-[#FF6D48] text-white py-2 rounded-full font-semibold"
+                              className="w-full bg-gradient-to-r
+                                                from-pink-500
+                                                via-purple-700
+                                                to-blue-600
+                                                shadow-lg
+                                                hover:scale-[1.02]
+                                                transition-all text-white py-2 rounded-full font-semibold"
                             >
                               Add Stamps
                             </button>
@@ -870,87 +1009,161 @@ const handleRedeemStamp = async () => {
                 )}
               </div>
             )}
+
+
             {showStampModal && selectedCard && (
-              <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-                <div className="bg-white p-6 rounded-3xl w-[420px] space-y-5 shadow-2xl">
+              <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 pt-24">
+                <div
+                  className="
+                  bg-gradient-to-br
+                  from-pink-500
+                  via-purple-700
+                  to-blue-600
+                  p-[1px]
+                  rounded-3xl
+                  shadow-2xl
+                  w-[450px]
+                  "
+                >
+                  <div
+                    className="
+                  bg-white/95
+                  backdrop-blur-xl
+                  rounded-3xl
+                  p-6
+                  "
+                  >
 
-                  {/* HEADER */}
-                  <h2 className="text-xl font-bold text-center flex items-center justify-center gap-2">
-                    <Gift className="w-5 h-5 text-[#EC3186]" />
-                    Add Stamps
-                  </h2>
+                    {/* HEADER */}
+                    <h2 className="text-xl font-bold text-center flex items-center justify-center gap-2">
+                      <Gift className="w-5 h-5 text-[#EC3186]" />
+                      Add Stamps
+                    </h2>
 
-                  {/* CARD PREVIEW */}
-                  <div className="border rounded-2xl overflow-hidden shadow-sm">
+                    {/* CARD PREVIEW */}
+                    <div className="border rounded-2xl overflow-hidden shadow-sm">
 
-                    {/* IMAGE */}
-                    <img
-                      src={
-                        selectedCard.image_url ||
-                        selectedCard.merchant?.logo_url ||
-                        "https://via.placeholder.com/300"
-                      }
-                      alt={selectedCard.card_title}
-                      className="w-full h-32 object-cover"
-                    />
+                      {/* IMAGE */}
+                      <img
+                        src={
+                          selectedCard.image_url ||
+                          selectedCard.merchant?.logo_url ||
+                          "https://via.placeholder.com/300"
+                        }
+                        alt={selectedCard.card_title}
+                        className="w-full h-32 object-cover"
+                      />
 
-                    {/* INFO */}
-                    <div className="p-3 space-y-1">
-                      <p className="font-semibold text-gray-800">
-                        {selectedCard.merchant?.name}
-                      </p>
+                      {/* INFO */}
+                      <div className="p-3 space-y-1">
+                        <p className="font-semibold text-gray-800">
+                          {selectedCard.merchant?.name}
+                        </p>
 
-                      <p className="inline-block text-xs bg-[#EC3186]/10 text-[#EC3186] px-2 py-1 rounded-full mt-1">
-                        {selectedCard.program_title}
-                      </p>
+                        <p className="inline-block text-xs bg-[#EC3186]/10 text-[#EC3186] px-2 py-1 rounded-full mt-1">
+                          {selectedCard.program_title}
+                        </p>
 
-                      {/* PROGRAM BADGE */}
-                      <p className="font-semibold text-gray-800">
-                        {selectedCard.card_title}
-                      </p>
+                        {/* PROGRAM BADGE */}
+                        <p className="font-semibold text-gray-800">
+                          {selectedCard.card_title}
+                        </p>
+                      </div>
                     </div>
-                  </div>
+                    {/* CONDITIONS */}
 
-                  {/* POINT SELECT */}
-                  <div>
-                    <p className="font-semibold mb-2 flex items-center gap-2">
-                      <Target className="w-4 h-4 text-[#EC3186]" />
-                      Select Points
-                    </p>
+                    <div className="bg-gradient-to-r
+                  from-pink-50
+                  via-purple-50
+                  to-blue-50
+                  border
+                  border-purple-100
+                  rounded-2xl p-4 mt-2">
 
-                    <div className="flex flex-wrap gap-2">
-                      {[1, 2, 3, 4, 5, 6].map((p) => (
-                        <button
-                          key={p}
-                          onClick={() => setStampPoints(p)}
-                          className={`px-4 py-2 rounded-full border text-sm font-semibold transition-all
-                ${stampPoints === p
-                              ? "bg-[#EC3186] text-white scale-105 shadow"
-                              : "border-gray-300 hover:border-[#EC3186]"
-                            }`}
-                        >
-                          +{p}
-                        </button>
-                      ))}
+                      <h3 className="font-semibold text-[#EC3186] mb-2">
+                        Stamp Conditions
+                      </h3>
+
+                      {conditionsLoading ? (
+
+                        <p className="text-sm text-gray-500">
+                          Loading conditions...
+                        </p>
+
+                      ) : stampConditions.length > 0 ? (
+
+                        <ul className="space-y-2 text-sm text-gray-700">
+
+                          {stampConditions.map((c, i) => (
+                            <li
+                              key={i}
+                              className="flex items-start gap-2"
+                            >
+                              <CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5" />
+
+                              <span>
+                                {c.condition_text ||
+                                  c.title ||
+                                  c.description}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+
+                      ) : (
+
+                        <div className="text-sm text-gray-500 bg-gray-50 p-3 rounded-xl">
+                          No conditions configured for this stamp card.
+                        </div>
+                      )}
                     </div>
-                  </div>
+                    {/* POINT SELECT */}
+                    <div>
+                      <p className="font-semibold mb-2 flex items-center gap-2">
+                        <Target className="w-4 h-4 text-[#EC3186]" />
+                        Select Points
+                      </p>
 
-                  {/* ACTION */}
-                  <div className="flex gap-3 mt-4">
-                    <button
-                      onClick={() => setShowStampModal(false)}
-                      className="w-1/2 py-2 rounded-full border border-gray-300 text-gray-600 font-semibold"
-                    >
-                      Cancel
-                    </button>
+                      <div className="flex flex-wrap gap-2">
+                        {[1, 2, 3, 4, 5, 6].map((p) => (
+                          <button
+                            key={p}
+                            onClick={() => setStampPoints(p)}
+                            className={`px-4 py-2 rounded-full border text-sm font-semibold transition-all
+                                  ${stampPoints === p
+                                ? "bg-[#EC3186] text-white scale-105 shadow"
+                                : "border-gray-300 hover:border-[#EC3186]"
+                              }`}
+                          >
+                            +{p}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
 
-                    <button
-                      onClick={handleCollectStamp}
-                      disabled={loadingStamp}
-                      className="w-1/2 bg-gradient-to-r from-[#EC3186] to-[#FF6D48] text-white py-2 rounded-full font-semibold shadow-md"
-                    >
-                      {loadingStamp ? "Adding..." : "Confirm"}
-                    </button>
+                    {/* ACTION */}
+                    <div className="flex gap-3 mt-4">
+                      <button
+                        onClick={() => setShowStampModal(false)}
+                        className="w-1/2 py-2 rounded-full border border-gray-300 text-gray-600 font-semibold"
+                      >
+                        Cancel
+                      </button>
+
+                      <button
+                        onClick={handleCollectStamp}
+                        disabled={loadingStamp}
+                        className="w-1/2 bg-gradient-to-r
+                  from-pink-500
+                  via-purple-700
+                  to-blue-600
+                  text-white
+
+                  shadow-lg text-white py-2  text-white py-2 rounded-full font-semibold shadow-md"
+                      >
+                        {loadingStamp ? "Adding..." : "Confirm"}
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -958,48 +1171,69 @@ const handleRedeemStamp = async () => {
 
 
             {showResultModal && stampResult && (
-              <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 pt-12 ">
-                <div className="bg-white p-6 rounded-2xl w-[420px] space-y-4 text-center">
+              <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+                <div className="bg-gradient-to-br
+                  from-pink-500
+                  via-purple-700
+                  to-blue-600
+                  p-[1px]
+                  rounded-3xl
+                  shadow-2xl w-[420px] space-y-4 text-center">
 
-                  {/* ICON */}
-                  <div className="flex justify-center">
-                    <CheckCircle2 className="w-12 h-12 text-green-500" />
-                  </div>
-
-                  {/* TITLE */}
-                  <h2 className="text-xl font-bold text-green-600">
-                    {stampResult.message}
-                  </h2>
-
-                  {/* DETAILS */}
-                  <div className="text-sm text-gray-700 space-y-1">
-                    <p><b>Cashier:</b> {stampResult.cashier_name}</p>
-                    <p><b>Stamp Card:</b> {stampResult.card_title}</p>
-                    <p><b>Stamps Added:</b> +{stampResult.added_points}</p>
-                    <p><b>Collected Stamps:</b> {stampResult.collected_stamps}</p>
-                    <p><b>Remaining Stamps:</b> {stampResult.remaining}</p>
-                    <p><b>available Reward:</b> {stampResult.reward_title}</p>
-                    <p><b>Reward Details:</b> {stampResult.reward_description}</p>
-                  </div>
-
-                  {/* REWARD UNLOCK */}
-                  {stampResult.reward_unlocked && (
-                    <div className="bg-green-100 text-green-700 p-2 rounded-lg font-semibold">
-                      🎉 Reward Unlocked!
-                    </div>
-                  )}
-
-                  {/* ACTION */}
-                  <button
-                    onClick={() => {
-                      setShowResultModal(false);
-                      handleRescan(); // 🔥 RESET FULL SCREEN
-                    }}
-                    className="w-full bg-[#EC3186] text-white py-2 rounded-md"
+                  <div
+                    className="
+                  bg-white/95
+                  backdrop-blur-xl
+                  rounded-3xl
+                  p-6
+                  "
                   >
-                    OK
-                  </button>
+                    {/* ICON */}
+                    <div className="flex justify-center">
+                      <CheckCircle2 className="w-12 h-12 text-green-500" />
+                    </div>
 
+                    {/* TITLE */}
+                    <h2 className="text-xl font-bold text-green-600">
+                      {stampResult.message}
+                    </h2>
+
+                    {/* DETAILS */}
+                    <div className="text-sm text-gray-700 space-y-1">
+                      <p><b>Cashier:</b> {stampResult.cashier_name}</p>
+                      <p><b>Stamp Card:</b> {stampResult.card_title}</p>
+                      <p><b>Stamps Added:</b> +{stampResult.added_points}</p>
+                      <p><b>Collected Stamps:</b> {stampResult.collected_stamps}</p>
+                      <p><b>Remaining Stamps:</b> {stampResult.remaining}</p>
+                      <p><b>available Reward:</b> {stampResult.reward_title}</p>
+                      <p><b>Reward Details:</b> {stampResult.reward_description}</p>
+                    </div>
+
+                    {/* REWARD UNLOCK */}
+                    {stampResult.reward_unlocked && (
+                      <div className="bg-green-100 text-green-700 p-2 rounded-lg font-semibold">
+                        🎉 Reward Unlocked!
+                      </div>
+                    )}
+
+                    {/* ACTION */}
+                    <button
+                      onClick={() => {
+                        setShowResultModal(false);
+                        handleRescan(); // 🔥 RESET FULL SCREEN
+                      }}
+                      className="w-full  bg-gradient-to-r
+                  from-pink-500
+                  via-purple-700
+                  to-blue-600
+                  text-white
+
+                  shadow-lg text-white py-2 text-white py-2 rounded-md"
+                    >
+                      OK
+                    </button>
+
+                  </div>
                 </div>
               </div>
             )}
@@ -1008,101 +1242,122 @@ const handleRedeemStamp = async () => {
             {/* CONFIRM MODAL */}
             {showConfirm && (
               <div className="fixed inset-0 bg-black/50 flex items-center justify-center">
-                <div className="bg-white p-6 rounded-2xl text-center">
-                  <h2 className="text-xl font-bold mb-2">Confirm Points</h2>
-                  <p>Add {pointsToAdd} points?</p>
-                  <div className="flex justify-center gap-4 mt-4">
-                    <button onClick={() => setShowConfirm(false)}>Cancel</button>
-                    <button
-                      onClick={handleAddPoints}
-                      className="bg-[#EC3186] text-white px-4 py-2 rounded-md"
-                    >
-                      Confirm
-                    </button>
+                <div className="bg-gradient-to-br
+                  from-pink-500
+                  via-purple-700
+                  to-blue-600
+                  p-[1px]
+                  rounded-3xl
+                  shadow-2xl">
+                  <div className="bg-white/95
+                  backdrop-blur-xl
+                  rounded-3xl
+                  p-6">
+                    <h2 className="text-xl font-bold mb-2">Confirm Points</h2>
+                    <p>Add {pointsToAdd} points?</p>
+                    <div className="flex justify-center gap-4 mt-4">
+                      <button onClick={() => setShowConfirm(false)}>Cancel</button>
+                      <button
+                        onClick={handleAddPoints}
+                        className="bg-[#EC3186] text-white px-4 py-2 rounded-md"
+                      >
+                        Confirm
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
             )}
 
             {showRedeemModal && redeemResult && (
-              <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-                <div className="bg-white p-6 rounded-2xl w-[420px] space-y-4 text-center">
+              <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 pt-20">
+                <div className="from-pink-500
+                  via-purple-700
+                  to-blue-600
+                  p-[1px]
+                  rounded-3xl
+                  shadow-2xl
+                            w-[420px] space-y-4 text-center">
+                  <div className="bg-white/95
+                  backdrop-blur-xl
+                  rounded-3xl
+                  p-6">
+                    {/* RECEIPT WRAPPER */}
+                    <div id="redeem-receipt">
 
-                  {/* RECEIPT WRAPPER */}
-                  <div id="redeem-receipt">
-
-                    {/* ICON */}
-                    <div className="flex justify-center">
-                      {redeemResult?.reward_redeemed ? (
-                        <CheckCircle2 className="w-12 h-12 text-green-500" />
-                      ) : (
-                        <AlertCircle className="w-12 h-12 text-red-500" />
-                      )}
-                    </div>
-
-                    {/* TITLE */}
-                    <h2
-                      className={`text-xl font-bold ${isRedeemed ? "text-green-600" : "text-red-600"
-                        }`}
-                    >
-                      {isRedeemed
-                        ? "✅ Reward Already Redeemed"
-                        : redeemResult.error || "Failed"}
-                    </h2>
-
-                    {/* DETAILS */}
-                    <div className="text-sm text-gray-700 space-y-1 text-left mt-4">
-                      <p><b>Cashier:</b> {redeemResult.cashier_name}</p>
-                      <p><b>User ID:</b> {redeemResult.user_id}</p>
-                      <p><b>Card:</b> {redeemResult.card_title}</p>
-                      <p><b>Reward:</b> {redeemResult.reward_title}</p>
-                      <p><b>Description:</b> {redeemResult.reward_description}</p>
-                      <div className="text-sm text-gray-700 space-y-1">
-                        <p><b>Collected:</b> {redeemResult.collected_stamps}</p>
-                        <p><b>Required:</b> {redeemResult.required_stamps}</p>
-
-                        {isRedeemed && (
-                          <p className="text-green-600 font-semibold">
-                            🎉 This reward has already been claimed
-                          </p>
+                      {/* ICON */}
+                      <div className="flex justify-center">
+                        {redeemResult?.reward_redeemed ? (
+                          <CheckCircle2 className="w-12 h-12 text-green-500" />
+                        ) : (
+                          <AlertCircle className="w-12 h-12 text-red-500" />
                         )}
                       </div>
-                      <p><b>Date:</b> {new Date().toLocaleString()}</p>
+
+                      {/* TITLE */}
+                      <h2
+                        className={`text-xl font-bold ${isRedeemed ? "text-green-600" : "text-red-600"
+                          }`}
+                      >
+                        {isRedeemed
+                          ? "✅ Reward Already Redeemed"
+                          : redeemResult.error || "Failed"}
+                      </h2>
+
+                      {/* DETAILS */}
+                      <div className="text-sm text-gray-700 space-y-1 text-left mt-4">
+                        <p><b>Cashier:</b> {redeemResult.cashier_name}</p>
+                        <p><b>User ID:</b> {redeemResult.user_id}</p>
+                        <p><b>Card:</b> {redeemResult.card_title}</p>
+                        <p><b>Reward:</b> {redeemResult.reward_title}</p>
+                        <p><b>Description:</b> {redeemResult.reward_description}</p>
+                        <div className="text-sm text-gray-700 space-y-1">
+                          <p><b>Collected:</b> {redeemResult.collected_stamps}</p>
+                          <p><b>Required:</b> {redeemResult.required_stamps}</p>
+
+                          {isRedeemed && (
+                            <p className="text-green-600 font-semibold">
+                              🎉 This reward has already been claimed
+                            </p>
+                          )}
+                        </div>
+                        <p><b>Date:</b> {new Date().toLocaleString()}</p>
+                      </div>
+
                     </div>
 
-                  </div>
+                    {/* ACTION BUTTONS */}
+                    <div className="flex flex-col gap-2 mt-4">
 
-                  {/* ACTION BUTTONS */}
-                  <div className="flex flex-col gap-2 mt-4">
+                      <button
+                        onClick={handlePrint}
+                        className="w-full bg-blue-500 text-white py-2 rounded-md"
+                      >
+                        🖨 Print Receipt
+                      </button>
 
-                    <button
-                      onClick={handlePrint}
-                      className="w-full bg-blue-500 text-white py-2 rounded-md"
-                    >
-                      🖨 Print Receipt
-                    </button>
+                      <button
+                        onClick={handleDownload}
+                        className="w-full bg-purple-500 text-white py-2 rounded-md"
+                      >
+                        📥 Download Image
+                      </button>
 
-                    <button
-                      onClick={handleDownload}
-                      className="w-full bg-purple-500 text-white py-2 rounded-md"
-                    >
-                      📥 Download Image
-                    </button>
+                      <button
+                        onClick={handleSendEmail}
+                        className="w-full bg-green-500 text-white py-2 rounded-md"
+                      >
+                        📩 Send to Email
+                      </button>
 
-                    <button
-                      onClick={handleSendEmail}
-                      className="w-full bg-green-500 text-white py-2 rounded-md"
-                    >
-                      📩 Send to Email
-                    </button>
+                      <button
+                        onClick={() => setShowRedeemModal(false)}
+                        className="w-full bg-[#EC3186] text-white py-2 rounded-md"
+                      >
+                        OK
+                      </button>
 
-                    <button
-                      onClick={() => setShowRedeemModal(false)}
-                      className="w-full bg-[#EC3186] text-white py-2 rounded-md"
-                    >
-                      OK
-                    </button>
-
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1173,26 +1428,26 @@ const handleRedeemStamp = async () => {
 
       {/* Reward Modal */}
       {/* {rewardModal && (
-        <div className="fixed inset-0 bg-black/30 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg shadow-lg p-6 w-80 text-center">
-            <h3 className="text-xl font-semibold text-gray-800 mb-2">
-              User Scanned
-            </h3>
-            <p className="text-gray-700 mb-4">
-              Email: <span className="font-medium">{rewardModal.userEmail}</span>
-            </p>
-            <p className="text-gray-700 mb-4">
-              Token: <span className="font-medium">{rewardModal.claimToken}</span>
-            </p>
-            <button
-              onClick={handleReward}
-              className="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 transition"
-            >
-              Add Reward Points
-            </button>
-          </div>
-        </div>
-      )} */}
+              <div className="fixed inset-0 bg-black/30 flex items-center justify-center z-50">
+                <div className="bg-white rounded-lg shadow-lg p-6 w-80 text-center">
+                  <h3 className="text-xl font-semibold text-gray-800 mb-2">
+                    User Scanned
+                  </h3>
+                  <p className="text-gray-700 mb-4">
+                    Email: <span className="font-medium">{rewardModal.userEmail}</span>
+                  </p>
+                  <p className="text-gray-700 mb-4">
+                    Token: <span className="font-medium">{rewardModal.claimToken}</span>
+                  </p>
+                  <button
+                    onClick={handleReward}
+                    className="px-4 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 transition"
+                  >
+                    Add Reward Points
+                  </button>
+                </div>
+              </div>
+            )} */}
     </div>
   );
 };

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
-import headerRight from "../assets/hero-right.png";
+import headerRight from "../assets/hero-right (2).png";
 import NeonGradientButton from "../reUsableComponents/NeonGradientButton";
 
 export default function Hero() {
@@ -20,86 +20,147 @@ export default function Hero() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
   return (
-    <header className="relative bg-[#fcd600ff] overflow-hidden min-h-[80vh] md:min-h-screen flex items-center">
+    <header className="relative min-h-[85vh] lg:min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-pink-50 via-white to-blue-50">
+
       {/* Decorative Peach Circle */}
-      <div
-        className="absolute -right-60 -top-60 w-[850px] h-[850px] rounded-full z-0 pointer-events-none"
-        style={{ background: "#EC3186" }}
-        aria-hidden="true"
-      />
 
-      <div className="max-w-8xl mx-auto px-6 sm:px-10 md:px-16 md:pt-24 relative z-10 w-full">
-        <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-6 md:gap-12 w-full">
+<div
+  className="absolute -right-56 -top-56 w-[800px] h-[800px] rounded-full z-0 pointer-events-none opacity-90"
+  style={{
+    background:
+      "radial-gradient(circle at top right, #EC3186 0%, #7C3AED 55%, #2563EB 100%)",
+  }}
+  aria-hidden="true"
+/>
 
-          {/* Left Content */}
-          <div className="relative z-20 w-full md:basis-[65%] text-center md:text-left px-4 sm:px-6 lg:px-4">
-            <h1 className="font-bold text-4xl sm:text-4xl md:text-7xl lg:text-[92px] leading-tight md:leading-snug break-words pt-24">
-              <span className="block text-[#fcd600ff] md:text-[#EC3186] ">Supercharge Your</span>
-              <span className="block text-[#0B61FF]">Customer Loyalty!</span>
+      <div className="max-w-8xl mx-auto px-6 lg:px-16 relative z-10 w-full">
+
+        <div className="grid lg:grid-cols-2 gap-2 md:gap-12 items-center">
+
+          {/* LEFT */}
+
+          <div>
+
+            {/* Badge */}
+
+            <span
+              className="
+          inline-flex
+          items-center
+          gap-2
+          px-5
+          py-2
+          rounded-full
+          bg-gradient-to-r
+          from-pink-100
+          via-purple-100
+          to-blue-100
+          text-[#EC3186]
+          font-semibold
+          "
+            >
+              Smart Loyalty Platform
+            </span>
+
+            {/* Heading */}
+
+            <h1 className="mt-8 text-4xl lg:text-7xl font-bold leading-tight">
+
+              <span className="block text-[#1e1b4b]">
+                Supercharge Your
+              </span>
+
+              <span
+                className="
+            bg-gradient-to-r
+            from-pink-500
+            via-purple-700
+            to-blue-600
+            bg-clip-text
+            text-transparent
+            "
+              >
+                Customer Loyalty
+              </span>
+
             </h1>
 
-            <p className="mt-4 sm:mt-6 font-semibold text-[#153571ff] max-w-full md:max-w-3xl mx-auto md:mx-0 text-lg sm:text-lg md:text-2xl lg:text-3xl leading-snug">
-              Turn old-school loyalty cards into smart, digital <br className="hidden md:block" />
-              rewards that keep customers coming back for more
+            {/* Description */}
+
+            <p className="mt-6 text-xl lg:text-2xl text-gray-50 md:text-gray-500 max-w-2xl leading-9">
+              Transform traditional loyalty cards into a powerful digital rewards
+              experience that keeps customers engaged, returning, and spending
+              more.
             </p>
 
+            {/* Buttons */}
 
-            <div className="mt-4 sm:mt-6 flex flex-col sm:flex-row items-center sm:items-start gap-3 sm:gap-6">
-              {/* Start Free Trial Button */}
+            <div className="mt-2 md:mt-10 flex flex-wrap gap-5 justify-center">
+
               <NeonGradientButton
                 label="Start Free Trial"
                 to="/register"
-                icon={<ArrowRight size={20} />}
-                customColors={
-                  isMobile
-                    ? {
-                      from: "#ffffff",
-                      via: "#ffffff",
-                      to: "#ffffff",
-                      // shadow: "#ffffff",
-                    }
-                    : {
-                      from: "#ff7cb7ff",
-                      via: "#EC3186",
-                      to: "#ff7cb7ff",
-                      // shadow: "#EC3186",
-                    }
-                }
+                icon={<ArrowRight size={18} />}
                 rounded="full"
-                className="
-    px-6 sm:px-8 py-4 sm:py-5 w-full sm:w-auto text-lg sm:text-xl
-    text-[#EC3186] sm:text-white
-  "
+              customColors={{
+            from: "#ff7cb7",
+            via: "#7e22ce",
+            to: "#2563eb",
+            shadow: "#7e22ce",
+          }}
+                className="px-8 py-5 text-lg"
               />
 
-              {/* Discover App Link */}
               <Link
                 to="#app"
                 className="
-    inline-flex items-center pt-4 gap-2 
-    text-[#fcd600ff] sm:text-[#0B61FF] 
-    font-semibold text-lg md:text-xl
-  "
+            inline-flex
+            items-center
+            gap-2
+            px-8
+            py-5
+            rounded-full
+            border
+            border-purple-200
+            bg-white
+            text-[#1e1b4b]
+            font-semibold
+            hover:bg-pink-50
+            transition-all
+            "
               >
-                Discover our App <ArrowRight size={16} />
+                Discover our App
+                <ArrowRight size={18} />
               </Link>
+
             </div>
+
           </div>
 
+          {/* RIGHT */}
 
-          {/* Right Image */}
-          <div className="w-full md:basis-[35%] flex justify-center md:justify-end mt-0 md:mt-16">
+          <div className="w-full md:basis-[35%] flex justify-center md:justify-end mt-0 md:mt-32 mb-8 md:mb-0">
+
             <div className="relative w-full max-w-[500px] aspect-[3/4] rounded-3xl overflow-hidden">
+
               <img
+
                 src={headerRight}
+
                 alt="App preview"
-                className="w-full h-[600px] object-contain rounded-3xl"
+
+                className="w-full md:h-[600px] object-contain rounded-3xl"
+
               />
+
             </div>
+
           </div>
 
         </div>
+
       </div>
+
     </header>
   );
 }

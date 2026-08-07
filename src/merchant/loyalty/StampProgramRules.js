@@ -341,7 +341,7 @@ const StampProgramRules = () => {
     /* ---------------- SAVE RULES ---------------- */
 
     return (
-        <div className="min-h-screen bg-[#fcd600ff] text-white font-sans pt-24 relative overflow-hidden">
+        <div className="min-h-screen text-white font-sans pt-24 relative overflow-hidden">
             <main className="px-12 py-6 space-y-10 relative z-10">
                 {/* Header */}
                 <div className="border-b py-6 flex items-center justify-between">
@@ -367,7 +367,28 @@ const StampProgramRules = () => {
                         />
                     </div>
                 </div>
-                <section className="bg-white rounded-2xl shadow p-6 mb-8">
+                <section className=" mb-8 bg-gradient-to-br
+                      from-pink-500
+                      via-purple-700
+                      to-blue-600
+                      p-[1px]
+                      rounded-[32px]
+                      shadow-2xl
+                      hover:shadow-purple-300/40
+                      transition-all
+                      duration-300
+                    ">
+                                    <div
+                className="
+                        relative
+                        bg-white/95
+                        backdrop-blur-xl
+                        rounded-[32px]
+                   p-8
+                        overflow-hidden
+                    
+                      "
+              >
                     <h2 className="text-2xl font-bold text-gray-800">
                         Program Title: {program.program_title}
                     </h2>
@@ -382,6 +403,7 @@ const StampProgramRules = () => {
                             Duration: {program.starts_at} → {program.ends_at}
                         </p>
                         <p>Status: {program.status}</p>
+                    </div>
                     </div>
                 </section>
 

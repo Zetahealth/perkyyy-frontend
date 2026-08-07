@@ -36,6 +36,8 @@ import {
   PieChart,
   Pie,
   Cell,
+  AreaChart,
+  Area,
 } from "recharts";
 import { useNavigate } from "react-router-dom";
 import NeonGradientButton from "../reUsableComponents/NeonGradientButton";
@@ -84,7 +86,10 @@ const Dashboard = () => {
   const [avgRating, setAvgRating] = useState(0);
   const [totalFeedbacks, setTotalFeedbacks] = useState(0);
   const [notifications, setNotifications] = useState([]);
-
+  const [brandingId, setBrandingId] = useState(null);
+  const [brandingColor, setBrandingColor] = useState("#FF5733");
+  const [brandingLogo, setBrandingLogo] = useState(null);
+  const [previewLogo, setPreviewLogo] = useState("");
   const [totalNotifications, setTotalNotifications] = useState(0);
 
 
@@ -94,8 +99,11 @@ const Dashboard = () => {
   const userData = JSON.parse(localStorage.getItem("currentUser"));
 
   if (!userData || !userData.id || !userData.business_id) {
-    setError("User or Business not found. Please login again.");
-    return;
+    return (
+      <div className="min-h-screen flex items-center justify-center text-red-500">
+        User or Business not found. Please login again.
+      </div>
+    );
   }
 
   const userId = userData.id;
@@ -121,29 +129,57 @@ const Dashboard = () => {
 
         console.log("✅ Dashboard - userId:", userId);
 
-        const [
-          dashboardRes,
-          membersRes,
-          loyaltyCardsRes,
-          rewardsRes,
-          redemptionsRes,
-          notificationsRes,
-          analyticsRes,
-          programSettingsRes,
-          brandingRes,
-          qrCodeRes,
-        ] = await Promise.all([
-          MerchantDashboardService.getDashboard(userId),
-          MerchantDashboardService.getMembers(businessId),        // ✅ updated
-          MerchantDashboardService.getLoyaltyCards(businessId),   // ✅ updated
-          MerchantDashboardService.getRewards(businessId),
-          MerchantDashboardService.getRedemptions(),
-          MerchantDashboardService.getNotifications(),
-          MerchantDashboardService.getAnalytics(),
-          MerchantDashboardService.getProgramSettings(),
-          MerchantDashboardService.getBranding(),
-          MerchantDashboardService.getQrCode(),
-        ]);
+
+        const dashboardRes = await MerchantDashboardService.getDashboard(userId);
+        console.log("dashboard", dashboardRes);
+
+        const membersRes = await MerchantDashboardService.getMembers(businessId);
+        console.log("members", membersRes);
+
+        const loyaltyCardsRes = await MerchantDashboardService.getLoyaltyCards(businessId);
+        console.log("loyalty", loyaltyCardsRes);
+
+        const rewardsRes = await MerchantDashboardService.getRewards(businessId);
+        console.log("rewards", rewardsRes);
+
+        const redemptionsRes = await MerchantDashboardService.getRedemptions();
+        console.log("redemptions", redemptionsRes);
+
+        const notificationsRes = await MerchantDashboardService.getNotifications();
+        console.log("notifications", notificationsRes);
+
+        const analyticsRes = await MerchantDashboardService.getAnalytics();
+        console.log("analytics", analyticsRes);
+
+        const programSettingsRes = await MerchantDashboardService.getProgramSettings();
+        console.log("programSettings", programSettingsRes);
+
+        const qrCodeRes = await MerchantDashboardService.getQrCode(businessId);
+        console.log("qrCode", qrCodeRes);
+
+        // const [
+        //   dashboardRes,
+        //   membersRes,
+        //   loyaltyCardsRes,
+        //   rewardsRes,
+        //   redemptionsRes,
+        //   notificationsRes,
+        //   analyticsRes,
+        //   programSettingsRes,
+        //   qrCodeRes,
+        // ] = await Promise.all([
+        //   MerchantDashboardService.getDashboard(userId),
+        //   MerchantDashboardService.getMembers(businessId),        // ✅ updated
+        //   MerchantDashboardService.getLoyaltyCards(businessId),   // ✅ updated
+        //   MerchantDashboardService.getRewards(businessId),
+        //   MerchantDashboardService.getRedemptions(),
+        //   MerchantDashboardService.getNotifications(),
+        //   MerchantDashboardService.getAnalytics(),
+        //   MerchantDashboardService.getProgramSettings(),
+
+        //   MerchantDashboardService.getQrCode(),
+        // ]);
+
 
         setDashboard(dashboardRes);
         setMembers(membersRes);
@@ -153,12 +189,38 @@ const Dashboard = () => {
         setNotifications(notificationsRes);
         setAnalytics(analyticsRes);
         setProgramSettings(programSettingsRes);
-        setBranding(brandingRes);
         setQrCode(qrCodeRes);
 
+        let brandingRes = null;
+
+        try {
+          brandingRes = await MerchantDashboardService.getBranding();
+        } catch (err) {
+          console.log("Branding not found.");
+          brandingRes = null;
+        }
+
+        if (brandingRes) {
+          const data = brandingRes.data || brandingRes;
+
+          setBranding(data);
+          setBrandingId(data.id);
+
+          setBrandingColor(data.color || "#FF5733");
+          setPreviewLogo(data.logo_url || data.logo || "");
+        } else {
+          setBranding(null);
+          setBrandingId(null);
+          setBrandingColor("#FF5733");
+          setPreviewLogo("");
+        }
       } catch (err) {
-        console.error("❌ Merchant Dashboard Load Failed:", err);
-        setError("Failed to load merchant dashboard");
+        console.error("❌ Merchant Dashboard Load Failed");
+        console.error(err);
+        console.error(err.response);
+        console.error(err.message);
+
+        setError(err.message || "Failed to load merchant dashboard");
       } finally {
         setLoading(false);
       }
@@ -166,6 +228,86 @@ const Dashboard = () => {
 
     loadMerchantDashboard();
   }, []);
+
+
+  const handleCreateBranding = async () => {
+    try {
+      const formData = new FormData();
+
+      formData.append("branding[color]", brandingColor);
+
+      if (brandingLogo) {
+        formData.append("branding[logo]", brandingLogo);
+      }
+
+      await MerchantDashboardService.createBranding(formData);
+
+      await refreshBranding();
+
+      alert("Branding Created");
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const handleUpdateBranding = async () => {
+    try {
+      const formData = new FormData();
+
+      formData.append("branding[color]", brandingColor);
+
+      if (brandingLogo) {
+        formData.append("branding[logo]", brandingLogo);
+      }
+
+      await MerchantDashboardService.updateBranding(formData);
+
+      await refreshBranding();
+
+      alert("Branding Updated");
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const handleDeleteBranding = async () => {
+    try {
+      await MerchantDashboardService.deleteBranding();
+
+      await refreshBranding();
+
+      alert("Branding Deleted");
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const refreshBranding = async () => {
+    try {
+      const brandingRes = await MerchantDashboardService.getBranding();
+
+      if (brandingRes) {
+        const data = brandingRes.data || brandingRes;
+
+        setBranding(data);
+        setBrandingId(data.id);
+        setBrandingColor(data.color || "#FF5733");
+        setPreviewLogo(data.logo_url || data.logo || "");
+      } else {
+        setBranding(null);
+        setBrandingId(null);
+        setBrandingColor("#FF5733");
+        setPreviewLogo("");
+      }
+    } catch (err) {
+      console.log("Branding not found.");
+
+      setBranding(null);
+      setBrandingId(null);
+      setBrandingColor("#FF5733");
+      setPreviewLogo("");
+    }
+  };
 
   useEffect(() => {
     const loadFeedbacks = async () => {
@@ -238,36 +380,42 @@ const Dashboard = () => {
 
   // ✅ NEW CHART DATA FROM DASHBOARD API
   // ✅ Generate full month data (1st → today)
-  const generateMonthlyData = (dataObj = {}) => {
-    const result = [];
-
-    const today = new Date();
-    const start = new Date(today.getFullYear(), today.getMonth(), 1);
-
-    for (let d = new Date(start); d <= today; d.setDate(d.getDate() + 1)) {
-      const key = d.toISOString().split("T")[0];
-
-      result.push({
-        name: new Date(key).toLocaleDateString("en-IN", {
+  const generateChartData = (data = {}) => {
+    return Object.entries(data)
+      .sort((a, b) => new Date(a[0]) - new Date(b[0]))
+      .map(([date, value]) => ({
+        name: new Date(date).toLocaleDateString("en-IN", {
           day: "2-digit",
           month: "short",
         }),
-        value: dataObj[key] || 0, // ✅ fill missing days
-      });
-    }
-
-    return result;
+        value,
+      }));
   };
 
   // ✅ APPLY TO BOTH CHARTS
-  const joinedUsersChart = generateMonthlyData(
+  const joinedUsersChart = generateChartData(
     dashboard?.charts?.joined_users_by_date
   );
 
-  const redeemedUsersChart = generateMonthlyData(
+  const redeemedUsersChart = generateChartData(
     dashboard?.charts?.redeemed_users_by_date
   );
 
+  const collectionsChartData = dashboard?.charts?.collections_by_date
+    ? Object.entries(dashboard.charts.collections_by_date)
+      .sort((a, b) => new Date(a[0]) - new Date(b[0]))
+      .map(([date, value]) => ({
+        date: new Date(date).toLocaleDateString("en-IN", {
+          day: "2-digit",
+          month: "short",
+        }),
+        value,
+      }))
+    : [];
+  const totalCollections = collectionsChartData.reduce(
+    (sum, item) => sum + item.value,
+    0
+  );
   // ✅ PIE DATA FROM API
   const dynamicCardData = [
     {
@@ -280,7 +428,21 @@ const Dashboard = () => {
     },
   ];
 
+  const CustomTooltip = ({ active, payload, label, title }) => {
+    if (!active || !payload || !payload.length) return null;
 
+    return (
+      <div className="bg-white shadow-xl border border-purple-200 rounded-xl px-4 py-3">
+        <p className="text-[#1e1b4b] font-semibold">
+          {title}: {payload[0].value}
+        </p>
+
+        <p className="text-gray-500 text-sm">
+          Date: {label}
+        </p>
+      </div>
+    );
+  };
 
   if (loading) {
     return (
@@ -380,7 +542,9 @@ const Dashboard = () => {
                     <XAxis dataKey="name" hide />
                     <YAxis hide />
 
-                    <Tooltip />
+                    <Tooltip
+                      content={<CustomTooltip title="Members" />}
+                    />
 
                     <Line
                       type="monotone"
@@ -437,7 +601,9 @@ const Dashboard = () => {
                     <XAxis dataKey="name" hide />
                     <YAxis hide />
 
-                    <Tooltip />
+                    <Tooltip
+                      content={<CustomTooltip title="Redemptions" />}
+                    />
 
                     <Bar
                       dataKey="value"
@@ -454,14 +620,12 @@ const Dashboard = () => {
           </div>
 
           {/* Top Cards */}
-          <div className="bg-gradient-to-br from-purple-700 via-pink-500 to-blue-500 
-                  p-[1px] rounded-3xl shadow-2xl">
-
+          <div className="bg-gradient-to-br from-purple-700 via-pink-500 to-blue-500 p-[1px] rounded-3xl shadow-2xl">
             <div className="bg-white/95 backdrop-blur-xl p-5 rounded-3xl h-full">
 
               <div className="flex justify-between items-center">
                 <span className="text-[#1e1b4b] text-xl font-bold">
-                  Top Cards
+                  Collections
                 </span>
 
                 <div className="bg-gradient-to-br from-purple-700 to-pink-500 p-3 rounded-2xl shadow-lg">
@@ -470,45 +634,38 @@ const Dashboard = () => {
               </div>
 
               <h3 className="text-3xl text-[#1e1b4b] font-bold mt-4">
-                {dashboard?.total_stamps_created ?? 0}
+                {totalCollections}
               </h3>
 
-              <div className="h-64 mt-4 
-                      bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50
-                      border border-purple-100
-                      rounded-2xl p-3">
+              <div className="h-64 mt-4 bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 border border-purple-100 rounded-2xl p-3">
 
                 <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
+                  <AreaChart data={collectionsChartData}>
+                    <defs>
+                      <linearGradient id="collectionGradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#7c3aed" stopOpacity={0.9} />
+                        <stop offset="95%" stopColor="#7c3aed" stopOpacity={0.1} />
+                      </linearGradient>
+                    </defs>
 
-                    <Pie
-                      data={dynamicCardData}
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={35}
-                      outerRadius={75}
+                    <CartesianGrid stroke="#c4b5fd" strokeDasharray="3 3" />
+
+                    <XAxis dataKey="date" hide />
+                    <YAxis hide />
+
+
+                    <Tooltip
+                      content={<CustomTooltip title="Collections" />}
+                    />
+                    <Area
+                      type="monotone"
                       dataKey="value"
-                      label
-                    >
-                      {dynamicCardData.map((entry, index) => (
-                        <Cell
-                          key={index}
-                          fill={
-                            index % 3 === 0
-                              ? "#ec4899" // pink
-                              : index % 3 === 1
-                                ? "#7c3aed" // deep purple
-                                : "#2563eb" // blue
-                          }
-                        />
-                      ))}
-                    </Pie>
-
-                    <Tooltip />
-
-                  </PieChart>
+                      stroke="#7c3aed"
+                      strokeWidth={3}
+                      fill="url(#collectionGradient)"
+                    />
+                  </AreaChart>
                 </ResponsiveContainer>
-
               </div>
 
             </div>
@@ -829,7 +986,7 @@ const Dashboard = () => {
                 </button>
 
                 <button
-                  onClick={() => navigate("/notifications")}
+                  onClick={() => navigate("/campaignAnalytics")}
                   className="group w-full rounded-3xl 
                      bg-gradient-to-r from-pink-500 via-purple-700 to-blue-600
                      p-[1px] shadow-xl hover:scale-[1.02] transition-all duration-300"
@@ -999,43 +1156,92 @@ const Dashboard = () => {
               </div>
             </div>
 
-            {/* Branding Options */}
-            {/* <div>
-              <h3 className="text-4xl font-semibold mb-4">Branding Options</h3>
-              <div className="bg-white p-4 rounded-xl space-y-4">
-                <div>
-                  <label className="text-xl text-gray-400 mb-2">Upload Logo</label>
-                  <div className="mt-2 w-full bg-gray-800 rounded-md p-4 text-center cursor-pointer">
-                    <Upload className="mx-auto mb-2 text-gray-400" />
-                    <span className="text-gray-400 text-lg">Click to upload</span>
-                  </div>
-                </div>
-                <div>
-                  <label className="text-xl text-gray-400">Business Identity Color</label>
-                  <div className="flex items-center gap-3 mt-2">
+            <div className="bg-gradient-to-br from-pink-500 via-purple-700 to-blue-600 p-[1px] rounded-3xl shadow-2xl">
+
+              <div className="bg-white rounded-3xl p-6">
+
+                <h3 className="text-3xl font-bold text-[#1e1b4b] mb-6">
+                  Branding
+                </h3>
+
+                <div className="space-y-5">
+
+                  <div>
+                    <label className="font-semibold text-gray-700">
+                      Business Identity Color
+                    </label>
+
                     <input
                       type="color"
-                      defaultValue="#FF6D48"
-                      className="w-12 h-8 border border-gray-600 rounded"
+                      value={brandingColor}
+                      onChange={(e) =>
+                        setBrandingColor(e.target.value)
+                      }
+                      className="w-20 h-12 mt-2"
                     />
-                    <div className="flex gap-2">
-                      <div className="w-6 h-6 bg-red-500 rounded-full" />
-                      <div className="w-6 h-6 bg-orange-400 rounded-full" />
-                      <div className="w-6 h-6 bg-blue-400 rounded-full" />
-                      <div className="w-6 h-6 bg-gray-400 rounded-full" />
-                    </div>
                   </div>
+
+                  <div>
+                    <label className="font-semibold text-gray-700">
+                      Upload Logo
+                    </label>
+
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="mt-2"
+                      onChange={(e) => {
+                        const file = e.target.files[0];
+
+                        setBrandingLogo(file);
+
+                        if (file) {
+                          setPreviewLogo(
+                            URL.createObjectURL(file)
+                          );
+                        }
+                      }}
+                    />
+                  </div>
+
+                  {previewLogo && (
+                    <img
+                      src={previewLogo}
+                      className="h-28 object-contain rounded-xl"
+                    />
+                  )}
+
+                  <div className="flex gap-3">
+
+                    <button
+                      onClick={
+                        branding
+                          ? handleUpdateBranding
+                          : handleCreateBranding
+                      }
+                      className="bg-purple-600 text-white px-5 py-3 rounded-xl"
+                    >
+                      {branding
+                        ? "Update Branding"
+                        : "Create Branding"}
+                    </button>
+
+                    {branding && (
+                      <button
+                        onClick={handleDeleteBranding}
+                        className="bg-red-600 text-white px-5 py-3 rounded-xl"
+                      >
+                        Delete
+                      </button>
+                    )}
+
+                  </div>
+
                 </div>
-                {branding?.logo_url ? (
-                  <img src={branding.logo_url} className="h-20 mx-auto" />
-                ) : (
-                  <p className="text-center text-gray-400">
-                    No branding configured yet
-                  </p>
-                )}
 
               </div>
-            </div> */}
+
+            </div>
           </div>
         </section>
       </main>

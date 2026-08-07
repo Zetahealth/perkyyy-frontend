@@ -206,8 +206,49 @@ const Register = () => {
 
 
   return (
-    <div className="relative flex py-12 items-center justify-center min-h-screen bg-[#feed8dff] overflow-hidden">
-      <div className="relative z-10 bg-white rounded-3xl shadow-lg p-6 w-full max-w-4xl">
+    <div className="relative flex py-12 items-center justify-center min-h-screen   bg-gradient-to-br
+  from-pink-50
+  via-white
+  to-blue-50 overflow-hidden">
+              {/* <div
+            className="
+  min-h-screen
+  relative
+  overflow-hidden
+  bg-gradient-to-br
+  from-pink-50
+  via-white
+  to-blue-50
+  py-8 lg:py-24
+  "
+        > */}
+            {/* Glow Effects */}
+            <div className="absolute top-0 right-0 w-96 h-96 bg-pink-400/10 blur-[120px] rounded-full" />
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-400/10 blur-[120px] rounded-full" />
+      <div className="relative z-10 bg-gradient-to-br
+    from-pink-500
+    via-purple-700
+    to-blue-600
+    p-[1px]
+    rounded-[32px]
+    shadow-2xl
+    hover:shadow-purple-300/40
+    hover:scale-[1.02]
+    transition-all
+    duration-300 rounded-3xl shadow-lg p-6 w-full max-w-4xl">
+                      
+              <div
+        className="
+        relative
+        bg-white/95
+        backdrop-blur-xl
+        rounded-[32px]
+        overflow-hidden
+        h-full
+        p-6
+        "
+    >
+
         <img src={Logo} alt="Perkyyy Logo" className="w-52 h-52 mx-auto mb-4" />
         <h1 className="text-4xl font-bold text-[#EC3186] text-center mb-4">
           Register
@@ -363,6 +404,7 @@ const Register = () => {
           </Link>
         </p>
       </div>
+    </div>
     </div>
   );
 };

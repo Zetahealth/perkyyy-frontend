@@ -1,14 +1,16 @@
 import React, { useState, useEffect } from "react";
 import { Edit, Building2, Landmark, FileText, ChevronRight } from "lucide-react";
 import merchantBusinessSetupService from "../../services/merchantService/merchantBusinessSetupService";
+import { useToast } from "../../components/Toast/toastContext";
 
 
-const FinalReviewSubmit = ({ onEdit }) => {
+const FinalReviewSubmit = ({ onEdit, onComplete }) => {
   const [agreed, setAgreed] = useState(false);
   const [business, setBusiness] = useState(null);
   const [documents, setDocuments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+    const { showToast } = useToast();
 
   const businessId = Number(localStorage.getItem("businessId"));
 
@@ -43,28 +45,36 @@ const FinalReviewSubmit = ({ onEdit }) => {
     }
   }, [businessId]);
 
+const handleSubmitVerification = async () => {
+  try {
+    setSubmitting(true);
 
-  const handleSubmitVerification = async () => {
-    try {
-      setSubmitting(true);
+    await merchantBusinessSetupService.startVerification(businessId);
 
-      await merchantBusinessSetupService.startVerification(businessId);
+    showToast("Verification submitted successfully!", "success");
 
-      alert("Verification submitted successfully!");
+    onComplete?.(); // Go to Security tab
 
-      fetchFinalReview(); // refresh status
+  } catch (err) {
+    console.error(err);
 
-    } catch (err) {
-      console.error("Verification failed", err);
-      alert("Failed to submit verification");
-    } finally {
-      setSubmitting(false);
-    }
-  };
+    showToast(
+      err?.response?.data?.message || "Failed to submit verification",
+      "error"
+    );
+  } finally {
+    setSubmitting(false);
+  }
+};
 
   if (loading) {
     return <div className="p-10 text-gray-500">Loading...</div>;
   }
+  console.log({
+  agreed,
+  submitting,
+  businessId
+});
 
   return (
     <div className="flex justify-center w-full">
@@ -223,19 +233,22 @@ const FinalReviewSubmit = ({ onEdit }) => {
         </div>
 
         {/* Submit */}
-        <div className="flex flex-col items-center">
-          <button
-            onClick={handleSubmitVerification}
-            disabled={!agreed || submitting}
-            className={`flex items-center gap-2 px-8 py-3 rounded-md font-semibold transition
-    ${agreed
-                ? "bg-pink-600 text-white hover:bg-pink-700"
-                : "bg-gray-300 text-gray-500 cursor-not-allowed"
-              }`}
-          >
-            {submitting ? "Submitting..." : "Submit for Verification"}
-            <ChevronRight />
-          </button>
+       <div
+  className="flex flex-col items-center relative z-50"
+  style={{ pointerEvents: "auto" }}
+>
+<button
+  onClick={handleSubmitVerification}
+  disabled={!agreed || submitting}
+  className={`flex items-center justify-center gap-2 px-8 py-3 rounded-2xl font-semibold shadow-xl transition-all duration-300 ${
+    agreed && !submitting
+      ? "bg-gradient-to-r from-pink-500 via-purple-700 to-blue-600 text-white hover:scale-105 cursor-pointer"
+      : "bg-gray-300 text-gray-500 cursor-not-allowed shadow-none"
+  }`}
+>
+  {submitting ? "Submitting..." : "Submit for Verification"}
+  <ChevronRight />
+</button>
 
 
           <p className="text-md text-gray-500 mt-4">

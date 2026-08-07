@@ -274,35 +274,88 @@ const ExploreMerchants = () => {
   }
 
   return (
-    <div className="min-h-screen py-2 md:py-16 px-4 sm:px-6 md:px-10 lg:px-16 font-sans bg-pink-50/30">
+    <div className="min-h-screen py-2 md:py-16 px-4 sm:px-6 md:px-10 lg:px-24 font-sans bg-pink-50/30">
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-10">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#EC3186]">
-          Discover Merchants
-        </h1>
+        <div className="flex items-center justify-between flex-wrap gap-6 mb-10">
+
+          <div className="flex items-center gap-4 pt-4">
+
+            <div
+              className="
+                w-20
+                h-20
+                rounded-3xl
+                bg-gradient-to-br
+                from-pink-500
+                to-purple-700
+                flex
+                items-center
+                justify-center
+                shadow-xl
+                "
+            >
+              <Store className="text-white" size={40} />
+            </div>
+
+            <div>
+
+              <h1 className="text-5xl font-bold text-[#1e1b4b]">
+                Explore Merchants
+              </h1>
+
+              <p className="text-xl text-gray-600 mt-2">
+                Discover nearby businesses, collect stamps and redeem rewards.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
 
         <div className="flex flex-wrap items-center gap-3">
           {/* Search */}
-          <div className="flex items-center bg-white rounded-full border-2 border-[#EC3186] px-4 py-2 w-full sm:w-64 shadow-sm">
+          <div
+            className="
+                bg-white/90
+                backdrop-blur-xl
+                rounded-3xl
+                border
+                border-purple-100
+                shadow-xl
+                px-5
+                py-4
+                flex
+                items-center
+                "
+          >
             <Search className="text-[#EC3186] mr-2 w-5 h-5" />
             <input
               type="text"
               placeholder="Search merchants..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="flex-1 outline-none text-gray-700 text-sm"
+              className="
+                flex-1
+                bg-transparent
+                outline-none
+                text-lg
+                text-[#1e1b4b]
+                placeholder-gray-400
+                "
             />
           </div>
 
           {/* Sort */}
-          <select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value)}
-            className="border-2 border-[#EC3186] rounded-full px-4 py-2 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#FF6D48]"
-          >
-            <option value="rating">Sort by Rating</option>
-            <option value="distance">Sort by Distance</option>
-          </select>
+          {/* <select
+                            value={sortBy}
+                            onChange={(e) => setSortBy(e.target.value)}
+                            className="border-2 border-[#EC3186] rounded-full px-4 py-2 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#FF6D48]"
+                          >
+                            <option value="rating">Sort by Rating</option>
+                            <option value="distance">Sort by Distance</option>
+                          </select> */}
         </div>
       </div>
 
@@ -313,8 +366,8 @@ const ExploreMerchants = () => {
             key={cat.name}
             onClick={() => setCategoryFilter(cat.name)}
             className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold transition-all transform hover:scale-105 border ${categoryFilter === cat.name
-              ? "bg-gradient-to-r from-[#EC3186] to-[#FF6D48] text-white border-transparent"
-              : "bg-white border-[#EC3186] text-[#EC3186] hover:bg-pink-50"
+              ? "bg-gradient-to-r from-pink-500 via-purple-700 to-blue-600 text-white shadow-xl"
+              : "bg-white/95 backdrop-blur-xl border border-purple-100 text-[#1e1b4b] hover:bg-purple-50"
               }`}
           >
             {cat.icon}
@@ -324,117 +377,162 @@ const ExploreMerchants = () => {
       </div>
 
       {/* Merchant Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredMerchants.slice(0, visibleCount).map((merchant) => (
           <div key={merchant.id}
-            className="relative bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transform hover:scale-105 transition-all duration-300 group"
+            className="relative bg-gradient-to-br
+                from-pink-500
+                via-purple-700
+                to-blue-600
+                p-[1px]
+                rounded-3xl
+                shadow-2xl
+                overflow-hidden
+                hover:scale-[1.02]
+                transition-all rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transform hover:scale-105 transition-all duration-300 group"
           >
-            {/* Image */}
-            <div className="relative">
-              <img
-                src={merchant.logo_url || merchant.cover_image}
-                alt={merchant.name}
-                className="h-48 w-full object-cover group-hover:scale-110 transition-transform duration-300"
-              />
-              {merchant.rating > 4.7 && (
-                <div className="absolute top-3 left-3 bg-[#FFD600] text-gray-800 text-xs font-bold px-3 py-1 rounded-full shadow-md flex items-center gap-1">
-                  <Sparkles className="w-3 h-3" /> Top Pick
-                </div>
-              )}
-              {/* Favorite Button */}
-              <button
-                onClick={() => toggleFavorite(merchant.id)}
-                className="absolute top-3 right-3 bg-white/90 backdrop-blur-md p-2 rounded-full shadow-md hover:bg-white transition"
-              >
-                <Heart
-                  className={`w-5 h-5 ${favorites.includes(merchant.id) || merchant.is_liked
+            <div
+              className="
+                bg-white/95
+                backdrop-blur-xl
+                rounded-3xl
+                overflow-hidden
+                h-full
+                "
+            >
+              {/* Image */}
+              <div className="relative">
+                <div className="absolute inset-0 " />
+                <img
+                  src={merchant.logo_url || merchant.cover_image}
+                  alt={merchant.name}
+                  className="h-64 w-full pt-4 px-4 object-cover rounded-3xl group-hover:scale-110 transition-transform duration-300"
+                />
+
+                {merchant.rating > 4.7 && (
+                  <div className="absolute top-6 left-6 bg-gradient-to-r
+                from-yellow-400
+                to-orange-500
+                text-white text-gray-800 text-xs font-bold px-3 py-1 rounded-full shadow-md flex items-center gap-1">
+                    <Sparkles className="w-3 h-3" /> Top Pick
+                  </div>
+                )}
+                {/* Favorite Button */}
+                <button
+                  onClick={() => toggleFavorite(merchant.id)}
+                  className="absolute top-6 right-6 bg-white/30
+                backdrop-blur-xl
+                border
+                border-white/30
+                shadow-lg backdrop-blur-md p-2 rounded-full  hover:bg-white transition"
+                >
+                  <Heart
+                    className={`w-5 h-5 ${favorites.includes(merchant.id) || merchant.is_liked
                       ? "fill-[#EC3186] text-[#EC3186]"
                       : "text-gray-500"
-                    }`}
-                />
-              </button>
-            </div>
-
-            {/* Details */}
-            <div className="p-5 space-y-3">
-              <div className="flex justify-between items-center">
-                <h2 className="text-lg sm:text-xl font-bold text-gray-800">
-                  {merchant.name}
-                </h2>
-                <div className="flex items-center text-yellow-500">
-                  <Star className="w-5 h-5 fill-yellow-400" />
-                  <span className="ml-1 font-semibold text-gray-700">
-                    {merchant.rating ?? "4.0"}
-                  </span>
-                </div>
+                      }`}
+                  />
+                </button>
               </div>
 
-              <div className="flex items-center text-gray-600 text-sm">
-                <MapPin className="w-4 h-4 mr-1 text-[#EC3186]" />
-                {merchant.address} • {merchant.distance_km ?? "--"} km
-
-              </div>
-
-              <div className="flex items-center gap-2 text-gray-700 text-sm font-medium">
-                <Gift className="w-4 h-4 text-[#EC3186]" />
-                {merchant.reward_title || "Rewards available"}
-
-              </div>
-              <div className="flex items-center gap-2 text-gray-700 text-sm font-medium">
-                <Gift className="w-4 h-4 text-[#EC3186]" />
-                {merchant.reward_text || "Rewards available"}
-
-              </div>
-
-              <div className="flex items-center text-gray-600 text-sm">
-                <Clock className="w-4 h-4 mr-1 text-[#EC3186]" />
-                {merchant.open_hours || "Timing not available"}
-
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                {Array.isArray(merchant.tags) &&
-                  merchant.tags.map((tag) => (
-                    <span
-                      key={`${merchant.id}-tag-${tag}`}
-                      className="inline-block bg-pink-50 text-[#EC3186] px-3 py-1 rounded-full text-xs font-semibold"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                <div className="flex items-center gap-4 text-sm">
-                  <div className="flex items-center gap-1 bg-blue-50 text-blue-600 px-3 py-1 rounded-full">
-                    <Users className="w-4 h-4" />
-                    <span className="font-semibold">
-                      {merchant.followers_count ?? 0}
+              {/* Details */}
+              <div className="p-5 space-y-3">
+                <div className="flex justify-between items-center">
+                  <h2 className="text-2xl
+                font-bold
+                text-[#1e1b4b] ">
+                    {merchant.name}
+                  </h2>
+                  <div className="flex items-center text-yellow-500">
+                    <Star className="w-5 h-5 fill-yellow-400" />
+                    <span className="ml-1 font-semibold text-gray-700">
+                      {merchant.rating ?? "4.0"}
                     </span>
                   </div>
+                </div>
 
-                  <div className="flex items-center gap-1 bg-pink-50 text-[#EC3186] px-3 py-1 rounded-full">
-                    <Heart
-                      className={`w-4 h-4 ${favorites.includes(merchant.id) || merchant.is_liked
+                <div className="flex items-center text-gray-600 text-sm">
+                  <MapPin className="w-4 h-4 mr-1 text-[#EC3186]" />
+                  {merchant.address} • {merchant.distance_km ?? "--"} km
+
+                </div>
+
+                <div className="flex items-center gap-2 text-gray-700 text-sm font-medium">
+                  <Gift className="w-4 h-4 text-[#EC3186]" />
+                  {merchant.reward_title || "Rewards available"}
+
+                </div>
+                <div className="flex items-center gap-2 text-gray-700 text-sm font-medium">
+                  <Gift className="w-4 h-4 text-[#EC3186]" />
+                  {merchant.reward_text || "Rewards available"}
+
+                </div>
+
+                <div className="flex items-center text-gray-600 text-sm">
+                  <Clock className="w-4 h-4 mr-1 text-[#EC3186]" />
+                  {merchant.open_hours || "Timing not available"}
+
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  {Array.isArray(merchant.tags) &&
+                    merchant.tags.map((tag) => (
+                      <span
+                        key={`${merchant.id}-tag-${tag}`}
+                        className="inline-block bg-pink-50 text-[#EC3186] px-3 py-1 rounded-full text-xs font-semibold"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  <div className="flex items-center gap-4 text-sm">
+                    <div className="flex items-center gap-1 bg-gradient-to-r
+                from-blue-100
+                to-indigo-100
+                rounded-full  text-blue-600 px-3 py-1 ">
+                      <Users className="w-4 h-4" />
+                      <span className="font-semibold">
+                        {merchant.followers_count ?? 0}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-1 bg-pink-50 text-[#EC3186] px-3 py-1 bg-gradient-to-r
+                from-pink-100
+                to-purple-100
+                rounded-full">
+                      <Heart
+                        className={`w-4 h-4 ${favorites.includes(merchant.id) || merchant.is_liked
                           ? "fill-[#EC3186]"
                           : ""
-                        }`}
-                    />
-                    <span className="font-semibold">
-                      {merchant.likes_count ?? 0}
-                    </span>
+                          }`}
+                      />
+                      <span className="font-semibold">
+                        {merchant.likes_count ?? 0}
+                      </span>
+                    </div>
                   </div>
+                  <span className="inline-block bg-[#EC3186]/10 text-[#EC3186] px-3 py-1 bg-gradient-to-r
+                from-pink-500
+                to-purple-700
+                text-white
+                rounded-full text-xs font-semibold">
+                    {merchant.category || "General"}
+                  </span>
                 </div>
-                <span className="inline-block bg-[#EC3186]/10 text-[#EC3186] px-3 py-1 rounded-full text-xs font-semibold">
-                  {merchant.category || "General"}
-                </span>
+
+                {/* CTA */}
+                <button
+                  className="mt-3 w-full bg-gradient-to-r from-pink-500
+                via-purple-700
+                to-blue-600
+                rounded-2xl
+                shadow-xl
+                hover:scale-[1.02] text-white py-2 rounded-full font-semibold hover:opacity-90 transition-all"
+                  onClick={() => navigate(`/user/merchant/${merchant.id}`)}
+
+                >
+                  View Details
+                </button>
               </div>
-
-              {/* CTA */}
-              <button
-                className="mt-3 w-full bg-gradient-to-r from-[#EC3186] to-[#FF6D48] text-white py-2 rounded-full font-semibold hover:opacity-90 transition-all"
-                onClick={() => navigate(`/user/merchant/${merchant.id}`)}
-
-              >
-                View Details
-              </button>
             </div>
           </div>
         ))}
@@ -445,7 +543,12 @@ const ExploreMerchants = () => {
         <div className="flex justify-center mt-8">
           <button
             onClick={() => setVisibleCount((prev) => prev + 10)}
-            className="px-6 py-3 bg-gradient-to-r from-[#EC3186] to-[#FF6D48] text-white rounded-full font-semibold shadow-lg hover:scale-105 transition-all"
+            className="px-6 py-3 bg-gradient-to-r from-pink-500
+                via-purple-700
+                to-blue-600
+                rounded-2xl
+                shadow-xl
+                hover:scale-[1.02] text-white rounded-full font-semibold shadow-lg hover:scale-105 transition-all"
           >
             Show More
           </button>
@@ -464,123 +567,149 @@ const ExploreMerchants = () => {
 
       {/* Featured Categories */}
       {/* <section className="mt-20">
-        <h2 className="text-3xl font-bold text-[#EC3186] mb-6">
-          Featured Categories
-        </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-          {Array.isArray(featuredCategories) && featuredCategories.map((cat) => (
-            <div key={cat.id} className="...">
-              <Sparkles className="w-8 h-8 text-[#EC3186] mb-3" />
-              <p className="font-semibold text-[#EC3186]">{cat.name}</p>
-            </div>
-          ))}
+                        <h2 className="text-3xl font-bold text-[#EC3186] mb-6">
+                          Featured Categories
+                        </h2>
+                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                          {Array.isArray(featuredCategories) && featuredCategories.map((cat) => (
+                            <div key={cat.id} className="...">
+                              <Sparkles className="w-8 h-8 text-[#EC3186] mb-3" />
+                              <p className="font-semibold text-[#EC3186]">{cat.name}</p>
+                            </div>
+                          ))}
 
 
-        </div>
-      </section> */}
+                        </div>
+                      </section> */}
 
 
       <section className="mt-20">
-        <h2 className="text-3xl font-bold text-[#EC3186] mb-6">
+        <h2 className="text-3xl font-bold text-[#1e1b4b] mb-6">
           Trending Merchants
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {trendingMerchants.map((merchant) => (
             <div
               key={merchant.id}
-              className="min-w-[220px] sm:min-w-[250px] bg-white rounded-3xl shadow-md overflow-hidden"
+              className="
+                    min-w-[220px]
+                    sm:min-w-[250px]
+                    bg-gradient-to-br
+                    from-pink-500
+                    via-purple-700
+                    to-blue-600
+                    p-[1px]
+                    rounded-3xl
+                    shadow-2xl
+                    h-full
+                  "
             >
-              {/* Image */}
-              <div className="relative">
-                <img
-                  src={
-                    merchant.business_logo ||
-                    "https://via.placeholder.com/400x250?text=Merchant"
-                  }
-                  alt={merchant.merchant_name}
-                  className="
-              h-48
-              w-full
-              object-cover
-              group-hover:scale-110
-              transition-transform
-              duration-300
-            "
-                />
+              <div
+                className="
+                      bg-white/95
+                      backdrop-blur-xl
+                      rounded-3xl
+                      h-full
+                      flex
+                      flex-col
+                      overflow-hidden
+                    "
+              >
+                {/* Image */}
+                <div className="relative">
+                  <img
+                    src={
+                      merchant.business_logo ||
+                      "https://via.placeholder.com/400x250?text=Merchant"
+                    }
+                    alt={merchant.merchant_name}
+                    className="pt-4 px-4
+                              h-60
+                              w-full
+                              object-cover
+                              rounded-3xl
+                              group-hover:scale-110
+                              transition-transform
+                              duration-300
+                            "
+                  />
 
-                <div className="absolute top-3 left-3 bg-[#EC3186] text-white px-3 py-1 rounded-full text-xs font-semibold">
-                  Trending
-                </div>
-              </div>
-
-              {/* Details */}
-              <div className="p-5">
-                <h3 className="text-xl font-bold text-gray-800">
-                  {merchant.merchant_name}
-                </h3>
-
-                <div className="flex items-center gap-2 mt-2 text-sm text-gray-500">
-                  <Award className="w-4 h-4 text-[#EC3186]" />
-                  <span>{merchant.categories || "General"}</span>
-                </div>
-
-                <div className="flex items-start gap-2 mt-2 text-sm text-gray-600">
-                  <MapPin className="w-4 h-4 text-[#EC3186] mt-0.5 flex-shrink-0" />
-                  <span className="line-clamp-2">
-                    {merchant.business_location}
-                  </span>
+                  <div className="absolute top-6 left-6 bg-[#EC3186] text-white px-3 py-1 rounded-full text-xs font-semibold">
+                    Trending
+                  </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-3 mt-5">
+                {/* Details */}
+                <div className="p-5 flex flex-col flex-1">
+                  <h3 className="text-xl font-bold text-gray-800">
+                    {merchant.merchant_name}
+                  </h3>
 
-                  <div className="bg-pink-50 rounded-xl p-3 text-center">
-                    <TrendingUp className="w-5 h-5 text-[#EC3186] mx-auto mb-1" />
-                    <p className="text-xs text-gray-500">Programs</p>
-                    <p className="font-bold text-[#EC3186]">
-                      {merchant.active_programs}
-                    </p>
+                  <div className="flex items-center gap-2 mt-2 text-sm text-gray-500">
+                    <Award className="w-4 h-4 text-[#EC3186]" />
+                    <span>{merchant.categories || "General"}</span>
                   </div>
 
-                  <div className="bg-blue-50 rounded-xl p-3 text-center">
-                    <Users className="w-5 h-5 text-blue-600 mx-auto mb-1" />
-                    <p className="text-xs text-gray-500">Followers</p>
-                    <p className="font-bold text-blue-600">
-                      {merchant.followers_count}
-                    </p>
+                  <div className="flex items-start gap-2 mt-2 text-sm text-gray-600">
+                    <MapPin className="w-4 h-4 text-[#EC3186] mt-0.5 flex-shrink-0" />
+                    <div className="min-h-[48px]">
+                      <span className="line-clamp-2">
+                        {merchant.business_location}
+                      </span>
+                    </div>
                   </div>
 
-                  <div className="bg-purple-50 rounded-xl p-3 text-center">
-                    <Heart className="w-5 h-5 text-purple-600 mx-auto mb-1" />
-                    <p className="text-xs text-gray-500">Likes</p>
-                    <p className="font-bold text-purple-600">
-                      {merchant.likes_count}
-                    </p>
+                  <div className="grid grid-cols-3 gap-3 mt-2">
+
+                    <div className="bg-pink-50 rounded-xl p-3 text-center">
+                      <TrendingUp className="w-5 h-5 text-[#EC3186] mx-auto mb-1" />
+                      <p className="text-xs text-gray-500">Programs</p>
+                      <p className="font-bold text-[#EC3186]">
+                        {merchant.active_programs}
+                      </p>
+                    </div>
+
+                    <div className="bg-blue-50 rounded-xl p-3 text-center">
+                      <Users className="w-5 h-5 text-blue-600 mx-auto mb-1" />
+                      <p className="text-xs text-gray-500">Followers</p>
+                      <p className="font-bold text-blue-600">
+                        {merchant.followers_count}
+                      </p>
+                    </div>
+
+                    <div className="bg-purple-50 rounded-xl p-3 text-center">
+                      <Heart className="w-5 h-5 text-purple-600 mx-auto mb-1" />
+                      <p className="text-xs text-gray-500">Likes</p>
+                      <p className="font-bold text-purple-600">
+                        {merchant.likes_count}
+                      </p>
+                    </div>
+
                   </div>
 
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      navigate(`/user/merchant/${merchant.business_id}`);
+                    }}
+                    className="
+                      mt-5
+                      w-full
+                      bg-gradient-to-r
+                      from-[#EC3186]
+                      via-[#7C3AED]
+                      to-[#2563EB]
+                      text-white
+                      py-2.5
+                      rounded-xl
+                      font-semibold
+                      hover:scale-[1.02]
+                      transition-all
+                    "
+                  >
+                    View Details
+                  </button>
                 </div>
-
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    navigate(`/user/merchant/${merchant.merchant_id}`);
-                  }}
-                  className="
-      mt-5
-      w-full
-      bg-gradient-to-r
-      from-[#EC3186]
-      via-[#7C3AED]
-      to-[#2563EB]
-      text-white
-      py-2.5
-      rounded-xl
-      font-semibold
-      hover:scale-[1.02]
-      transition-all
-    "
-                >
-                  View Details
-                </button>
               </div>
             </div>
           ))}
@@ -636,18 +765,22 @@ const ExploreMerchants = () => {
                     navigate(`/user/merchant/${reward.merchant.merchant_id}`)
                   }
                   className="
-    bg-white/30
-    backdrop-blur-md
-    p-6
-    rounded-2xl
-    border
-    border-white/20
-    cursor-pointer
-    hover:bg-white/20
-    hover:scale-105
-    transition-all
-    duration-300
-  "
+                  bg-white/20
+                backdrop-blur-xl
+                border
+                border-white/30
+                rounded-3xl
+
+                    p-6
+                  
+                    border
+                    border-white/20
+                    cursor-pointer
+                    hover:bg-white/20
+                    hover:scale-105
+                    transition-all
+                    duration-300
+                  "
                 >
 
                   {/* Reward Title */}
@@ -735,10 +868,21 @@ const ExploreMerchants = () => {
           ].map((t, i) => (
             <div
               key={i}
-              className="bg-white shadow-md rounded-3xl p-6 border border-pink-100"
+              className="bg-gradient-to-br
+                from-pink-500
+                via-purple-700
+                to-blue-600
+                p-[1px]
+                rounded-3xl
+                shadow-xl shadow-md rounded-3xl p-6 border border-pink-100"
             >
-              <p className="italic text-gray-700 mb-4">“{t.text}”</p>
-              <p className="font-bold text-[#EC3186]">- {t.name}</p>
+              <div className="bg-white/95
+                backdrop-blur-xl
+                rounded-3xl
+                p-6">
+                <p className="italic text-gray-700 mb-4">“{t.text}”</p>
+                <p className="font-bold text-[#EC3186]">- {t.name}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -758,24 +902,24 @@ const ExploreMerchants = () => {
       </section>
 
       {/* Newsletter Signup */}
-      <section className="mt-20 bg-white p-10 rounded-3xl shadow-md text-center mb-10">
-        <h2 className="text-3xl font-bold text-[#EC3186] mb-4">
-          Stay Updated
-        </h2>
-        <p className="text-gray-600 mb-6">
-          Get the latest merchant offers and rewards directly to your inbox.
-        </p>
-        <div className="flex flex-col sm:flex-row justify-center gap-3">
-          <input
-            type="email"
-            placeholder="Enter your email"
-            className="border-2 border-[#EC3186] rounded-full px-4 py-2 w-full sm:w-72 focus:outline-none"
-          />
-          <button className="bg-gradient-to-r from-[#EC3186] to-[#FF6D48] text-white px-6 py-2 rounded-full font-semibold hover:opacity-90">
-            Subscribe
-          </button>
-        </div>
-      </section>
+      {/* <section className="mt-20 bg-white p-10 rounded-3xl shadow-md text-center mb-10">
+                        <h2 className="text-3xl font-bold text-[#EC3186] mb-4">
+                          Stay Updated
+                        </h2>
+                        <p className="text-gray-600 mb-6">
+                          Get the latest merchant offers and rewards directly to your inbox.
+                        </p>
+                        <div className="flex flex-col sm:flex-row justify-center gap-3">
+                          <input
+                            type="email"
+                            placeholder="Enter your email"
+                            className="border-2 border-[#EC3186] rounded-full px-4 py-2 w-full sm:w-72 focus:outline-none"
+                          />
+                          <button className="bg-gradient-to-r from-[#EC3186] to-[#FF6D48] text-white px-6 py-2 rounded-full font-semibold hover:opacity-90">
+                            Subscribe
+                          </button>
+                        </div>
+                      </section> */}
     </div>
   );
 };

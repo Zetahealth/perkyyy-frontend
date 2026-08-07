@@ -14,7 +14,8 @@ import {
     Copy,
     Trash2,
     CheckSquare,
-    Square
+    Square,
+    Star
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import NotificationService from "../services/userService/notificationService";
@@ -120,7 +121,7 @@ function UserNotifications() {
 
     }, [userId]);
 
- 
+
 
     /* ===============================
        FILTER + SORT LOGIC
@@ -256,89 +257,297 @@ function UserNotifications() {
     const unreadCount = notifications.filter((n) => !n.read).length;
 
     return (
-        <div className="p-4 sm:p-6 lg:p-8 min-h-screen text-black max-w-7xl mx-auto">
+        <div className="p-4 sm:p-6 lg:p-8 min-h-screen text-black max-w-8xl mx-auto mx-16">
 
             {/* HEADER */}
-            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6 pt-12">
+            <div className="flex flex-row sm:flex-row sm:justify-between  gap-4 mb-6 pt-12">
 
-                <div className="flex gap-3 items-center">
-                    <Bell className="w-7 h-7 sm:w-9 sm:h-9 text-indigo-600" />
-                    <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold">
-                        Notifications
-                    </h1>
-                    {unreadCount > 0 && (
-                        <span className="bg-red-500 text-white text-xs sm:text-sm px-2 sm:px-3 py-1 rounded-full">
-                            {unreadCount} New
-                        </span>
-                    )}
+                {/* Left */}
+
+                <div className="flex items-center gap-6">
+
+
+
+                    <Bell className="w-10 h-10 text-purple-700" />
+
+
+                    <div>
+
+                        <h1 className="text-5xl font-bold text-[#1e1b4b]">
+                            Notifications
+                        </h1>
+
+
+                    </div>
+                    <div className="flex gap-4 flex-wrap">
+
+                        <div
+                            className="
+          bg-gradient-to-br
+          from-pink-500
+          via-purple-700
+          to-blue-600
+          p-[1px]
+          rounded-3xl
+          "
+                        >
+
+                            <div
+                                className=" flex flex-row
+            bg-white/95
+            backdrop-blur-xl
+            rounded-3xl
+            px-5
+            py-2
+            text-center
+            min-w-[100px]
+            "
+                            >
+
+                                <p className="text-gray-500 text-xl">
+                                    Total:
+                                </p>
+
+                                <h2 className="text-xl font-bold text-[#1e1b4b]">
+                                    {unreadCount}
+                                </h2>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
                 </div>
 
-                <div className="flex gap-4 items-center">
+                {/* Right */}
+                <div className="flex flex-wrap gap-4 ">
 
                     {unreadCount > 0 && (
+
                         <button
                             onClick={markAllAsRead}
-                            className="text-indigo-600 hover:underline"
+                            className="
+          px-7
+          py-3.5
+          rounded-2xl
+          font-semibold
+          text-white
+          bg-gradient-to-r
+          from-pink-500
+          via-purple-700
+          to-blue-600
+          shadow-xl
+          hover:scale-105
+          transition-all
+          "
                         >
-                            Mark all as read
+
+                            Mark All Read
+
                         </button>
+
                     )}
 
                     {selected.length > 0 && (
+
                         <button
                             onClick={deleteSelected}
-                            className="text-red-600 hover:underline"
+                            className="
+          px-7
+          py-3.5
+          rounded-2xl
+          bg-red-500
+          text-white
+          shadow-xl
+          hover:bg-red-600
+          transition-all
+          "
                         >
+
                             Delete Selected ({selected.length})
+
                         </button>
+
                     )}
+
                 </div>
+
+
             </div>
 
-            {/* FILTER BAR */}
-            <div className="flex justify-between items-center mb-6 flex-wrap">
+            {/* ===================== FILTER TOOLBAR ===================== */}
 
-                {/* LEFT SIDE — TABS */}
-                <div className="flex gap-2 overflow-x-auto pb-2">
-                    {TABS.map((tab) => (
-                        <button
-                            key={tab.key}
-                            onClick={() => setActiveTab(tab.key)}
-                            className={`px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap ${activeTab === tab.key
-                                ? "bg-indigo-600 text-white"
-                                : "bg-white border text-gray-600 hover:bg-gray-100"
-                                }`}
-                        >
-                            {tab.label}
-                        </button>
-                    ))}
+            <div
+                className="
+  bg-gradient-to-br
+  from-pink-500
+  via-purple-700
+  to-blue-600
+  p-[1px]
+  rounded-[28px]
+  shadow-2xl
+  mb-8
+  "
+            >
+
+                <div
+                    className="
+    bg-white/95
+    backdrop-blur-xl
+    rounded-[28px]
+    p-6
+    "
+                >
+
+                    <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-6">
+
+                        {/* LEFT SIDE */}
+
+                        <div className="flex flex-wrap gap-3">
+
+                            {TABS.map((tab) => (
+
+                                <button
+                                    key={tab.key}
+                                    onClick={() => setActiveTab(tab.key)}
+                                    className={`
+            px-6
+            py-3
+            rounded-2xl
+            font-semibold
+            transition-all
+            duration-300
+            whitespace-nowrap
+
+            ${activeTab === tab.key
+                                            ? `
+                bg-gradient-to-r
+                from-pink-500
+                via-purple-700
+                to-blue-600
+                text-white
+                shadow-xl
+                hover:scale-105
+                `
+                                            : `
+                bg-white
+                border
+                border-purple-100
+                text-[#1e1b4b]
+                hover:bg-purple-50
+                hover:shadow-lg
+                `
+                                        }
+
+            `}
+                                >
+
+                                    {tab.label}
+
+                                </button>
+
+                            ))}
+
+                        </div>
+
+                        {/* RIGHT SIDE */}
+
+                        <div className="flex flex-wrap gap-4">
+
+                            {/* Read Filter */}
+
+                            <div
+                                className="
+          bg-gradient-to-r
+          from-pink-50
+          via-purple-50
+          to-blue-50
+          border
+          border-purple-100
+          rounded-2xl
+          px-4
+          py-3
+          shadow-sm
+          "
+                            >
+
+                                <select
+                                    value={filterRead}
+                                    onChange={(e) => setFilterRead(e.target.value)}
+                                    className="
+            bg-transparent
+            outline-none
+            text-[#1e1b4b]
+            font-medium
+            cursor-pointer
+            "
+                                >
+
+                                    <option value="all">
+                                        All Notifications
+                                    </option>
+
+                                    <option value="read">
+                                        Read
+                                    </option>
+
+                                    <option value="unread">
+                                        Unread
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            {/* Sort */}
+
+                            <div
+                                className="
+          bg-gradient-to-r
+          from-pink-50
+          via-purple-50
+          to-blue-50
+          border
+          border-purple-100
+          rounded-2xl
+          px-4
+          py-3
+          shadow-sm
+          "
+                            >
+
+                                <select
+                                    value={sortOrder}
+                                    onChange={(e) => setSortOrder(e.target.value)}
+                                    className="
+            bg-transparent
+            outline-none
+            text-[#1e1b4b]
+            font-medium
+            cursor-pointer
+            "
+                                >
+
+                                    <option value="newest">
+                                        Newest First
+                                    </option>
+
+                                    <option value="oldest">
+                                        Oldest First
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
-                {/* RIGHT SIDE — FILTERS */}
-                <div className="flex flex-wrap gap-3 items-center mt-3 sm:mt-0">
-
-                    {/* Read Filter */}
-                    <select
-                        value={filterRead}
-                        onChange={(e) => setFilterRead(e.target.value)}
-                        className="border px-3 py-2 rounded-lg shadow-sm text-sm"
-                    >
-                        <option value="all">All</option>
-                        <option value="read">Read</option>
-                        <option value="unread">Unread</option>
-                    </select>
-
-                    {/* Sort */}
-                    <select
-                        value={sortOrder}
-                        onChange={(e) => setSortOrder(e.target.value)}
-                        className="border px-3 py-2 rounded-lg shadow-sm"
-                    >
-                        <option value="newest">Newest</option>
-                        <option value="oldest">Oldest</option>
-                    </select>
-
-                </div>
             </div>
 
 
@@ -346,214 +555,448 @@ function UserNotifications() {
             <div className="space-y-6">
 
                 {filteredNotifications.length === 0 ? (
-                    <div className="bg-white p-6 sm:p-10 rounded-xl shadow text-center text-gray-500">
-                        <Bell className="w-12 h-12 mx-auto mb-4 text-gray-300" />
-                        <p className="text-lg font-medium">No notifications yet</p>
-                        <p className="text-sm text-gray-400">
-                            You're all caught up! We'll notify you when something new arrives.
+                    <div
+                        className="
+bg-gradient-to-r
+from-pink-50
+via-purple-50
+to-blue-50
+border
+border-purple-100
+rounded-[32px]
+p-12
+text-center
+shadow-xl
+"
+                    >
+
+                        <div
+                            className="
+mx-auto
+w-20
+h-20
+rounded-3xl
+bg-gradient-to-br
+from-pink-500
+via-purple-700
+to-blue-600
+flex
+items-center
+justify-center
+shadow-xl
+mb-6
+"
+                        >
+
+                            <Bell className="w-10 h-10 text-white" />
+
+                        </div>
+
+                        <h3 className="text-3xl font-bold text-[#1e1b4b]">
+                            No Notifications
+                        </h3>
+
+                        <p className="text-gray-500 mt-3 text-lg">
+                            You're all caught up. New notifications will appear here.
                         </p>
+
                     </div>
                 ) : (
 
                     filteredNotifications.map((notification) => (
                         <div
                             key={notification.id}
-                            className={`bg-white p-6 rounded-xl shadow transition ${!notification.read ? "border-l-4 border-indigo-600" : ""
+                            className={`
+bg-gradient-to-br
+from-pink-500
+via-purple-700
+to-blue-600
+p-[1px]
+rounded-[30px]
+shadow-2xl
+hover:shadow-purple-300/40
+hover:scale-[1.01]
+transition-all
+duration-300
+
+${!notification.read ? "border-l-4 border-indigo-600" : ""
                                 }`}
                         >
+                            <div
+                                className="
+bg-white/95
+backdrop-blur-xl
+rounded-[30px]
+p-6
+relative
+overflow-hidden
+"
+                            >
 
-                            {/* TOP ROW */}
-                            <div className="flex flex-col sm:flex-row sm:justify-between gap-4">
+                                {/* TOP ROW */}
+                                <div className="relative flex flex-col lg:flex-row justify-between gap-6">
 
-                                <div
-                                    onClick={() => {
-                                        setExpandedId(
-                                            expandedId === notification.id
-                                                ? null
-                                                : notification.id
-                                        );
-                                        if (!notification.read)
-                                            markAsRead(notification.id);
-                                    }}
-                                    className="flex gap-3 sm:gap-4 cursor-pointer flex-1"
-                                >
-
-                                    {iconMap[notification.type]}
-
-                                    <div>
-                                        <h3 className="text-base sm:text-lg font-semibold">
-                                            {notification.title}
-                                        </h3>
-                                        <p>{notification.message}</p>
-                                        <span className="text-xs text-gray-500">
-                                            {notification.created_at
-                                                ? formatDistanceToNow(new Date(notification.created_at), { addSuffix: true })
-                                                : "Just now"}
-                                        </span>
-                                    </div>
-                                </div>
-
-                                {/* ACTION ICONS */}
-                                <div className="flex gap-3 items-center flex-wrap">
-                                    {/* <button
-                                    onClick={() => toggleSelect(notification.id)}
-                                >
-                                    {selected.includes(notification.id)
-                                        ? <CheckSquare />
-                                        : <Square />}
-                                </button> */}
-
-                                    <button
-                                        onClick={() =>
-                                            notification.read
-                                                ? markAsUnread(notification.id)
-                                                : markAsRead(notification.id)
-                                        }
-                                        className="text-sm text-blue-600"
+                                    <div
+                                        onClick={() => {
+                                            setExpandedId(
+                                                expandedId === notification.id
+                                                    ? null
+                                                    : notification.id
+                                            );
+                                            if (!notification.read)
+                                                markAsRead(notification.id);
+                                        }}
+                                        className="flex gap-3 sm:gap-4 cursor-pointer flex-1"
                                     >
-                                        {notification.read ? "Mark Unread" : "Mark Read"}
-                                    </button>
 
-                                    <button
-                                        onClick={() => deleteNotification(notification.id)}
-                                        className="text-red-600"
-                                    >
-                                        <Trash2 size={18} />
-                                    </button>
+                                        <div
+                                            className="
+w-16
+h-16
+rounded-2xl
+bg-gradient-to-br
+from-pink-500
+via-purple-700
+to-blue-600
+flex
+items-center
+justify-center
+shadow-xl
+flex-shrink-0
+"
+                                        >
 
-                                </div>
-                            </div>
+                                            {React.cloneElement(
+                                                iconMap[notification.type] || <Bell />,
+                                                {
+                                                    className: "w-8 h-8 text-white"
+                                                }
+                                            )}
 
-                            {/* EXPANDED SECTION */}
-
-                            {expandedId === notification.id && (
-                                <div className="mt-6 space-y-4 sm:space-y-6 border-t pt-4 sm:pt-6">
-
-                                    {/* Business Card */}
-                                    <p className="font-bold text-lg">
-                                        {notification.details?.businessName || "Business"}
-                                    </p>
-
-                                    <p className="text-sm text-gray-500">
-                                        {notification.details?.address || "Address unavailable"}
-                                    </p>
-
-                                    <p className="text-sm">
-                                        ⭐ {notification.details?.rating || "N/A"}
-                                    </p>
-                                    {/* Campaign */}
-                                    {notification.type === "campaign" && (
-                                        <div>
-                                            <img
-                                                src={notification.details.bannerImage}
-                                                alt=""
-                                                className="rounded-lg h-40 sm:h-48 w-full object-cover"
-                                            />
-                                            <p className="mt-3">
-                                                {notification.details.description}
-                                            </p>
-                                            <p>
-                                                Valid until{" "}
-                                                {notification.details.endDate}
-                                            </p>
                                         </div>
-                                    )}
 
-                                    {/* Expiry */}
-                                    {notification.type === "expiry" && (
-                                        <div>
-                                            <p>
-                                                Reward:{" "}
-                                                {notification.details.reward}
-                                            </p>
-                                            <p>
-                                                Value:{" "}
-                                                {formatPHP(
-                                                    notification.details
-                                                        .rewardValue
+                                        <div className="flex-1">
+
+                                            <div className="flex items-center gap-3 flex-wrap">
+
+                                                <h3 className="text-2xl font-bold text-[#1e1b4b]">
+                                                    {notification.title}
+                                                </h3>
+
+                                                {!notification.read && (
+
+                                                    <span
+                                                        className="
+px-3
+py-1
+rounded-full
+bg-red-500
+text-white
+text-xs
+font-semibold
+"
+                                                    >
+
+                                                        NEW
+
+                                                    </span>
+
                                                 )}
-                                            </p>
-                                            <div className="w-full bg-gray-200 h-3 rounded-full mt-2">
-                                                <div
-                                                    className="bg-red-500 h-3 rounded-full"
-                                                    style={{
-                                                        width: `${(notification.details.currentStamps /
-                                                            notification.details.requiredStamps) *
-                                                            100}%`,
-                                                    }}
-                                                />
-                                            </div>
-                                            <p className="text-sm mt-1">
-                                                {notification.details.currentStamps} /{" "}
-                                                {notification.details.requiredStamps}
-                                            </p>
-                                            <p className="text-red-600 mt-2">
-                                                {daysRemaining(
-                                                    notification.details.expiryDate
-                                                )}{" "}
-                                                days left
-                                            </p>
-                                        </div>
-                                    )}
 
-                                    {/* Offer */}
-                                    {notification.type === "offer" && (
-                                        <div>
-                                            <p>
-                                                {notification.details.description}
+                                            </div>
+
+                                            <p className="text-gray-600 mt-3 leading-7">
+                                                {notification.message}
                                             </p>
-                                            <div className="flex gap-3 mt-2">
-                                                <span className="bg-gray-100 px-3 py-1 rounded font-mono">
-                                                    {
+
+                                            <p className="text-gray-400 mt-4">
+                                                {notification.created_at
+                                                    ? formatDistanceToNow(
+                                                        new Date(notification.created_at),
+                                                        { addSuffix: true }
+                                                    )
+                                                    : "Just now"}
+                                            </p>
+
+                                        </div>
+                                    </div>
+
+                                    {/* ACTION ICONS */}
+                                  <div className="flex gap-3">
+
+  <button
+    onClick={() =>
+      notification.read
+        ? markAsUnread(notification.id)
+        : markAsRead(notification.id)
+    }
+    className="
+      h-12
+      px-6
+      rounded-xl
+      font-semibold
+      bg-gradient-to-r
+      from-blue-500
+      to-indigo-600
+      text-white
+      shadow-lg
+      hover:scale-105
+      transition-all
+      flex
+      items-center
+      justify-center
+    "
+  >
+    {notification.read ? "Unread" : "Read"}
+  </button>
+
+  <button
+    onClick={() => deleteNotification(notification.id)}
+    className="
+      h-12
+      w-12
+      rounded-xl
+      bg-red-100
+      text-red-600
+      hover:bg-red-500
+      hover:text-white
+      transition-all
+      shadow-lg
+      flex
+      items-center
+      justify-center
+    "
+  >
+    <Trash2 size={20} />
+  </button>
+
+</div>
+                                </div>
+
+                                {/* EXPANDED SECTION */}
+
+                                {expandedId === notification.id && (
+                                    <div
+                                        className="
+mt-8
+bg-gradient-to-r
+from-pink-50
+via-purple-50
+to-blue-50
+border
+border-purple-100
+rounded-3xl
+p-6
+space-y-6
+"
+                                    >
+
+                                        {/* Business Card */}
+                                        <div
+                                            className="
+bg-white
+rounded-2xl
+p-5
+shadow-md
+"
+                                        >
+
+                                            <h3 className="text-xl font-bold text-[#1e1b4b]">
+
+                                                {notification.details?.businessName || "Business"}
+
+                                            </h3>
+
+                                            <div className="mt-4 space-y-3">
+
+                                                <div className="flex items-center gap-3">
+
+                                                    <MapPin className="text-pink-500" />
+
+                                                    <span>
+
+                                                        {notification.details?.address}
+
+                                                    </span>
+
+                                                </div>
+
+                                                <div className="flex items-center gap-3">
+
+                                                    <Star className="fill-yellow-400 text-yellow-400" />
+
+                                                    <span>
+
+                                                        {notification.details?.rating}
+
+                                                    </span>
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                        {/* Campaign */}
+                                        {notification.type === "campaign" && (
+                                            <div>
+                                                <img
+                                                    src={notification.details.bannerImage}
+                                                    alt=""
+                                                    className="rounded-lg h-40 sm:h-48 w-full object-cover"
+                                                />
+                                                <p className="mt-3">
+                                                    {notification.details.description}
+                                                </p>
+                                                <p>
+                                                    Valid until{" "}
+                                                    {notification.details.endDate}
+                                                </p>
+                                            </div>
+                                        )}
+
+                                        {/* Expiry */}
+                                        {notification.type === "expiry" && (
+                                            <div>
+                                                <p>
+                                                    Reward:{" "}
+                                                    {notification.details.reward}
+                                                </p>
+                                                <p>
+                                                    Value:{" "}
+                                                    {formatPHP(
                                                         notification.details
-                                                            .couponCode
-                                                    }
-                                                </span>
-                                                <button
-                                                    onClick={(e) => {
-                                                        e.stopPropagation();
-                                                        navigator.clipboard.writeText(
+                                                            .rewardValue
+                                                    )}
+                                                </p>
+                                                <div className="w-full bg-gray-200 h-3 rounded-full mt-2">
+                                                    <div
+                                                        className="
+h-3
+rounded-full
+bg-gradient-to-r
+from-pink-500
+via-purple-700
+to-blue-600
+"
+                                                        style={{
+                                                            width: `${(notification.details.currentStamps /
+                                                                notification.details.requiredStamps) *
+                                                                100}%`,
+                                                        }}
+                                                    />
+                                                </div>
+                                                <p className="text-sm mt-1">
+                                                    {notification.details.currentStamps} /{" "}
+                                                    {notification.details.requiredStamps}
+                                                </p>
+                                                <p className="text-red-600 mt-2">
+                                                    {daysRemaining(
+                                                        notification.details.expiryDate
+                                                    )}{" "}
+                                                    days left
+                                                </p>
+                                            </div>
+                                        )}
+
+                                        {/* Offer */}
+                                        {notification.type === "offer" && (
+                                            <div>
+                                                <p>
+                                                    {notification.details.description}
+                                                </p>
+                                                <div className="flex gap-3 mt-2">
+                                                    <span className="
+bg-gradient-to-r
+from-pink-50
+via-purple-50
+to-blue-50
+border
+border-purple-100
+px-4
+py-3
+rounded-xl
+font-mono
+">
+                                                        {
                                                             notification.details
                                                                 .couponCode
-                                                        );
-                                                    }}
-                                                    className="text-sm text-indigo-600"
-                                                >
-                                                    Copy
-                                                </button>
+                                                        }
+                                                    </span>
+                                                    <button
+                                                        onClick={(e) => {
+                                                            e.stopPropagation();
+                                                            navigator.clipboard.writeText(
+                                                                notification.details
+                                                                    .couponCode
+                                                            );
+                                                        }}
+                                                        className="text-sm text-indigo-600"
+                                                    >
+                                                        Copy
+                                                    </button>
+                                                </div>
                                             </div>
+                                        )}
+
+                                        {/* Actions */}
+                                        <div className="grid md:grid-cols-2 gap-4">
+
+                                            <button
+                                                className="
+py-3
+rounded-2xl
+font-semibold
+bg-gradient-to-r
+from-pink-500
+via-purple-700
+to-blue-600
+text-white
+shadow-xl
+hover:scale-105
+transition-all
+flex
+justify-center
+items-center
+gap-2
+"
+                                            >
+
+                                                <MapPin />
+
+                                                View Map
+
+                                            </button>
+
+                                            <button
+                                                className="
+py-3
+rounded-2xl
+font-semibold
+bg-gradient-to-r
+from-blue-500
+to-indigo-600
+text-white
+shadow-xl
+hover:scale-105
+transition-all
+flex
+justify-center
+items-center
+gap-2
+"
+                                            >
+
+                                                <Phone />
+
+                                                Call Merchant
+
+                                            </button>
+
                                         </div>
-                                    )}
-
-                                    {/* Actions */}
-                                    <div className="flex flex-wrap gap-4">
-                                        <button
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                window.open(
-                                                    `https://www.google.com/maps?q=${notification.details.latitude},${notification.details.longitude}`
-                                                );
-                                            }}
-                                            className="flex items-center gap-2 text-blue-600"
-                                        >
-                                            <MapPin size={16} />
-                                            View Map
-                                        </button>
-
-                                        <button
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                window.location.href = `tel:${notification.details.contact}`;
-                                            }}
-                                            className="flex items-center gap-2 text-green-600"
-                                        >
-                                            <Phone size={16} />
-                                            Call
-                                        </button>
                                     </div>
-                                </div>
-                            )}
+                                )}
 
+                            </div>
                         </div>
                     ))
 

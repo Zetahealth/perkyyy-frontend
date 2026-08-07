@@ -8,12 +8,25 @@ import phone6 from "../assets/phone6.png";
 import phone7 from "../assets/phone7.png";
 import phone8 from "../assets/phone8.png";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  Rocket,
+  CreditCard,
+  Coins,
+  Trophy,
+  Bell,
+  Sparkles,
+  Compass,
+  Wallet,
+  Users,
+} from "lucide-react";
+
 
 const features = [
   {
     id: 1,
     title: "Digital Loyalty Cards",
+    icon: <CreditCard size={24} />,
     points: [
       "Store all brand loyalty cards in one place",
       "QR / barcode-based check-ins",
@@ -24,6 +37,7 @@ const features = [
   {
     id: 2,
     title: "Points & Rewards Tracking",
+    icon: <Coins size={24} />,
     points: [
       "Real-time points balance",
       "Transaction history",
@@ -34,6 +48,7 @@ const features = [
   {
     id: 3,
     title: "Reward Progress",
+    icon: <Trophy size={24} />,
     points: [
       "Track visits easily",
       "Know how close you are",
@@ -44,6 +59,7 @@ const features = [
   {
     id: 4,
     title: "Smart Notifications",
+    icon: <Bell size={24} />,
     points: [
       "Reward expiry alerts",
       "New offers & cashback updates",
@@ -54,6 +70,7 @@ const features = [
   {
     id: 5,
     title: "Personalized Offers",
+    icon: <Sparkles size={24} />,
     points: [
       "AI-based recommendations",
       "Offers based on behavior",
@@ -64,6 +81,7 @@ const features = [
   {
     id: 6,
     title: "Smart Discovery",
+    icon: <Compass size={24} />,
     points: [
       "Find offers by location",
       "Filter by category",
@@ -74,6 +92,7 @@ const features = [
   {
     id: 7,
     title: "Cashback & Wallet",
+    icon: <Wallet size={24} />,
     points: [
       "In-app wallet",
       "Cashback tracking",
@@ -84,6 +103,7 @@ const features = [
   {
     id: 8,
     title: "Referral & Social Rewards",
+    icon: <Users size={24} />,
     points: [
       "Refer friends & earn points",
       "Social sharing rewards",
@@ -95,20 +115,48 @@ const features = [
 
 const UserFeatures = () => {
   return (
-    <section className="min-h-screen bg-gradient-to-br from-[#fcd600] to-[#fbe672] py-16  pt-24">
-      <div className="max-w-7xl mt-12 mx-auto">
+    <div className="min-h-screen   bg-gradient-to-br
+  from-pink-50
+  via-white
+  to-blue-50
+  py-8 lg:py-24 px-16">
+      <div className="max-w-8xl mt-12 mx-auto">
 
         {/* Header */}
         <div className="mb-12 flex items-center justify-between">
 
           {/* LEFT SIDE */}
-          <div>
-            <h1 className="text-4xl md:text-5xl font-bold text-[#EC3186] flex items-center gap-3">
-              ⭐ User Features
+          <div className="text-left mb-6">
+
+            <span
+              className="
+        inline-flex
+        items-center
+        gap-2
+        px-5
+        py-2
+        rounded-full
+        bg-gradient-to-r
+        from-pink-100
+        via-purple-100
+        to-blue-100
+        text-[#EC3186]
+        font-semibold
+        "
+            >
+              <Rocket size={18} />
+              Powerful Merchant Tools
+            </span>
+
+            <h1 className="mt-6 text-5xl lg:text-6xl font-bold text-[#1e1b4b]">
+              Business Features
             </h1>
-            <p className="text-lg text-gray-700 mt-2">
-              Unlock rewards & offers effortlessly!
+
+            <p className="mt-5 text-xl text-gray-500 max-w-3xl mx-auto">
+              Everything you need to manage loyalty programs, engage customers,
+              launch campaigns, and grow your business with Perkyyy.
             </p>
+
           </div>
 
           {/* RIGHT BUTTON */}
@@ -130,70 +178,142 @@ const UserFeatures = () => {
           {features.map((feature, index) => (
             <div
               key={feature.id}
-              className="relative rounded-[28px] p-4 md:p-6 overflow-hidden min-h-[380px]"
-              style={{
-                background: "linear-gradient(145deg, #fff3d6, #fde7c2)",
-              }}
+              className="relative rounded-[28px]  overflow-hidden min-h-[380px] bg-gradient-to-br
+    from-pink-500
+    via-purple-700
+    to-blue-600
+    p-[1px]
+    rounded-[32px]
+    shadow-2xl
+    hover:shadow-purple-300/40
+    hover:scale-[1.02]
+    transition-all
+    duration-300"
+
             >
-              {/* CONTENT WRAPPER */}
-              <div className="flex h-full">
+              <div
+                className="
+        relative
+        bg-white/95
+        backdrop-blur-xl
+        rounded-[32px]
+        overflow-hidden
+        h-full
+        p-6
+        "
+              >
+                {/* CONTENT WRAPPER */}
+                <div className="flex h-full">
 
-                {/* LEFT SIDE */}
-                <div className="flex flex-col justify-start">
+                  {/* LEFT SIDE */}
+                  <div className="flex flex-col justify-start">
 
-                  {/* HEADER → FULL WIDTH */}
-                  <div className="flex items-center gap-3 mb-4">
+                    {/* HEADER → FULL WIDTH */}
+                <div className="flex items-center gap-4 mb-6">
 
-                    <div className="flex items-center px-3 py-1 rounded-full bg-gradient-to-r from-yellow-400 to-orange-400 shadow">
-                      <span className="text-white font-bold text-sm">
-                        {feature.id}.
-                      </span>
+                    <div
+                        className="
+                        w-14
+                        h-14
+                        rounded-2xl
+                        bg-gradient-to-br
+                        from-pink-500
+                        via-purple-700
+                        to-blue-600
+                        text-white
+                        flex
+                        items-center
+                        justify-center
+                        shadow-xl
+                        "
+                    >
+                        {feature.icon}
                     </div>
 
-                    <span className="text-xl">🎁</span>
+                    <div>
 
-                    <h3 className="text-lg md:text-4xl font-semibold text-[#6b4b3e]">
-                      {feature.title}
-                    </h3>
-                  </div>
+                        <span
+                            className="
+                            inline-flex
+                            px-3
+                            py-1
+                            rounded-full
+                            bg-pink-100
+                            text-[#EC3186]
+                            text-xs
+                            font-bold
+                            mb-2
+                            "
+                        >
+                            FEATURE {feature.id}
+                        </span>
 
-                  {/* POINTS → RESTRICT WIDTH */}
-                  <div className="pr-[180px] md:pr-[240px]">
-                    <ul className="space-y-3 text-[#6b4b3e] text-sm md:text-2xl  leading-relaxed">
-                      {feature.points.map((point, i) => (
-                        <li key={i} className="flex items-start font-semibold gap-2">
-                          <span className="text-[#d1a56c] mt-1">•</span>
+                        <h3 className="text-2xl font-bold text-[#1e1b4b]">
+                            {feature.title}
+                        </h3>
 
-                          <span className="font-semibold  drop-shadow-[0_2px_6px_rgba(236,49,134,0.25)]">
-                            {point}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                    </div>
 
                 </div>
 
-                {/* RIGHT SIDE (PHONE) */}
-                <div className="absolute right-0 bottom-0  h-full flex items-end">
-                  <img
-                    src={feature.image}
-                    alt={feature.title}
-                    className="
+                    {/* POINTS → RESTRICT WIDTH */}
+                    <div className="pr-[180px] md:pr-[240px]">
+                      <ul className="space-y-4 ">
+
+                        {feature.points.map((point, i) => (
+
+                          <li
+                            key={i}
+                            className="flex gap-3 items-start"
+                          >
+
+                            <div
+                              className="
+                                w-2.5
+                                h-2.5
+                                rounded-full
+                                bg-gradient-to-r
+                                from-pink-500
+                                to-blue-600
+                                mt-2
+                                flex-shrink-0
+                                "
+                            />
+
+                            <span className="text-gray-600 text-2xl font-medium">
+                              {point}
+                            </span>
+
+                          </li>
+
+                        ))}
+
+                      </ul>
+                    </div>
+
+                  </div>
+
+                  {/* RIGHT SIDE (PHONE) */}
+                  <div className="absolute right-0 bottom-0  h-full flex items-end">
+                    <img
+                      src={feature.image}
+                      alt={feature.title}
+                      className="
       w-[160px] md:w-[300px]
       h-[260px] md:h-[310px]
       object-fill
     "
-                  />
-                </div>
+                    />
+                  </div>
 
+                </div>
               </div>
             </div>
           ))}
 
         </div>
       </div>
-    </section>
+    </div>
   );
 };
 

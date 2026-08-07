@@ -5,12 +5,16 @@ import {
   Users,
   Store,
   BadgeCheck,
+  CreditCard,
+  FileText,
+  Calendar,
 } from "lucide-react";
 
 import { QRCodeCanvas } from "qrcode.react";
 import { useNavigate, useLocation } from "react-router-dom";
 import UserStampService from "../services/userService/userStampService";
 import discoverMerchantService from "../services/userService/discoverMerchantService";
+import NeonGradientButton from "../reUsableComponents/NeonGradientButton";
 
 
 
@@ -287,7 +291,7 @@ const UserStampCards = () => {
 
         stampcode: card.card_title || "STAMP",
         rewards: card.reward_title || "Reward",
-
+        programtitle: card.program_title,
         location: "Unknown",
         distanceKm: 0,
         merchantRating: 0,
@@ -564,13 +568,13 @@ const UserStampCards = () => {
       try {
         const userId = getUserId();
 
-       const response =
-        await discoverMerchantService.getAllBusinesses(userId);
+        const response =
+          await discoverMerchantService.getAllBusinesses(userId);
 
-      const businesses = response?.merchants || [];
+        const businesses = response?.merchants || [];
         console.log("⭐ Discover Businesses:", response);
 
-       
+
         const favorites = businesses.filter(
           (merchant) =>
             merchant.is_following === true ||
@@ -618,91 +622,253 @@ const UserStampCards = () => {
   return (
     <div className="p-4 sm:p-6 max-w-8xl md:mx-16 mx-auto pt-4 md:pt-20 space-y-10 text-black">
       {/* HEADER */}
-      <div>
-        <h1 className="text-3xl font-bold text-[#EC3186]">
-          My Stamp Cards
-        </h1>
-        <p className="text-gray-500">
-          Track rewards, discover shops & redeem instantly
-        </p>
+      {/* ===================== HERO SECTION ===================== */}
+
+      <div
+        className="
+  relative
+  overflow-hidden
+  
+"
+      >
+        <div className="relative flex flex-col lg:flex-row justify-between items-center gap-8">
+
+          {/* Left */}
+          <div className="flex items-center gap-6">
+            <div>
+              <h1 className="text-5xl font-bold text-[#1e1b4b]">
+                My Stamp Cards
+              </h1>
+
+              <p className="text-lg text-gray-500 mt-3 max-w-2xl">
+                Manage your active loyalty cards, collect stamps,
+                unlock rewards, and track your redemption progress.
+              </p>
+
+            </div>
+
+          </div>
+
+          {/* Right */}
+
+          <NeonGradientButton
+            label="Explore Merchants"
+            icon={<Store size={22} />}
+            onClick={() => navigate("/user/merchant")}
+            className="px-7 py-4 rounded-2xl"
+          />
+
+        </div>
+
       </div>
 
       {/* ANALYTICS – PREMIUM STATS CARDS */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {/* ===================== DASHBOARD ANALYTICS ===================== */}
+
+      <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+
         {analyticsStats.map((stat, index) => (
           <div
             key={index}
-            className="relative overflow-hidden rounded-2xl shadow-xl cursor-pointer
-                 transform hover:scale-105 transition-all duration-300"
-            style={{ background: "#FFFFFF" }}
+            className="
+      bg-gradient-to-br
+      from-pink-500
+      via-purple-700
+      to-blue-600
+      rounded-[28px]
+      p-[1px]
+      shadow-2xl
+      hover:scale-[1.03]
+      hover:shadow-purple-300/40
+      transition-all
+      duration-300
+      "
           >
-            {/* Decorative Glow */}
-            <div className="absolute -top-6 -right-6 w-24 h-24 rounded-full opacity-20 bg-[#EC3186] blur-3xl"></div>
+            <div
+              className="
+        relative
+        overflow-hidden
+        bg-white/95
+        backdrop-blur-xl
+        rounded-[28px]
+        p-6
+        h-full
+        "
+            >
 
-            <div className="relative z-10 p-6 flex flex-col gap-3">
-              {/* Title + Icon */}
-              <div className="flex justify-between items-center">
-                <span className="text-[#EC3186] font-semibold text-lg sm:text-xl">
-                  {stat.title}
-                </span>
-                <div className="p-3 rounded-full bg-[#EC3186]/10">
-                  {stat.icon}
+              {/* Background Glow */}
+              <div className="absolute -top-10 -right-10 w-40 h-40 bg-gradient-to-br from-pink-400/20 via-purple-500/20 to-blue-500/20 rounded-full blur-3xl"></div>
+
+              <div className="relative flex items-start justify-between">
+
+                {/* Left */}
+                <div>
+
+                  <p className="text-gray-500 text-sm font-medium uppercase tracking-wide">
+                    {stat.title}
+                  </p>
+
+                  <h2 className="text-4xl font-bold text-[#1e1b4b] mt-3">
+                    {stat.value}
+                  </h2>
+
                 </div>
+
+                {/* Icon */}
+                <div
+                  className="
+            w-16
+            h-16
+            rounded-2xl
+            bg-gradient-to-br
+            from-pink-500
+            via-purple-700
+            to-blue-600
+            flex
+            items-center
+            justify-center
+            shadow-xl
+            "
+                >
+                  {React.cloneElement(stat.icon, {
+                    className: "w-8 h-8 text-white",
+                  })}
+                </div>
+
               </div>
 
-              {/* Value */}
-              <span className="text-[#EC3186] text-3xl sm:text-4xl font-bold">
-                {stat.value}
-              </span>
+
+
             </div>
           </div>
         ))}
+
       </section>
 
 
       {/* FILTERS */}
-      <div className="flex flex-col sm:flex-row flex-wrap gap-4 items-start sm:items-center">
-        {/* SEARCH */}
-        <div className="relative w-full sm:w-[420px]">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+      {/* ===================== SEARCH & FILTER ===================== */}
+
+      <div className="flex flex-col lg:flex-row gap-5 justify-between items-center mt-4">
+
+        {/* Search */}
+
+        <div
+          className="
+    flex
+    items-center
+    w-full
+    lg:w-[420px]
+    bg-white/95
+    backdrop-blur-xl
+    border
+    border-purple-100
+    rounded-2xl
+    shadow-lg
+    px-5
+    py-3
+    "
+        >
+          <Search className="text-purple-500 w-6 h-6" />
+
           <input
-            placeholder="Search shops..."
-            className="w-full pl-12 pr-4 py-3 border rounded-full
-                 focus:outline-none focus:ring-2 focus:ring-[#EC3186]/40
-                 transition-all"
+            type="text"
+            placeholder="Search merchants, rewards..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
+            className="
+      flex-1
+      ml-3
+      bg-transparent
+      outline-none
+      text-[#1e1b4b]
+      placeholder:text-gray-400
+      "
           />
         </div>
 
-        {/* CATEGORY */}
-        <select
-          className="px-4 py-3 border rounded-full
-               focus:outline-none focus:ring-2 focus:ring-[#EC3186]/40"
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
+        {/* Category */}
+
+        <div
+          className="
+    bg-white/95
+    backdrop-blur-xl
+    border
+    border-purple-100
+    rounded-2xl
+    shadow-lg
+    px-4
+    py-3
+    "
         >
-          {CATEGORIES.map((c) => (
-            <option key={c}>{c}</option>
-          ))}
-        </select>
+          <select
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            className="
+      bg-transparent
+      outline-none
+      text-[#1e1b4b]
+      font-medium
+      cursor-pointer
+      "
+          >
+            {CATEGORIES.map((c) => (
+              <option key={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+        </div>
+
       </div>
 
 
       {/* TABS */}
-      <div className="flex flex-wrap gap-3">
+      {/* ===================== DASHBOARD TABS ===================== */}
+
+      <div className="flex flex-wrap gap-4 ">
+
         {TABS.map((tab) => (
+
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`px-4 sm:px-6 py-2 rounded-full font-semibold ${activeTab === tab
-              ? "bg-[#0B61FF] text-white"
-              : "bg-gray-100 text-gray-600"
-              }`}
+            className={`
+      px-6
+      py-2
+      rounded-2xl
+      font-semibold
+      transition-all
+      duration-300
+      shadow-md
+
+      ${activeTab === tab
+                ? `
+          bg-gradient-to-r
+          from-pink-500
+          via-purple-700
+          to-blue-600
+          text-white
+          shadow-xl
+          hover:scale-105
+          `
+                : `
+          bg-white/95
+          backdrop-blur-xl
+          border
+          border-purple-100
+          text-[#1e1b4b]
+          hover:bg-purple-50
+          hover:shadow-lg
+          `
+              }
+      `}
           >
             {tab}
           </button>
+
         ))}
+
       </div>
 
       {/* ================= STAMP CARD GRID (NEW DESIGN) ================= */}
@@ -726,203 +892,560 @@ const UserStampCards = () => {
             <div
               key={merchant.id}
               ref={cardRef}
-              className="relative bg-white p-5 space-y-3 rounded-2xl shadow-lg"
+              className="
+                  bg-gradient-to-br
+                  from-pink-500
+                  via-purple-700
+                  to-blue-600
+                  p-[1px]
+                  rounded-[30px]
+                  shadow-2xl
+                  hover:shadow-purple-300/40
+                  hover:scale-[1.02]
+                  transition-all
+                  duration-300
+                  "
             >
-              {/* IMAGE */}
-              <img
-                src={merchant.merchantLogo}
-                alt={merchant.merchantName}
-                className="w-full h-48 sm:h-64 object-cover rounded-2xl"
-              />
+              <div
+                className="
+                    relative
+                    bg-white/95
+                    backdrop-blur-xl
+                    rounded-[30px]
+                    overflow-hidden
+                    h-full
+                    flex
+                    flex-col
+                    p-4
+                    "
+              >
+                <div className="relative">
 
-              {/* HEADER */}
-              <div className="flex justify-between items-center">
-                <h2 className="text-2xl font-bold text-gray-800">
-                  {merchant.merchantName}
-                </h2>
-                <div className="flex items-center text-yellow-500">
-                  <Star className="w-5 h-5 fill-yellow-400" />
-                  <span className="ml-1 font-semibold text-gray-700">
-                    {merchant.merchantRating}
-                  </span>
-                </div>
-              </div>
-
-              {/* STAMP INFO */}
-              <h3 className="text-xl font-bold">
-                Stamp Card – {merchant.stampcode}
-              </h3>
-
-              {/* UNITS */}
-              <div className="flex flex-row gap-6">
-                <div className="flex items-center gap-2">
-                  <Gift className="w-4 h-4 text-[#EC3186]" />
-                  <span className="font-semibold">
-                    Units – {merchant.totalStamps}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Award className="w-4 h-4 text-[#EC3186]" />
-                  <span className="font-semibold">
-                    Collected – {merchant.earnedStamps}
-                  </span>
-                </div>
-              </div>
-
-              {/* PROGRESS */}
-              <div>
-                <div className="flex justify-between text-sm">
-                  <span>Progress</span>
-                  <span>
-                    {merchant.earnedStamps}/{merchant.totalStamps}
-                  </span>
-                </div>
-                <div className="bg-gray-200 h-2 rounded">
-                  <div
-                    className="bg-[#EC3186] h-2 rounded"
-                    style={{ width: `${progress}%` }}
+                  <img
+                    src={merchant.merchantLogo}
+                    alt={merchant.merchantName}
+                    className="
+                      w-full
+                      h-60
+                      object-cover
+                      rounded-2xl
+                      "
                   />
+
+
+
+                  <div className="absolute top-2 left-2">
+
+                    <span
+                      className="
+                        px-4
+                        py-2
+                        rounded-full
+                        bg-gradient-to-r
+                        from-pink-500
+                        via-purple-700
+                        to-blue-600
+                        text-white
+                        text-xs
+                        font-semibold
+                        shadow-lg
+                        "
+                    >
+                      {merchant.category}
+                    </span>
+
+                  </div>
+
+                  <div className="absolute top-2 right-2">
+
+                    <div
+                      className="
+                        bg-white/90
+                        backdrop-blur-xl
+                        rounded-xl
+                        px-2
+                        py-1
+                        flex
+                        items-center
+                        gap-2
+                        shadow-lg
+                        "
+                    >
+                      <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+
+                      <span className="font-bold">
+                        {merchant.merchantRating}
+                      </span>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+
+                <div className="flex justify-between pt-2">
+
+                  <div>
+
+                    <h2 className="text-2xl font-bold text-[#1e1b4b]">
+                      store: {merchant.merchantName}
+                    </h2>
+
+                    {/* <h3 className="text-lg font-semibold"> {merchant.programtitle} </h3> */}
+                  </div>
+
+                </div>
+
+
+                {/* UNITS */}
+                <div
+                  className="
+                  mt-3
+                  bg-gradient-to-r
+                  from-pink-50
+                  via-purple-50
+                  to-blue-50
+                  border
+                  border-purple-100
+                  rounded-2xl
+                  px-5 py-2
+                  space-y-2
+                  "
+                >
+
+                  <div className="flex justify-between">
+
+                    <div>
+
+                      <p className="text-gray-500 text-sm">
+                        Stamp Card
+                      </p>
+
+                      <p className="font-bold text-[#1e1b4b]">
+                        {merchant.stampcode}
+                      </p>
+
+                    </div>
+
+                    <div>
+
+                      <p className="text-gray-500 text-sm">
+                        Collected
+                      </p>
+
+                      <p className="font-bold text-[#1e1b4b]">
+                        {merchant.earnedStamps}/{merchant.totalStamps}
+                      </p>
+
+                    </div>
+
+                  </div>
+                  <div className="flex justify-between mb-2">
+
+                    <span className="font-medium text-gray-600">
+                      Progress
+                    </span>
+
+                    <span className="font-bold text-[#1e1b4b]">
+                      {Math.round(progress)}%
+                    </span>
+
+                  </div>
+
+                  <div className="h-3 bg-purple-100 rounded-full overflow-hidden">
+
+                    <div
+                      className="
+                  h-full
+                  rounded-full
+                  bg-gradient-to-r
+                  from-pink-500
+                  via-purple-700
+                  to-blue-600
+                  transition-all
+                  duration-700
+                  "
+                      style={{ width: `${progress}%` }}
+                    />
+
+                  </div>
+
+                  {/* META */}
+                  <div className="flex items-center gap-3">
+
+                    <MapPin className="text-pink-500 w-5 h-5" />
+
+                    <div>
+
+                      <p className="font-semibold text-[#1e1b4b]">
+                        {merchant.location}
+                      </p>
+
+                    </div>
+
+                  </div>
+
+                  <div className="flex items-center gap-3">
+
+                    <Gift className="text-purple-600 w-5 h-5" />
+
+                    <div>
+                      <p className="font-semibold text-[#1e1b4b]">
+                        {merchant.rewards}
+                      </p>
+
+                    </div>
+
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <Clock className="text-orange-500 w-5 h-5" />
+                    <div>
+                      <p className="font-semibold">
+                        {merchant.isExpired
+                          ? `Expired ${formatDate(merchant.expiresAt)}`
+                          : `Valid till ${formatDate(merchant.expiresAt)}`}
+                      </p>
+
+                    </div>
+
+                  </div>
+                </div>
+
+
+
+                {/* TAGS */}
+                {/* <div className="flex flex-wrap gap-2 mt-2">
+
+                  {merchant.tags.map((tag, i) => (
+
+                    <span
+                      key={i}
+                      className="
+                  px-4
+                  py-2
+                  rounded-full
+                  bg-gradient-to-r
+                  from-pink-100
+                  via-purple-100
+                  to-blue-100
+                  text-[#1e1b4b]
+                  font-semibold
+                  text-xs
+                  "
+                    >
+
+                      {tag}
+
+                    </span>
+
+                  ))}
+
+                </div> */}
+                {/* {merchant.isExpired && (
+                                  <div className="absolute inset-0 bg-black/60 rounded-2xl z-10 flex items-center justify-center">
+                                    <span className="text-white font-bold text-lg">
+                                      Expired
+                                    </span>
+                                  </div>
+                                )} */}
+                {/* ACTION */}
+                <div className="mt-3">
+
+                  {merchant.isExpired ? (
+
+                    <button
+                      disabled
+                      className="
+                  w-full
+                  py-3
+                  rounded-2xl
+                  bg-gray-200
+                  text-gray-500
+                  font-semibold
+                  "
+                    >
+
+                      Expired
+
+                    </button>
+
+                  ) : isRedeemed ? (
+
+                    <div
+                      className="
+                  w-full
+                  py-3
+                  rounded-2xl
+                  bg-green-100
+                  text-green-700
+                  font-semibold
+                  flex
+                  items-center
+                  justify-center
+                  gap-2
+                  "
+                    >
+
+                      <CheckCircle className="w-5 h-5" />
+
+                      Reward Redeemed
+
+                    </div>
+
+                  ) : (
+
+                    <button
+
+                      onClick={() => {
+                        setSelectedCard(merchant);
+                        setShowQR(true);
+                      }}
+
+                      className="
+                  w-full
+                  py-3
+                  rounded-2xl
+                  font-semibold
+                  text-white
+                  bg-gradient-to-r
+                  from-pink-500
+                  via-purple-700
+                  to-blue-600
+                  shadow-xl
+                  hover:shadow-2xl
+                  hover:scale-[1.02]
+                  transition-all
+                  "
+
+                    >
+
+                      {isCompleted
+                        ? "Redeem via QR"
+                        : "Collect More Stamps"}
+
+                    </button>
+
+                  )}
+
                 </div>
               </div>
-
-              {/* META */}
-              <div className="flex items-center text-sm text-gray-600">
-                <MapPin className="w-4 h-4 mr-1 text-[#EC3186]" />
-                {merchant.location} • {merchant.distanceKm} km
-              </div>
-
-              <div className="flex items-center gap-2 text-sm font-medium">
-                <Gift className="w-4 h-4 text-[#EC3186]" />
-                {merchant.rewards}
-              </div>
-              <div className="flex items-center text-sm">
-                <Clock className="w-4 h-4 mr-1 text-[#EC3186]" />
-                <span className={merchant.isExpired ? "text-red-500 font-semibold" : "text-gray-600"}>
-                  {merchant.isExpired
-                    ? `Expired on ${formatDate(merchant.expiresAt)}`
-                    : `Valid till ${formatDate(merchant.expiresAt)}`}
-                </span>
-              </div>
-
-              {/* TAGS */}
-              <div className="flex flex-wrap gap-2">
-                {merchant.tags.map((tag, i) => (
-                  <span
-                    key={i}
-                    className="bg-pink-50 text-[#EC3186] px-3 py-1 rounded-full text-xs font-semibold"
-                  >
-                    {tag}
-                  </span>
-                ))}
-                <span className="bg-[#EC3186]/10 text-[#EC3186] px-3 py-1 rounded-full text-xs font-semibold">
-                  {merchant.category}
-                </span>
-              </div>
-              {/* {merchant.isExpired && (
-                <div className="absolute inset-0 bg-black/60 rounded-2xl z-10 flex items-center justify-center">
-                  <span className="text-white font-bold text-lg">
-                    Expired
-                  </span>
-                </div>
-              )} */}
-              {/* ACTION */}
-              {merchant.isExpired ? (
-                <button
-                  onClick={() => {
-                    if (merchant.isExpired) return; // ❌ block
-                    setSelectedCard(merchant);
-                    setShowQR(true);
-                  }}
-                  disabled
-                  className="w-full bg-gray-400 text-white py-2 rounded-full cursor-not-allowed"
-                >
-                  Expired
-                </button>
-              ) : isRedeemed ? (
-                <button
-                  disabled
-                  className="w-full bg-green-100 text-green-600 py-2 rounded-full font-semibold cursor-not-allowed"
-                >
-                  Reward Redeemed ✅
-                </button>
-              ) : (
-                <button
-                  onClick={() => {
-                    setSelectedCard(merchant);
-                    setShowQR(true);
-                  }}
-                  className="w-full bg-gradient-to-r from-[#EC3186] to-[#FF6D48] text-white py-2 rounded-full font-semibold"
-                >
-                  {isCompleted ? "Redeem via QR" : "Collect More Stamps"}
-                </button>
-              )}
             </div>
           );
         })}
       </div>
 
-      <section className="space-y-6">
-        <h2 className="text-2xl font-bold text-pink-600 flex items-center gap-2">
+      <section className="mt-24">
 
-          Redeemed Stamp Cards
-        </h2>
+        <div className="flex items-center gap-4 mb-8">
+
+          <div>
+
+            <h2 className="text-4xl font-bold text-[#1e1b4b]">
+              Redeemed Stamp Cards
+            </h2>
+
+            <p className="text-gray-500 text-lg mt-1">
+              View all stamp cards that have been successfully redeemed.
+            </p>
+
+          </div>
+
+        </div>
 
         {redeemedCards.length === 0 ? (
-          <div className="bg-white rounded-2xl p-6 shadow text-center text-gray-500">
-            No redeemed rewards yet.
+          <div
+            className="
+                                                          bg-gradient-to-r
+                                                          from-pink-50
+                                                          via-purple-50
+                                                          to-blue-50
+                                                          border
+                                                          border-purple-100
+                                                          rounded-3xl
+                                                          p-12
+                                                          text-center
+                                                          "
+          >
+
+            <Gift className="mx-auto w-14 h-14 text-purple-500 mb-4" />
+
+            <h3 className="text-2xl font-bold text-[#1e1b4b]">
+              No Redeemed Rewards
+            </h3>
+
+            <p className="text-gray-500 mt-2">
+              Your redeemed stamp cards will appear here.
+            </p>
+
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {redeemedCards.map((merchant) => (
               <div
                 key={merchant.id}
-                className="bg-white rounded-2xl shadow-lg overflow-hidden"
+                className="
+                                            bg-gradient-to-br
+                                            from-pink-500
+                                            via-purple-700
+                                            to-blue-600
+                                            p-[1px]
+                                            rounded-[30px]
+                                            shadow-2xl
+                                            hover:shadow-purple-300/40
+                                            hover:scale-[1.02]
+                                            transition-all
+                                            duration-300
+                                            "
               >
-                {/* Image */}
-                <img
-                  src={merchant.merchantLogo}
-                  alt={merchant.merchantName}
-                  className="w-full h-56 object-cover"
-                />
+                <div
+                  className="
+                                            bg-white/95
+                                            backdrop-blur-xl
+                                            rounded-[30px]
+                                            overflow-hidden
+                                            h-full
+                                            flex
+                                            flex-col
+                                            p-4
+                                            "
+                >
+                  {/* Image */}
+                  <div className="relative">
 
-                <div className="p-5 space-y-3">
-                  {/* Merchant */}
-                  <h3 className="text-xl font-bold text-gray-800">
-                    {merchant.merchantName}
-                  </h3>
+                    <img
+                      src={merchant.merchantLogo}
+                      alt={merchant.merchantName}
+                      className="
+                                            w-full
+                                            h-60
+                                            object-cover
+                                            rounded-2xl
+                                            "
+                    />
 
-                  {/* Program */}
-                  <p className="text-sm text-gray-500">
-                    {merchant.stampcode}
-                  </p>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
-                  {/* Reward */}
-                  <div className="flex items-center gap-2">
-                    <Gift className="w-4 h-4 text-[#EC3186]" />
-                    <span>{merchant.rewards}</span>
+                    <div className="absolute top-4 right-4">
+
+                      <span
+                        className="
+                                            px-4
+                                            py-2
+                                            rounded-full
+                                            bg-green-500
+                                            text-white
+                                            font-semibold
+                                            text-xs
+                                            shadow-lg
+                                            "
+                      >
+
+                        Redeemed
+
+                      </span>
+
+                    </div>
+
                   </div>
 
-                  {/* Units */}
-                  <div className="flex items-center gap-2">
-                    <Award className="w-4 h-4 text-[#EC3186]" />
-                    <span>
-                      {merchant.totalStamps}/{merchant.totalStamps} Stamps
-                    </span>
-                  </div>
+                  <div className="p-1 space-y-2">
+                    {/* Merchant */}
+                    <h3 className="text-2xl font-bold text-[#1e1b4b]">
+                      {merchant.merchantName}
+                    </h3>
 
-                  {/* Expiry */}
-                  <div className="flex items-center gap-2 text-sm text-gray-500">
-                    <Clock className="w-4 h-4 text-[#EC3186]" />
-                    Redeemed Successfully
-                  </div>
+                    <p className="text-gray-500 ">
+                      Stamp Card Reward
+                    </p>
 
-                  {/* Status */}
-                  <button
-                    disabled
-                    className="w-full flex flex-row justify-center bg-green-100 text-green-700 py-2 rounded-full font-semibold cursor-not-allowed"
-                  >
-                    Reward Redeemed  <CheckCircle className="w-7 h-7" />
-                  </button>
+                    {/* Program */}
+                    <div
+                      className="
+                                            mt-5
+                                            bg-gradient-to-r
+                                            from-pink-50
+                                            via-purple-50
+                                            to-blue-50
+                                            border
+                                            border-purple-100
+                                            rounded-2xl
+                                            p-5
+                                            space-y-4
+                                            "
+                    >
+
+                      <div className="flex items-center gap-3">
+
+
+
+                        <CreditCard className="w-5 h-5 text-purple-700" />
+
+
+
+                        <div>
+
+
+
+                          <p className="font-semibold text-[#1e1b4b]">
+                            {merchant.stampcode}
+                          </p>
+
+                        </div>
+
+                      </div>
+
+                      <div className="flex items-center gap-3">
+
+
+
+                        <Gift className="w-5 h-5 text-orange-500" />
+
+
+
+                        <div>
+
+
+
+                          <p className="font-semibold text-[#1e1b4b]">
+                            {merchant.rewards}
+                          </p>
+
+                        </div>
+
+                      </div>
+
+                      <div className="flex items-center gap-3">
+
+
+
+                        <Award className="w-5 h-5 text-indigo-600" />
+
+
+                        <div>
+
+
+
+                          <p className="font-semibold text-[#1e1b4b]">
+                            Collected: {merchant.totalStamps}/{merchant.totalStamps}
+                          </p>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+
+                    {/* Status */}
+                    <button
+                      disabled
+                      className="w-full flex flex-row justify-center bg-green-100 text-green-700 py-2 rounded-full font-semibold cursor-not-allowed"
+                    >
+                      Reward Redeemed  <CheckCircle className="w-7 h-7" />
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}
@@ -972,116 +1495,227 @@ const UserStampCards = () => {
       {/* FAVORITES */}
 
       <section>
-        <h2 className="text-2xl font-bold mb-6 text-[#EC3186]">
-          ⭐ Favorite Shops
-        </h2>
+        <div className="flex items-center gap-4 mb-8">
 
+          <div>
+
+            <h2 className="text-4xl font-bold text-[#1e1b4b]">
+              Favorite Shops
+            </h2>
+
+            <p className="text-gray-500 text-lg mt-1">
+              Businesses you follow and interact with the most.
+            </p>
+
+          </div>
+
+        </div>
         {favoriteShops.length === 0 ? (
-          <div className="bg-white rounded-2xl p-8 text-center shadow-md text-gray-500">
-            No favorite shops found.
+          <div
+            className="
+                                      bg-gradient-to-r
+                                      from-pink-50
+                                      via-purple-50
+                                      to-blue-50
+                                      border
+                                      border-purple-100
+                                      rounded-3xl
+                                      p-12
+                                      text-center
+                                      "
+          >
+
+            <Heart className="mx-auto w-14 h-14 text-pink-500 mb-4" />
+
+            <h3 className="text-2xl font-bold text-[#1e1b4b]">
+              No Favorite Shops
+            </h3>
+
+            <p className="text-gray-500 mt-2">
+              Start following merchants to see them here.
+            </p>
+
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3  gap-6">
             {favoriteShops.map((merchant) => (
               <div
                 key={merchant.id}
-                className="bg-white rounded-3xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 group"
+                className="
+                                      bg-gradient-to-br
+                                      from-pink-500
+                                      via-purple-700
+                                      to-blue-600
+                                      p-[1px]
+                                      rounded-[30px]
+                                      shadow-2xl
+                                      hover:shadow-purple-300/40
+                                      hover:scale-[1.02]
+                                      transition-all
+                                      duration-300
+                                      "
               >
-                {/* IMAGE */}
-                <div className="relative">
-                  <img
-                    src={
-                      merchant.logo_url ||
-                      "https://via.placeholder.com/400x250?text=Merchant"
-                    }
-                    alt={merchant.name}
-                    className="h-52 w-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
+                <div
+                  className="
+                                      bg-white/95
+                                      backdrop-blur-xl
+                                      rounded-[30px]
+                                      overflow-hidden
+                                      h-full
+                                      flex
+                                      flex-col
+                                      p-4
+                                      "
+                >
+                  {/* IMAGE */}
+                  <div className="relative">
 
-                  <div className="absolute top-3 left-3 bg-[#EC3186] text-white px-3 py-1 rounded-full text-xs font-semibold">
-                    Favorite
-                  </div>
-                </div>
+                    <img
+                      src={
+                        merchant.logo_url ||
+                        "https://via.placeholder.com/400x250?text=Merchant"
+                      }
+                      alt={merchant.name}
+                      className="
+                                      w-full
+                                      h-60
+                                      object-cover
+                                      rounded-2xl
+                                      "
+                    />
 
-                {/* CONTENT */}
-                <div className="p-5 space-y-4">
-                  {/* Merchant Name */}
-                  <div className="flex items-center gap-2">
-                    <Store className="w-5 h-5 text-[#EC3186]" />
-                    <h3 className="text-xl font-bold text-gray-800">
-                      {merchant.name}
-                    </h3>
-                  </div>
 
-                  {/* Category */}
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-50 text-[#EC3186] text-xs font-semibold">
-                    <BadgeCheck className="w-4 h-4" />
-                    {merchant.category || "General"}
-                  </div>
+                    <div className="absolute top-3 left-3">
 
-                  {/* Address */}
-                  <div className="flex items-start gap-2 text-sm text-gray-600">
-                    <MapPin className="w-4 h-4 text-[#2563EB] mt-0.5 flex-shrink-0" />
-                    <span>{merchant.address}</span>
-                  </div>
+                      <span
+                        className="
+                                      px-2.5
+                                      py-1.5
+                                      rounded-full
+                                      bg-gradient-to-r
+                                      from-pink-500
+                                      via-purple-700
+                                      to-blue-600
+                                      text-white
+                                      text-xs
+                                      font-semibold
+                                      shadow-lg
+                                      "
+                      >
 
-                  {/* Reward */}
-                  <div className="flex items-center gap-2 text-sm text-gray-600">
-                    <Gift className="w-4 h-4 text-[#7C3AED]" />
-                    <span>{merchant.reward_text}</span>
-                  </div>
+                        Favorite
 
-                  {/* Stats */}
-                  <div className="flex justify-between border-t pt-3">
-                    <div className="flex items-center gap-2">
-                      <Heart
-                        className={`w-5 h-5 ${merchant.is_liked
-                          ? "fill-[#EC3186] text-[#EC3186]"
-                          : "text-gray-400"
-                          }`}
-                      />
-                      <span className="font-semibold text-[#EC3186]">
-                        {merchant.likes_count}
                       </span>
-                    </div>
 
-                    <div className="flex items-center gap-2">
-                      <Users className="w-5 h-5 text-[#2563EB]" />
-                      <span className="font-semibold text-[#2563EB]">
-                        {merchant.followers_count}
-                      </span>
                     </div>
                   </div>
 
-                  {/* Following Badge */}
-                  {merchant.is_following && (
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#2563EB] text-xs font-semibold">
-                      <Users className="w-4 h-4" />
-                      Following
+                  {/* CONTENT */}
+                  <div className="py-2 space-y-4">
+                    {/* Merchant Name */}
+                    <div className="flex items-center gap-2">
+                      <Store className="w-5 h-5 text-[#EC3186]" />
+                      <h3 className="text-xl font-bold text-gray-800">
+                        {merchant.name}
+                      </h3>
                     </div>
-                  )}
 
-                  {/* Button */}
-                  <button
-                    onClick={() => navigate(`/user/merchant/${merchant.id}`)}
-                    className="
-      w-full
-      mt-2
-      bg-gradient-to-r
-      from-[#EC3186]
-      via-[#7C3AED]
-      to-[#2563EB]
-      text-white
-      py-2.5
-      rounded-full
-      font-semibold
-      hover:scale-[1.02]
-      transition-all
-      duration-300
-    "
-                  >
-                    View Details
-                  </button>
+                    {/* Category */}
+                    <div className="inline-flex items-center gap-2 rounded-full bg-pink-50 text-[#EC3186] text-xs font-semibold">
+                      <BadgeCheck className="w-4 h-4" />
+                      {merchant.category || "General"}
+                    </div>
+
+                    {/* Address */}
+                    <div className="flex items-start gap-2 text-sm text-gray-600">
+                      <MapPin className="w-4 h-4 text-[#2563EB] mt-0.5 flex-shrink-0" />
+                      <span>{merchant.address}</span>
+                    </div>
+
+                    {/* Reward */}
+                    <div className="flex items-center gap-2 text-sm text-gray-600">
+                      <Gift className="w-4 h-4 text-[#7C3AED]" />
+                      <span>{merchant.reward_text}</span>
+                    </div>
+
+                    {/* Stats */}
+                    <div className="grid grid-cols-2 gap-20 mt-5">
+
+                      <div
+                        className="flex 
+                                      bg-pink-50
+                                      rounded-2xl
+                                      p-4
+                                      text-center
+                                      "
+                      >
+
+                        <Heart className="mx-auto text-pink-500 fill-pink-500" />
+
+
+                        <p className="font-bold text-xl text-[#EC3186]">
+                          {merchant.likes_count}
+                        </p>
+
+                      </div>
+
+                      <div
+                        className=" flex
+                                      bg-blue-50
+                                      rounded-2xl
+                                      p-4
+                                      text-center
+                                      "
+                      >
+
+                        <Users className="mx-auto text-blue-600" />
+
+
+                        <p className="font-bold text-xl text-blue-600">
+                          {merchant.followers_count}
+                        </p>
+
+                      </div>
+
+                    </div>
+
+                    {/* Following Badge */}
+                    {merchant.is_following && (
+                      <div className="inline-flex items-center
+                                      gap-2
+                                      px-4
+                                      py-2
+                                      rounded-full
+                                      bg-blue-100
+                                      text-blue-700
+                                      font-semibold  text-[#2563EB] text-xs font-semibold">
+                        <Users className="w-4 h-4" />
+                        Following
+                      </div>
+                    )}
+
+                    {/* Button */}
+                    <button
+                      onClick={() => navigate(`/user/merchant/${merchant.id}`)}
+                      className="
+                                            w-full
+                                            mt-2
+                                            bg-gradient-to-r
+                                            from-[#EC3186]
+                                            via-[#7C3AED]
+                                            to-[#2563EB]
+                                            text-white
+                                            py-2.5
+                                            rounded-full
+                                            font-semibold
+                                            hover:scale-[1.02]
+                                            transition-all
+                                            duration-300
+                                          "
+                    >
+                      View Details
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}
@@ -1092,78 +1726,203 @@ const UserStampCards = () => {
 
       {/* JOIN NEW PROGRAMS */}
       <section className="space-y-6">
-        <h2 className="text-2xl font-bold text-[#093A66]">
-          🔥 Discover New Programs
-        </h2>
+        <div className="flex items-center gap-4 mb-8">
+
+          <div>
+            <h2 className="text-4xl font-bold text-[#1e1b4b]">
+              Discover New Programs
+            </h2>
+
+            <p className="text-gray-500 text-lg mt-1">
+              Explore newly launched loyalty programs and start collecting rewards.
+            </p>
+          </div>
+
+        </div>
 
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {visiblePrograms.map((program, index) => (
             <div key={program.id}
-              className="bg-white rounded-2xl shadow-lg p-5 space-y-4"
+              className="
+                              bg-gradient-to-br
+                              from-pink-500
+                              via-purple-700
+                              to-blue-600
+                              p-[1px]
+                              rounded-[30px]
+                              shadow-2xl
+                              hover:shadow-purple-300/40
+                              hover:scale-[1.02]
+                              transition-all
+                              duration-300
+                              p-5 space-y-4"
             >
-
-              {/* IMAGE WRAPPER */}
-              <div className="relative">
-
-                {/* 🔥 BADGE ON IMAGE */}
-                {index < 3 && (
-                  <span
-                    className="absolute top-2 left-2 bg-white/80 backdrop-blur text-[#EC3186] text-xs px-3 py-1 rounded-full  shadow-md">
-                    New
-                  </span>
-                )}
-
-                {/* IMAGE */}
-                <img
-                  src={program.logo_url}
-                  className="w-full h-48 object-cover rounded-xl"
-                  alt={program.business_name}
-                />
-
-              </div>
-              <h3 className="text-xl font-bold">
-                business: {program.business_name}
-              </h3>
-
-              <p className="text-gray-600 text-md">
-                program: {program.program_title}
-              </p>
-
-              <p className="text-gray-600 text-sm">
-                program description: {program.program_description}
-              </p>
-              <p className="bg-blue-50 text-blue-600 px-3 py-1 rounded-full text-xs font-semibold">
-                program Type : {program.program_type?.replaceAll("_", " ")}
-              </p>
-              <div className="text-sm text-gray-500 flex flex-col gap-1">
-
-                <span>
-                  📅 {new Date(program.starts_at).toLocaleDateString()} -{" "}
-                  {new Date(program.ends_at).toLocaleDateString()}
-                </span>
-
-                <span
-                  className={`font-semibold ${program.status === "active"
-                    ? "text-green-600"
-                    : "text-red-600"
-                    }`}
-                >
-                  ● {program.status}
-                </span>
-              </div>
-
-              <button
-                onClick={() =>
-                  navigate(
-                    `/user/merchant/${program?.business_id}`
-                  )
-                }
-                className="w-full bg-gradient-to-r from-[#EC3186] to-[#FF6D48]
-          text-white py-2 rounded-full font-semibold"
+              <div
+                className="
+                                bg-white/95
+                                backdrop-blur-xl
+                                rounded-[30px]
+                                overflow-hidden
+                                h-full
+                                flex
+                                flex-col
+                                p-4
+                                "
               >
-                View Details
-              </button>
+                {/* IMAGE WRAPPER */}
+                <div className="relative">
+
+                  {index < 3 && (
+                    <span
+                      className="
+                                    absolute
+                                    top-2
+                                    left-2
+                                    px-3
+                                    py-1.5
+                                    rounded-full
+                                    bg-gradient-to-r
+                                    from-pink-500
+                                    via-purple-700
+                                    to-blue-600
+                                    text-white
+                                    text-xs
+                                    font-semibold
+                                    shadow-lg
+                                    "
+                    >
+                      NEW
+                    </span>
+                  )}
+
+                  <img
+                    src={program.logo_url}
+                    alt={program.business_name}
+                    className="
+                                    w-full
+                                    h-60
+                                    object-cover
+                                    rounded-2xl
+                                  "
+                  />
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent   rounded-2xl" />
+
+                </div>
+
+
+                <div className="mt-3">
+
+                  <h3 className="text-2xl font-bold text-[#1e1b4b]">
+                    {program.business_name}
+                  </h3>
+
+                  <p className="text-gray-500 mt-1">
+                    {program.program_title}
+                  </p>
+
+                </div>
+
+                <div
+                  className="
+                                mt-5
+                                bg-gradient-to-r
+                                from-pink-50
+                                via-purple-50
+                                to-blue-50
+                                border
+                                border-purple-100
+                                rounded-2xl
+                                p-5
+                                space-y-4
+                                "
+                >
+
+                  {/* Description */}
+
+                  <div className="flex items-start gap-3">
+
+                    <FileText className="w-5 h-5 text-pink-600 mt-1" />
+
+                    <p className="text-gray-700 text-sm line-clamp-3">
+                      {program.program_description}
+                    </p>
+
+                  </div>
+
+                  {/* Type */}
+
+                  <div className="flex items-center gap-3">
+
+                    <BadgeCheck className="w-5 h-5 text-purple-700" />
+
+                    <p className="font-semibold text-[#1e1b4b]">
+                      {program.program_type?.replaceAll("_", " ")}
+                    </p>
+
+                  </div>
+
+                  {/* Dates */}
+
+                  <div className="flex items-center gap-3">
+
+                    <Calendar className="w-5 h-5 text-blue-600" />
+
+                    <p className="text-gray-700">
+                      {new Date(program.starts_at).toLocaleDateString()} —{" "}
+                      {new Date(program.ends_at).toLocaleDateString()}
+                    </p>
+
+                  </div>
+                  <div className="pt-1">
+                    <span
+                      className={`
+                                    px-4
+                                    py-2
+                                    rounded-full
+                                    text-xs
+                                    font-semibold
+                                    shadow-lg
+                                    ${program.status === "active"
+                          ? "bg-green-500 text-white"
+                          : "bg-red-500 text-white"
+                        }
+                                    `}
+                    >
+                      {program.status}
+                    </span>
+
+                  </div>
+                </div>
+
+                <button
+                  onClick={() =>
+                    navigate(
+                      `/user/merchant/${program?.business_id}`
+                    )
+                  }
+                  className="
+                              w-full
+                              mt-1
+                              py-3
+                              rounded-2xl
+                              font-semibold
+                              text-white
+                              bg-gradient-to-r
+                              from-pink-500
+                              via-purple-700
+                              to-blue-600
+                              shadow-xl
+                              hover:shadow-2xl
+                              hover:scale-[1.02]
+                              transition-all
+                              duration-300
+                              "
+                >
+                  View Details
+                </button>
+              </div>
             </div>
           ))}
         </div>
@@ -1173,7 +1932,21 @@ const UserStampCards = () => {
           <div className="flex justify-center mt-6">
             <button
               onClick={() => setVisibleCount((prev) => prev + 12)}
-              className="px-6 py-2 rounded-full border border-[#EC3186] text-[#EC3186] font-semibold hover:bg-pink-50"
+              className="
+                              px-8
+                              py-3
+                              rounded-2xl
+                              font-semibold
+                              bg-white/95
+                              backdrop-blur-xl
+                              border
+                              border-purple-100
+                              text-[#1e1b4b]
+                              shadow-lg
+                              hover:bg-purple-50
+                              hover:shadow-xl
+                              transition-all
+                              "
             >
               Show More
             </button>

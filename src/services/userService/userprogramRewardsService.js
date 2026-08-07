@@ -21,12 +21,23 @@ const programRewardsService = {
      📋 ALL REWARDS
   ====================================================== */
 
-
   // GET - /api/v1/program_rewards
   getAllRewards: async (params = {}) => {
     try {
-      console.log("📡 [Rewards] Fetching all rewards", params);
-      const res = await api.get("/api/v1/program_rewards", { params });
+      const userId = getCurrentUserId();
+
+      console.log("📡 [Rewards] Fetching all rewards", {
+        ...params,
+        user_id: userId,
+      });
+
+      const res = await api.get("/api/v1/program_rewards", {
+        params: {
+          ...params,
+          user_id: userId,
+        },
+      });
+
       console.log("✅ [Rewards] getAllRewards success", res);
       return res;
     } catch (err) {

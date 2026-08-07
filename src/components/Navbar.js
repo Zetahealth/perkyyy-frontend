@@ -123,7 +123,7 @@ export default function Navbar({ onLogout }) {
 
       {/* Desktop Navbar */}
       <div className="hidden lg:flex absolute top-6 left-0 right-0 mx-auto w-[95%] max-w-8xl z-50 
-      bg-gray-100/95 backdrop-blur-lg rounded-2xl border border-gray-200 px-8 py-2 items-center justify-between shadow-lg">
+      bg-gray-100/95 backdrop-blur-lg rounded-2xl border border-gray-200 px-8 py-1 items-center justify-between shadow-lg">
 
         {/* Logo */}
         <div className="text-2xl font-extrabold">
@@ -131,7 +131,7 @@ export default function Navbar({ onLogout }) {
             <img
               src={Logo}
               alt="Perkyyy Logo"
-              className="w-26 h-20   object-contain"
+              className="w-24 h-24   object-contain"
             />
           </Link>
         </div>

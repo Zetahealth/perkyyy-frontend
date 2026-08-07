@@ -280,7 +280,7 @@ function App() {
         <Route element={<ProtectedRoute role="merchant" />}>
           <Route path="/dashboard" element={<DashboardLayout><Dashboard currentUser={currentUser} /></DashboardLayout>} />
           <Route path="/merchant-dashboard" element={<DashboardLayout><MerchantDashboard currentUser={currentUser} /></DashboardLayout>} />
-          <Route path="/merchant-business" element={<DashboardLayout><MerchantBusinesses currentUser={currentUser} /></DashboardLayout>} />
+          {/* <Route path="/merchant-business" element={<DashboardLayout><MerchantBusinesses currentUser={currentUser} /></DashboardLayout>} /> */}
           <Route path="/merchant-profile" element={<DashboardLayout><MerchantBusinessProfile currentUser={currentUser} /></DashboardLayout>} />
           <Route path="/cashiers" element={<DashboardLayout><CashierManagement currentUser={currentUser} /></DashboardLayout>} />
           <Route path="/merchant/cashiers/:id" element={<DashboardLayout> <CashierDetails /> </DashboardLayout>} />

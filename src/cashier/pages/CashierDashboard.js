@@ -398,74 +398,91 @@ p-6">
         </section>
 
         {/* Recent Transactions */}
-        <section
-className="
-bg-gradient-to-br
-from-pink-500
-via-purple-700
-to-blue-600
-p-[1px]
-rounded-3xl
-shadow-2xl
-"
+<section
+  className="
+    bg-gradient-to-br
+    from-pink-500
+    via-purple-700
+    to-blue-600
+    p-[1px]
+    rounded-3xl
+    shadow-2xl
+  "
 >
-<div
-className="
-bg-white/95
-backdrop-blur-xl
-rounded-3xl
-p-6
-"
->
-          <h3 className="text-lg sm:text-xl md:text-2xl text-[#1e1b4b] font-bold mb-4">Recent Transactions</h3>
-          <div className="overflow-x-auto rounded-lg">
-            <table className="w-full min-w-[500px] text-sm sm:text-base">
-             <thead
-className="
-bg-gradient-to-r
-from-pink-50
-via-purple-50
-to-blue-50
-text-[#1e1b4b]
-"
->
-                <tr>
-                  <th className="p-2 border-b">Customer</th>
-                  <th className="p-2 border-b">Item</th>
-                  <th className="p-2 border-b">Time</th>
-                  <th className="p-2 border-b">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {dashboard.recent_transactions.length === 0 ? (
-                  <tr>
-                    <td colSpan="4" className="text-center p-4 text-gray-500">
-                      No transactions yet
-                    </td>
-                  </tr>
-                ) : (
-                  dashboard.recent_transactions.map((t, i) => (
-                    <tr key={i} className="hover:bg-purple-50/40 transition">
-                      <td className="p-2">{t.customer}</td>
-                      <td className="p-2">{t.item}</td>
-                      <td className="p-2">{t.time}</td>
-                      <td className={`p-2 font-bold ${t.status === "Success"
-                        ? "text-green-600"
-                        : t.status === "Pending"
-                          ? "text-yellow-600"
-                          : "text-red-600"
-                        }`}>
-                        {t.status}
-                      </td>
-                    </tr>
-                  ))
-                )}
+  <div
+    className="
+      bg-white/95
+      backdrop-blur-xl
+      rounded-3xl
+      p-6
+    "
+  >
+    <h3 className="text-lg sm:text-xl md:text-2xl text-[#1e1b4b] font-bold mb-4">
+      Recent Transactions
+    </h3>
 
-              </tbody>
-            </table>
-          </div>
-          </div>
-        </section>
+    <div className="overflow-x-auto rounded-lg">
+      <table className="w-full min-w-[650px] text-sm sm:text-base text-black">
+        <thead
+          className="
+            bg-gradient-to-r
+            from-pink-50
+            via-purple-50
+            to-blue-50
+            text-[#1e1b4b]
+          "
+        >
+          <tr>
+            <th className="p-3 border-b text-left">Customer</th>
+            <th className="p-3 border-b text-left">Item</th>
+            <th className="p-3 border-b text-center">Points</th>
+            <th className="p-3 border-b text-center">Date</th>
+            <th className="p-3 border-b text-center">Time</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {dashboard.recent_transactions.length === 0 ? (
+            <tr>
+              <td colSpan={5} className="text-center p-6 text-gray-500">
+                No transactions yet
+              </td>
+            </tr>
+          ) : (
+            dashboard.recent_transactions.map((t) => (
+              <tr
+                key={t.transaction_id}
+                className="border-b hover:bg-purple-50/40 transition"
+              >
+                <td className="p-3">{t.customer}</td>
+
+                <td className="p-3">
+                  <span
+                    className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                      t.item === "redeem"
+                        ? "bg-red-100 text-red-600"
+                        : "bg-green-100 text-green-600"
+                    }`}
+                  >
+                    {t.item}
+                  </span>
+                </td>
+
+                <td className="p-3 text-center font-semibold text-purple-700">
+                  {t.points}
+                </td>
+
+                <td className="p-3 text-center">{t.date}</td>
+
+                <td className="p-3 text-center">{t.time}</td>
+              </tr>
+            ))
+          )}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
         {/* Transaction Controls */}
         <section className="grid md:grid-cols-[65%_35%] gap-6 px-4">

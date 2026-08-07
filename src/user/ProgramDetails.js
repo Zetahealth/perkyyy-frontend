@@ -135,21 +135,54 @@ const ProgramDetails = () => {
     <div className="min-h-screen bg-pink-50/30 px-6 md:px-16 py-20 space-y-12">
 
       {/* ================= HEADER ================= */}
-      <section className="bg-white rounded-3xl shadow-lg overflow-hidden">
+      <section
+className="
+bg-gradient-to-br
+from-pink-500
+via-purple-700
+to-blue-600
+p-[1px]
+rounded-[32px]
+shadow-2xl
+overflow-hidden
+"
+>
+
+<div
+className="
+bg-white/95
+backdrop-blur-xl
+rounded-[32px]
+overflow-hidden
+"
+>
+  
         <img
           src={program.merchantLogo}
           alt={program.name}
-          className="w-full h-96 object-cover"
+          className="w-full h-[420px] object-cover"
         />
 
         <div className="p-8 space-y-4">
-          <h1 className="text-4xl font-bold text-gray-800">
-            {program.name}
-          </h1>
+         <div className="flex items-center gap-4 mb-4">
+
+
+
+<div>
+
+<h1 className="text-5xl font-bold text-[#1e1b4b]">
+{program.name}
+</h1>
+
 
           <p className="text-gray-600">
             {program.description}
           </p>
+
+</div>
+
+</div>
+
 
           <div className="flex items-center text-sm text-gray-500 gap-1">
             <MapPin className="w-4 h-4 text-[#EC3186]" />
@@ -201,23 +234,57 @@ const ProgramDetails = () => {
           {!isProgramJoined ? (
             <button
               onClick={handleJoinProgram}
-              className="mt-4 px-8 py-3 bg-gradient-to-r from-[#EC3186] to-[#FF6D48]
-                         text-white rounded-full font-bold shadow-md"
+             className="
+mt-8
+px-8
+py-4
+rounded-2xl
+font-semibold
+text-white
+bg-gradient-to-r
+from-pink-500
+via-purple-700
+to-blue-600
+shadow-xl
+hover:scale-105
+transition-all
+"
             >
               Join Program
             </button>
           ) : (
-            <div className="text-green-600 font-semibold flex items-center gap-2">
+            <div className=" max-w-xs bg-green-100
+text-green-700
+rounded-full
+px-6
+py-3 flex items-center gap-2">
               <CheckCircle className="w-5 h-5" />
               Program Joined
             </div>
           )}
         </div>
+        </div>
       </section>
 
       {/* ================= PROGRAM RULES ================= */}
-      <section className="bg-white rounded-3xl shadow-lg p-8 space-y-6">
-        <h2 className="text-2xl font-bold text-[#EC3186] flex items-center gap-2">
+      <section className="bg-gradient-to-br
+from-pink-500
+via-purple-700
+to-blue-600
+p-[1px]
+rounded-3xl
+shadow-xl">
+  <div
+className="
+bg-white/95
+backdrop-blur-xl
+rounded-3xl
+overflow-hidden
+p-6
+"
+>
+  
+        <h2 className="text-2xl font-bold text-[#1e1b4b] flex items-center gap-2">
           <AlertCircle /> Program Rules
         </h2>
 
@@ -234,9 +301,24 @@ const ProgramDetails = () => {
             No program usage rules available.
           </p>
         )}
+        </div>
       </section>
-      <section className="bg-white rounded-3xl shadow-lg p-8 space-y-6">
-        <h2 className="text-2xl font-bold text-[#EC3186] flex items-center gap-2">
+
+      <section className="bg-gradient-to-r
+from-pink-50
+via-purple-50
+to-blue-50
+border
+border-purple-100
+rounded-3xl p-6
+">
+  {/* <div className="bg-white
+rounded-2xl
+border
+border-purple-100
+
+"> */}
+        <h2 className="text-2xl font-bold text-[#1e1b4b] flex items-center gap-2 mb-4">
           <Gift className="w-6 h-6" />
           Stamp Rule Details
         </h2>
@@ -244,7 +326,10 @@ const ProgramDetails = () => {
         {programConfig?.stamp_rules?.map((rule) => (
           <div
             key={rule.id}
-            className="border border-pink-100 rounded-2xl p-6 bg-pink-50/30"
+            className="bg-white
+rounded-2xl
+border
+border-purple-100 rounded-2xl p-6 "
           >
             <div className="grid md:grid-cols-2 gap-4 text-sm">
               <div>
@@ -279,7 +364,7 @@ const ProgramDetails = () => {
             {/* Conditions */}
             {rule.conditions?.length > 0 && (
               <div className="mt-6">
-                <h3 className="font-semibold text-[#EC3186] mb-3">
+                <h3 className="font-semibold text-[#1e1b4b] mb-3">
                   Conditions
                 </h3>
 
@@ -305,11 +390,12 @@ const ProgramDetails = () => {
             )}
           </div>
         ))}
+        {/* </div> */}
       </section>
 
       {/* ================= STAMP CARDS ================= */}
       <section>
-        <h2 className="text-2xl font-bold text-[#EC3186] mb-6">
+        <h2 className="text-2xl font-bold text-[#1e1b4b] mb-6">
           Available Stamp Cards
         </h2>
 
@@ -317,12 +403,27 @@ const ProgramDetails = () => {
           {program.stampcards?.map((card) => (
             <div
               key={card.id}
-              className="bg-white rounded-3xl shadow-lg overflow-hidden"
+              className="bg-gradient-to-br
+from-pink-500
+via-purple-700
+to-blue-600
+p-[1px]
+rounded-3xl
+shadow-2xl
+hover:scale-[1.02]
+transition-all overflow-hidden"
             >
+              <div className="bg-white/95
+backdrop-blur-xl
+rounded-3xl
+overflow-hidden
+h-full
+flex
+flex-col">
               <img
                 src={card.reward_image}
                 alt={card.reward_title}
-                className="w-full h-40 object-cover"
+                className="w-full h-56 object-cover"
               />
 
               <div className="p-6 space-y-3">
@@ -341,14 +442,24 @@ const ProgramDetails = () => {
                 </div>
 
                 {/* Rules */}
-                <div className="text-sm text-gray-500 space-y-1">
+                <div className="text-sm text-gray-500 space-y-1 bg-gradient-to-r
+from-pink-50
+via-purple-50
+to-blue-50
+border
+border-purple-100
+rounded-2xl
+p-4
+space-y-2">
                   <p>🎯 Required Stamps: {card.required_stamps}</p>
                   <p>💰 Min Purchase: ₹{card.min_purchase_amount}</p>
                   <p>📅 Valid Till: {card.expiry_date}</p>
                 </div>
 
                 {/* Voucher Preview */}
-                <div className="bg-gradient-to-r from-[#EC3186] to-[#FF6D48] text-white p-3 rounded-xl">
+                <div className="bg-gradient-to-r from-pink-500
+via-purple-700
+to-blue-600 text-white p-3 rounded-2xl">
                   <div className="text-xs uppercase opacity-80">
                     Voucher Preview
                   </div>
@@ -361,35 +472,95 @@ const ProgramDetails = () => {
                 </div>
 
                 {/* JOIN STAMP CARD BUTTON */}
-                {joinedCardId === card.id ? (
-                  <div className="text-green-600 font-semibold flex items-center gap-2 mt-3">
-                    <CheckCircle className="w-4 h-4" />
-                    Stamp Card Joined
-                  </div>
-                ) : (
-                  <button
-                    disabled={!isProgramJoined}
-                    onClick={() => handleJoinCard(card)}
-                    className={`w-full mt-4 py-2 rounded-full font-semibold transition
-                      ${isProgramJoined
-                        ? "bg-gradient-to-r from-[#EC3186] to-[#FF6D48] text-white hover:scale-105"
-                        : "bg-gray-300 text-gray-500 cursor-not-allowed"
-                      }`}
-                  >
-                    {isProgramJoined
-                      ? "Join This Stamp Card"
-                      : "Join Program First"}
-                  </button>
-                )}
+{joinedCardId === card.id ? (
+  <div
+    className="
+      mt-6
+      flex
+      items-center
+      justify-center
+      gap-3
+      py-3
+      rounded-2xl
+      bg-gradient-to-r
+      from-green-100
+      to-emerald-100
+      border
+      border-green-200
+      text-green-700
+      font-semibold
+      shadow-md
+    "
+  >
+    <CheckCircle className="w-5 h-5" />
+    Stamp Card Joined Successfully
+  </div>
+) : (
+  <button
+    disabled={!isProgramJoined}
+    onClick={() => handleJoinCard(card)}
+    className={`
+      w-full
+      mt-6
+      py-3.5
+      rounded-2xl
+      font-semibold
+      transition-all
+      duration-300
+      shadow-lg
+      ${
+        isProgramJoined
+          ? `
+            bg-gradient-to-r
+            from-pink-500
+            via-purple-700
+            to-blue-600
+            text-white
+            hover:shadow-2xl
+            hover:scale-[1.02]
+          `
+          : `
+            bg-gray-200
+            text-gray-500
+            cursor-not-allowed
+          `
+      }
+    `}
+  >
+    <div className="flex items-center justify-center gap-2">
+      <Gift className="w-5 h-5" />
+
+      {isProgramJoined
+        ? "Join This Stamp Card"
+        : "Join Program First"}
+    </div>
+  </button>
+)}
               </div>
+            </div>
             </div>
           ))}
         </div>
       </section>
 
       {/* ================= REDEMPTION RULES ================= */}
-      <section className="bg-white rounded-3xl shadow-lg p-8 space-y-6">
-        <h2 className="text-2xl font-bold text-[#EC3186] flex items-center gap-2">
+      <section className="bg-gradient-to-br
+from-pink-500
+via-purple-700
+to-blue-600
+p-[1px]
+rounded-3xl
+shadow-xl">
+  <div
+className="
+bg-white/95
+backdrop-blur-xl
+rounded-3xl
+overflow-hidden
+p-6
+"
+>
+        <h2 className="text-2xl font-bold text-[#1e1b4b] flex items-center gap-2">
           <Award /> Redemption Rules
         </h2>
 
@@ -406,6 +577,7 @@ const ProgramDetails = () => {
             No redemption rules available.
           </p>
         )}
+        </div>
       </section>
     </div>
   );

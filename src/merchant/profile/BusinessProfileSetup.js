@@ -12,6 +12,7 @@ import {
 import merchantBusinessSetupService from "../../services/merchantService/merchantBusinessSetupService";
 import UserProfileService from "../../services/userService/userProfileService";
 import NeonGradientButton from "../../reUsableComponents/NeonGradientButton";
+import merchantDashboardService from "../../services/merchantService/merchantDashboardService";
 const BusinessProfileSetup = () => {
     const [businessSize, setBusinessSize] = useState("Solo");
     const [business, setBusiness] = useState(null);
@@ -19,6 +20,7 @@ const BusinessProfileSetup = () => {
     const [logoFile, setLogoFile] = useState(null);
     const [uploadingLogo, setUploadingLogo] = useState(false);
     const [preview, setPreview] = useState(null);
+    const [branding, setBranding] = useState(null);
     const [formData, setFormData] = useState({
         name: "",
         industry_option: "",
@@ -68,13 +70,29 @@ const BusinessProfileSetup = () => {
             setLoading(false);
         }
     };
+    const fetchBranding = async () => {
+        try {
+            console.log("🚀 Fetching Branding...");
 
+            const res = await merchantDashboardService.getBranding();
+
+            console.log("✅ Branding API Response:", res);
+
+            const data = res.data || res;
+
+            setBranding(data);
+
+        } catch (err) {
+
+            setBranding(null);
+        }
+    };
     useEffect(() => {
         if (!businessId) return;
 
         fetchBusinessDetails();
         fetchProfilePreview();
-
+        fetchBranding();
     }, [businessId]);
 
 
@@ -336,7 +354,7 @@ mb-4
                                 htmlFor="logoUpload"
                                 className="bg-pink-600 text-white px-6 py-2 rounded-md font-semibold hover:bg-pink-700 transition cursor-pointer"
                             >
-                                Select Logo
+                                Select Branding
                             </label>
                             <p className="text-md text-gray-600 pt-4">
                                 Click to upload or drag and drop
@@ -684,41 +702,92 @@ rounded-3xl
 overflow-hidden
 "
                         >
-                            {/* Header */}
                             <div
                                 className="
-bg-gradient-to-r
-from-pink-500
-via-purple-700
-to-blue-600
-h-40
-flex
-justify-center
-items-end
-"
+    relative
+    h-56
+    bg-gradient-to-r
+    from-pink-500
+    via-purple-700
+    to-blue-600
+  "
                             >
-                                <div className="bg-white rounded-xl shadow mt-4">
-                                    {preview?.logo_url ? (
+
+                                {/* Cover Image */}
+                                <img
+                                    src={
+                                        branding?.logo_url ||
+                                        preview?.logo_url ||
+                                        "https://via.placeholder.com/1200x400"
+                                    }
+                                    alt="Cover"
+                                    className="absolute inset-0 w-full h-full object-cover"
+                                />
+
+                                {/* Dark Overlay */}
+                                <div className="absolute inset-0 bg-black/35"></div>
+
+                                {/* Profile Card */}
+                                <div
+                                    className="
+      absolute
+      left-1/2
+      bottom-0
+      -translate-x-1/2
+      translate-y-1/2
+      z-20
+    "
+                                >
+                                    <div
+                                        className="
+        bg-white
+        rounded-3xl
+        shadow-2xl
+
+        flex
+        flex-col
+        items-center
+      "
+                                    >
                                         <img
-                                            src={preview.logo_url}
-                                            alt="Business Logo"
-                                            className="w-full h-full object-fill"
+                                            src={
+                                                branding?.logo ||
+                                                preview?.logo_url ||
+                                                "https://via.placeholder.com/150"
+                                            }
+                                            alt="Logo"
+                                            className="
+          w-28
+          h-28
+          rounded-2xl
+          object-cover
+          border-4
+          border-white
+          shadow-xl
+        "
                                         />
-                                    ) : (
-                                        <Store className="w-20 h-20 text-gray-500" />
-                                    )}
+
+
+                                    </div>
+                                    {/* <h2 className="mt-4 text-2xl font-bold text-[#1e1b4b] text-center">
+                                            {business?.name}
+                                        </h2>
+
+                                        <p className="text-gray-500 text-center">
+                                            {business?.industry_option}
+                                        </p> */}
                                 </div>
+
                             </div>
 
                             {/* Body */}
                             <div className=" pt-4  text-center">
-                                <h3 className="text-3xl font-semibold text-gray-900">
-                                    {business?.name || "Business Name"}
+                                <h2 className="mt-12 text-2xl font-bold text-[#1e1b4b] text-center">
+                                    {business?.name}
+                                </h2>
 
-                                </h3>
-                                <p className="text-lg text-gray-500 mb-12">
-                                    {business?.industry_option || "Industry"}
-
+                                <p className="text-gray-500 text-center">
+                                    {business?.industry_option}
                                 </p>
 
                                 {/* Info Rows */}
@@ -798,8 +867,8 @@ shadow-lg
                         </div>
                     </div>
                     {/* PASSWORD SECURITY */}
-                   <section
-className="
+                    <section
+                        className="
 bg-gradient-to-br
 from-pink-500
 via-purple-700
@@ -809,124 +878,124 @@ rounded-3xl
 shadow-2xl
 mt-8
 "
->
-<div
-className="
+                    >
+                        <div
+                            className="
 bg-white/95
 backdrop-blur-xl
 rounded-3xl
 p-6
 "
->
+                        >
 
-                        <div className="flex flex-col gap-5">
+                            <div className="flex flex-col gap-5">
 
-                            {/* Current Password */}
-                            <div className="flex flex-col">
-                                <label className="text-gray-700 text-xl font-medium mb-2 pl-4">
-                                    Current Password
-                                </label>
+                                {/* Current Password */}
+                                <div className="flex flex-col">
+                                    <label className="text-gray-700 text-xl font-medium mb-2 pl-4">
+                                        Current Password
+                                    </label>
 
-                                <input
-                                    type="password"
-                                    placeholder="Enter your current password"
-                                    className="border border-[#EC3186] rounded-full p-3 text-black w-full"
-                                    value={passwordData.current_password}
-                                    onChange={(e) =>
-                                        setPasswordData({
-                                            ...passwordData,
-                                            current_password: e.target.value
-                                        })
-                                    }
-                                />
+                                    <input
+                                        type="password"
+                                        placeholder="Enter your current password"
+                                        className="border border-[#EC3186] rounded-full p-3 text-black w-full"
+                                        value={passwordData.current_password}
+                                        onChange={(e) =>
+                                            setPasswordData({
+                                                ...passwordData,
+                                                current_password: e.target.value
+                                            })
+                                        }
+                                    />
 
-                                {errors.current_password && (
-                                    <p className="text-red-500 text-sm mt-1">
-                                        {errors.current_password}
-                                    </p>
-                                )}
+                                    {errors.current_password && (
+                                        <p className="text-red-500 text-sm mt-1">
+                                            {errors.current_password}
+                                        </p>
+                                    )}
+                                </div>
+
+
+                                {/* New Password */}
+                                <div className="flex flex-col">
+                                    <label className="text-gray-700 text-xl font-medium mb-2 pl-4">
+                                        New Password
+                                    </label>
+
+                                    <input
+                                        type="password"
+                                        placeholder="Enter a new password"
+                                        className="border border-[#EC3186] rounded-full p-3 text-black w-full"
+                                        value={passwordData.new_password}
+                                        onChange={(e) =>
+                                            setPasswordData({
+                                                ...passwordData,
+                                                new_password: e.target.value
+                                            })
+                                        }
+                                    />
+
+                                    {/* Password Strength */}
+                                    {passwordStrength && (
+                                        <p
+                                            className={`text-sm mt-1 ${passwordStrength === "Strong"
+                                                ? "text-green-600"
+                                                : passwordStrength === "Medium"
+                                                    ? "text-yellow-500"
+                                                    : "text-red-500"
+                                                }`}
+                                        >
+                                            Strength: {passwordStrength}
+                                        </p>
+                                    )}
+
+                                    {errors.new_password && (
+                                        <p className="text-red-500 text-sm">
+                                            {errors.new_password}
+                                        </p>
+                                    )}
+                                </div>
+
+
+                                {/* Confirm Password */}
+                                <div className="flex flex-col">
+                                    <label className="text-gray-700 text-xl font-medium mb-2 pl-4">
+                                        Confirm Password
+                                    </label>
+
+                                    <input
+                                        type="password"
+                                        placeholder="Confirm your new password"
+                                        className="border border-[#EC3186] rounded-full p-3 text-black w-full"
+                                        value={passwordData.confirm_password}
+                                        onChange={(e) =>
+                                            setPasswordData({
+                                                ...passwordData,
+                                                confirm_password: e.target.value
+                                            })
+                                        }
+                                    />
+
+                                    {errors.confirm_password && (
+                                        <p className="text-red-500 text-sm mt-1">
+                                            {errors.confirm_password}
+                                        </p>
+                                    )}
+                                </div>
+
+
+                                {/* Update Button */}
+                                <div className="flex justify-end">
+                                    <NeonGradientButton
+                                        label="Update Password"
+                                        icon={<ChevronsRight size={20} />}
+                                        onClick={handlePasswordChange}
+                                        className="py-2 sm:py-3 px-4 sm:px-6 text-sm"
+                                    />
+                                </div>
+
                             </div>
-
-
-                            {/* New Password */}
-                            <div className="flex flex-col">
-                                <label className="text-gray-700 text-xl font-medium mb-2 pl-4">
-                                    New Password
-                                </label>
-
-                                <input
-                                    type="password"
-                                    placeholder="Enter a new password"
-                                    className="border border-[#EC3186] rounded-full p-3 text-black w-full"
-                                    value={passwordData.new_password}
-                                    onChange={(e) =>
-                                        setPasswordData({
-                                            ...passwordData,
-                                            new_password: e.target.value
-                                        })
-                                    }
-                                />
-
-                                {/* Password Strength */}
-                                {passwordStrength && (
-                                    <p
-                                        className={`text-sm mt-1 ${passwordStrength === "Strong"
-                                            ? "text-green-600"
-                                            : passwordStrength === "Medium"
-                                                ? "text-yellow-500"
-                                                : "text-red-500"
-                                            }`}
-                                    >
-                                        Strength: {passwordStrength}
-                                    </p>
-                                )}
-
-                                {errors.new_password && (
-                                    <p className="text-red-500 text-sm">
-                                        {errors.new_password}
-                                    </p>
-                                )}
-                            </div>
-
-
-                            {/* Confirm Password */}
-                            <div className="flex flex-col">
-                                <label className="text-gray-700 text-xl font-medium mb-2 pl-4">
-                                    Confirm Password
-                                </label>
-
-                                <input
-                                    type="password"
-                                    placeholder="Confirm your new password"
-                                    className="border border-[#EC3186] rounded-full p-3 text-black w-full"
-                                    value={passwordData.confirm_password}
-                                    onChange={(e) =>
-                                        setPasswordData({
-                                            ...passwordData,
-                                            confirm_password: e.target.value
-                                        })
-                                    }
-                                />
-
-                                {errors.confirm_password && (
-                                    <p className="text-red-500 text-sm mt-1">
-                                        {errors.confirm_password}
-                                    </p>
-                                )}
-                            </div>
-
-
-                            {/* Update Button */}
-                            <div className="flex justify-end">
-                                <NeonGradientButton
-                                    label="Update Password"
-                                    icon={<ChevronsRight size={20} />}
-                                    onClick={handlePasswordChange}
-                                    className="py-2 sm:py-3 px-4 sm:px-6 text-sm"
-                                />
-                            </div>
-
-                        </div>
                         </div>
                     </section>
                 </div>

@@ -89,6 +89,9 @@ const BankAccountSetup = ({ onNext }) => {
         res?.data?.message || "Bank account saved successfully",
         "success"
       );
+
+      setBankExists(true);
+      await fetchBankAccount();
     } catch (error) {
       showToast(
         error?.response?.data?.message || "Failed to save bank account",
@@ -112,8 +115,8 @@ const BankAccountSetup = ({ onNext }) => {
 
         {/* Step Progress */}
         {/* Step Progress */}
-      <div
-className="
+        <div
+          className="
 bg-gradient-to-br
 from-blue-500
 via-purple-700
@@ -123,226 +126,228 @@ rounded-3xl
 shadow-2xl
 mb-8
 "
->
-<div
-className="
+        >
+          <div
+            className="
 bg-white/95
 backdrop-blur-xl
 rounded-3xl
 p-6
 "
->
-          <div className="flex justify-between items-center mb-2">
-            <p className="text-md font-medium text-gray-700">
-              Step 2 of 4: Bank Account Setup
-            </p>
-            <p className="text-md font-semibold text-pink-600">
-              {progress}%
+          >
+            <div className="flex justify-between items-center mb-2">
+              <p className="text-md font-medium text-gray-700">
+                Step 2 of 4: Bank Account Setup
+              </p>
+              <p className="text-md font-semibold text-pink-600">
+                {progress}%
+              </p>
+            </div>
+            <div className="w-full bg-gray-200 rounded-full h-2">
+              <div
+                className="bg-pink-600 h-2 rounded-full transition-all"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+            <p
+              className={`text-md mt-2 font-medium ${status === "bank_completed"
+                ? "text-green-600"
+                : "text-gray-500"
+                }`}
+            >
+              {progressMessage ||
+                "Almost there! Verified accounts get faster payouts."}
             </p>
           </div>
-          <div className="w-full bg-gray-200 rounded-full h-2">
-            <div
-              className="bg-pink-600 h-2 rounded-full transition-all"
-              style={{ width: `${progress}%` }}
-            />
+        </div>
+        <div
+          className="
+bg-gradient-to-br
+from-blue-500
+via-purple-700
+to-pink-500
+p-[1px]
+rounded-3xl
+shadow-2xl
+mb-8
+"
+        >
+          <div
+            className="
+bg-white/95
+backdrop-blur-xl
+rounded-3xl
+p-6
+"
+          >
+            {/* Title */}
+            <h1 className="text-4xl font-bold text-[#093A66] mb-2">
+              Bank Account Setup
+            </h1>
+            <p className="text-gray-600 mb-8">
+              Securely link your bank account for merchant payouts. Your data is encrypted and safe.
+            </p>
+
+            {/* Account Type */}
+            <div className="mb-6 text-black">
+              <label className="block text-md font-semibold text-gray-700 mb-2">
+                Account Type
+              </label>
+
+              <div className="flex bg-gray-100 rounded-lg p-1 text-black">
+                <button
+                  onClick={() => setAccountType("personal")}
+                  className={`flex-1 py-2 rounded-md ${accountType === "personal"
+                    ? "bg-white shadow"
+                    : "text-gray-500"
+                    }`}
+                >
+                  Personal
+                </button>
+
+                <button
+                  onClick={() => setAccountType("business")}
+                  className={`flex-1 py-2 rounded-md ${accountType === "business"
+                    ? "bg-white text-pink-600 shadow"
+                    : "text-gray-500"
+                    }`}
+                >
+                  Business
+                </button>
+              </div>
+            </div>
+
+            {/* Account Holder */}
+            <div className="mb-6 text-black">
+              <label className="block text-md font-semibold text-gray-700 mb-1">
+                Account Holder Name
+              </label>
+              <input
+                type="text"
+                placeholder="John Doe or Business Name"
+                value={formData.account_holder_name}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    account_holder_name: e.target.value,
+                  })
+                }
+                className="w-full rounded-md border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-pink-500 focus:outline-none"
+              />
+            </div>
+
+            {/* Bank + Account Number */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 text-black">
+              <div>
+                <label className="block text-md font-semibold text-gray-700 mb-1">
+                  Bank Name
+                </label>
+                <input
+                  type="text"
+                  placeholder="Bank Name"
+                  value={formData.bank_name}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      bank_name: e.target.value,
+                    })
+                  }
+                  className="w-full rounded-md border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-pink-500 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-md font-semibold text-gray-700 mb-1">
+                  Account Number
+                </label>
+                <input
+                  type="number"
+                  placeholder="••••••••••••"
+                  value={formData.account_number}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      account_number: e.target.value,
+                    })
+                  }
+                  className="w-full rounded-md border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-pink-500 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            {/* IFSC / SWIFT */}
+            <div className="mb-8">
+              <label className="block text-md font-semibold text-gray-700 mb-1">
+                Swift / IFSC Code
+              </label>
+              <input
+                type="text"
+                placeholder="ABCDE12345"
+                value={formData.ifsc_code}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    ifsc_code: e.target.value,
+                  })
+                }
+                className="w-full rounded-md border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-pink-500 focus:outline-none"
+              />
+            </div>
+
+            {/* Security Badges */}
+            <div className="flex justify-center gap-8 text-sm text-black mb-8">
+              <div className="flex items-center gap-2">
+                <Lock className="w-4 h-4 text-pink-600" />
+                256-BIT SSL
+              </div>
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-pink-600" />
+                ENCRYPTED DATA
+              </div>
+              <div className="flex items-center gap-2">
+                <BadgeCheck className="w-4 h-4 text-pink-600" />
+                PCI COMPLIANT
+              </div>
+            </div>
           </div>
-          <p
-            className={`text-md mt-2 font-medium ${status === "bank_completed"
-              ? "text-green-600"
-              : "text-gray-500"
+        </div>
+
+        {/* Actions */}
+        <div className="flex flex-col md:flex-row gap-4">
+          {/* Save Button */}
+          <button
+            onClick={handleSave}
+            disabled={bankExists}
+            className={`flex-1 px-8 py-3 rounded-2xl font-semibold shadow-xl transition-all duration-300 ${bankExists
+                ? "bg-gray-300 text-gray-500 cursor-not-allowed shadow-none"
+                : "text-white bg-gradient-to-r from-pink-500 via-purple-700 to-blue-600 hover:scale-105 cursor-pointer"
               }`}
           >
-            {progressMessage ||
-              "Almost there! Verified accounts get faster payouts."}
-          </p>
-        </div>
-        </div>
-<div
-className="
-bg-gradient-to-br
-from-blue-500
-via-purple-700
-to-pink-500
-p-[1px]
-rounded-3xl
-shadow-2xl
-mb-8
-"
->
-<div
-className="
-bg-white/95
-backdrop-blur-xl
-rounded-3xl
-p-6
-"
->
-        {/* Title */}
-        <h1 className="text-4xl font-bold text-[#093A66] mb-2">
-          Bank Account Setup
-        </h1>
-        <p className="text-gray-600 mb-8">
-          Securely link your bank account for merchant payouts. Your data is encrypted and safe.
-        </p>
+            {bankExists ? "Bank Account Already Added" : "Save Bank Account"}
+          </button>
 
-        {/* Account Type */}
-        <div className="mb-6 text-black">
-          <label className="block text-md font-semibold text-gray-700 mb-2">
-            Account Type
-          </label>
-
-          <div className="flex bg-gray-100 rounded-lg p-1 text-black">
-            <button
-              onClick={() => setAccountType("personal")}
-              className={`flex-1 py-2 rounded-md ${accountType === "personal"
-                ? "bg-white shadow"
-                : "text-gray-500"
-                }`}
-            >
-              Personal
-            </button>
-
-            <button
-              onClick={() => setAccountType("business")}
-              className={`flex-1 py-2 rounded-md ${accountType === "business"
-                ? "bg-white text-pink-600 shadow"
-                : "text-gray-500"
-                }`}
-            >
-              Business
-            </button>
-          </div>
-        </div>
-
-        {/* Account Holder */}
-        <div className="mb-6 text-black">
-          <label className="block text-md font-semibold text-gray-700 mb-1">
-            Account Holder Name
-          </label>
-          <input
-            type="text"
-            placeholder="John Doe or Business Name"
-            value={formData.account_holder_name}
-            onChange={(e) =>
-              setFormData({
-                ...formData,
-                account_holder_name: e.target.value,
-              })
-            }
-            className="w-full rounded-md border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-pink-500 focus:outline-none"
-          />
-        </div>
-
-        {/* Bank + Account Number */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 text-black">
-          <div>
-            <label className="block text-md font-semibold text-gray-700 mb-1">
-              Bank Name
-            </label>
-            <input
-              type="text"
-              placeholder="Bank Name"
-              value={formData.bank_name}
-              onChange={(e) =>
-                setFormData({
-                  ...formData,
-                  bank_name: e.target.value,
-                })
+          {/* Continue Button */}
+          <button
+            disabled={!bankExists}
+            onClick={async () => {
+              try {
+                await merchantBusinessSetupService.getFinalReview(businessId);
+                onNext();
+              } catch (error) {
+                showToast(
+                  error?.response?.data?.message || "Something went wrong",
+                  "error"
+                );
               }
-              className="w-full rounded-md border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-pink-500 focus:outline-none"
-            />
-          </div>
-
-          <div>
-            <label className="block text-md font-semibold text-gray-700 mb-1">
-              Account Number
-            </label>
-            <input
-              type="number"
-              placeholder="••••••••••••"
-              value={formData.account_number}
-              onChange={(e) =>
-                setFormData({
-                  ...formData,
-                  account_number: e.target.value,
-                })
-              }
-              className="w-full rounded-md border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-pink-500 focus:outline-none"
-            />
-          </div>
+            }}
+            className={`flex-1 px-8 py-3 rounded-2xl font-semibold shadow-xl transition-all duration-300 ${bankExists
+                ? "text-white bg-gradient-to-r from-pink-500 via-purple-700 to-blue-600 hover:scale-105 cursor-pointer"
+                : "bg-gray-300 text-gray-500 cursor-not-allowed shadow-none"
+              }`}
+          >
+            Continue to Verification →
+          </button>
         </div>
-
-        {/* IFSC / SWIFT */}
-        <div className="mb-8">
-          <label className="block text-md font-semibold text-gray-700 mb-1">
-            Swift / IFSC Code
-          </label>
-          <input
-            type="text"
-            placeholder="ABCDE12345"
-            value={formData.ifsc_code}
-            onChange={(e) =>
-              setFormData({
-                ...formData,
-                ifsc_code: e.target.value,
-              })
-            }
-            className="w-full rounded-md border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-pink-500 focus:outline-none"
-          />
-        </div>
-
-        {/* Security Badges */}
-        <div className="flex justify-center gap-8 text-sm text-black mb-8">
-          <div className="flex items-center gap-2">
-            <Lock className="w-4 h-4 text-pink-600" />
-            256-BIT SSL
-          </div>
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-pink-600" />
-            ENCRYPTED DATA
-          </div>
-          <div className="flex items-center gap-2">
-            <BadgeCheck className="w-4 h-4 text-pink-600" />
-            PCI COMPLIANT
-          </div>
-        </div>
-        </div>
-        </div>
-
-        {/* Actions */}
-        <button
-          onClick={handleSave}
-          disabled={bankExists}
-          className={`w-full py-3 rounded-md mb-3 font-semibold transition ${bankExists
-            ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-            : "bg-pink-500 text-white hover:bg-pink-600"
-            }`}
-        >
-          {bankExists ? "Bank Account Already Added" : "Save Bank Account"}
-        </button>
-        {/* Actions */}
-        <button
-        disabled={!bankExists}
-          onClick={async () => {
-            try {
-              // Optional: validate or call API
-              await merchantBusinessSetupService.getFinalReview(businessId);
-
-              // ✅ Move to next step
-              onNext();
-
-            } catch (error) {
-              showToast(
-                error?.response?.data?.message || "Something went wrong",
-                "error"
-              );
-            }
-          }}
-          className="w-full bg-pink-500 text-white py-3 rounded-md font-semibold hover:bg-pink-600 transition mb-3"
-        >
-          Continue to Verification →
-        </button>
-
 
 
         {/* Footer */}

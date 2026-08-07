@@ -1,7 +1,10 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Store, Coffee, QrCode, Camera, Gift } from "lucide-react";
 import MerchantQRScanner from "./MerchantQRScanner";
 import WalletButtons from "./WalletButtons";
+import { Html5Qrcode } from "html5-qrcode";
+import { useNavigate } from "react-router-dom";
+
 
 const initialShops = [
   { id: "coffee-haven", name: "Coffee Haven", visits: 3, total: 10, time: "Visited today", redeemed: false },
@@ -10,10 +13,19 @@ const initialShops = [
 ];
 
 const QRCodePage = () => {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("show");
   const [shops, setShops] = useState(initialShops);
   const [toast, setToast] = useState("");
   const [currentUser, setCurrentUser] = useState(null);
+
+  const [isScanning, setIsScanning] = useState(false);
+  const [error, setError] = useState("");
+  const [merchantProfile, setMerchantProfile] = useState(null);
+  const [manualCode, setManualCode] = useState("");
+
+  const scannerRef = useRef(null);
+  const hasScannedRef = useRef(false);
 
   // Load user from localStorage
   useEffect(() => {
@@ -27,23 +39,124 @@ const QRCodePage = () => {
     }
   }, []);
 
-  const handleMerchantScan = (data) => {
-    try {
-      const merchant = JSON.parse(data);
-      setShops((prev) =>
-        prev.map((shop) =>
-          shop.id === merchant.id
-            ? { ...shop, visits: shop.visits + 1, time: "Visited just now" }
-            : shop
-        )
-      );
-      setToast(`✅ Stamp added at ${merchant.name}!`);
-      setTimeout(() => setToast(""), 3000);
-    } catch (err) {
-      setToast("❌ Invalid merchant QR");
-      setTimeout(() => setToast(""), 3000);
+
+  const hardStopScanner = async () => {
+    if (scannerRef.current) {
+      try {
+        await scannerRef.current.stop();
+        await scannerRef.current.clear();
+        scannerRef.current = null;
+      } catch (e) {
+        console.warn("Scanner already stopped");
+      }
     }
   };
+
+
+
+  const extractBusinessIdFromQR = (qrText) => {
+    try {
+      if (qrText.startsWith("{")) {
+        const parsed = JSON.parse(qrText);
+
+        return (
+          parsed.business_id ||
+          parsed.id ||
+          parsed.business?.id
+        );
+      }
+
+      return qrText;
+    } catch (err) {
+      console.error(err);
+      return null;
+    }
+  };
+
+
+  useEffect(() => {
+    if (!isScanning) return;
+
+    const html5QrCode = new Html5Qrcode("merchant-qr-reader");
+
+    const facingMode = navigator.userAgent.match(/Mobi/)
+      ? { exact: "environment" }
+      : "user";
+
+    navigator.mediaDevices
+      .getUserMedia({ video: true })
+      .then(() => {
+        html5QrCode.start(
+          { facingMode },
+          {
+            fps: 10,
+            qrbox: {
+              width: 320,
+              height: 320,
+            },
+          },
+          async (decodedText) => {
+            if (hasScannedRef.current) return;
+
+            hasScannedRef.current = true;
+
+            setIsScanning(false);
+
+            await hardStopScanner();
+
+            const businessId = extractBusinessIdFromQR(decodedText);
+
+            if (!businessId) {
+              setError("Invalid Merchant QR");
+              return;
+            }
+
+            console.log("Business ID:", businessId);
+
+           console.log("Navigate:", `/user/merchant/${businessId}`);
+
+navigate(`/user/merchant/${businessId}`);
+          },
+          (err) => {
+            if (err?.name !== "NotFoundException") {
+              console.log(err);
+            }
+          }
+        );
+      })
+      .catch(() => {
+        setError("Camera permission denied");
+      });
+
+    scannerRef.current = html5QrCode;
+
+    return () => {
+      hardStopScanner();
+    };
+  }, [isScanning]);
+
+  const handleValidate = () => {
+    const businessId = extractBusinessIdFromQR(manualCode);
+
+    if (!businessId) {
+      setError("Invalid Merchant QR");
+      return;
+    }
+
+  navigate(`/user/merchant/${businessId}`);
+  };
+
+
+const userRole =
+  currentUser?.role ||
+  currentUser?.user_role ||
+  currentUser?.userType ||
+  null;
+
+console.log("Current User:", currentUser);
+console.log("User Role:", userRole);
+
+
 
   const handleRedeem = (shopId) => {
     setShops((prev) =>
@@ -91,18 +204,16 @@ const QRCodePage = () => {
             <div className="flex gap-4">
               <button
                 onClick={() => setActiveTab("show")}
-                className={`px-4 py-2 rounded-full text-sm font-medium ${
-                  activeTab === "show" ? "bg-[#FF6748] text-white" : "bg-gray-200 text-gray-700"
-                }`}
+                className={`px-4 py-2 rounded-full text-sm font-medium ${activeTab === "show" ? "bg-[#FF6748] text-white" : "bg-gray-200 text-gray-700"
+                  }`}
               >
                 <QrCode className="inline w-4 h-4 mr-1" />
                 Show My QR
               </button>
               <button
                 onClick={() => setActiveTab("scan")}
-                className={`px-4 py-2 rounded-full text-sm font-medium ${
-                  activeTab === "scan" ? "bg-[#FF6748] text-white" : "bg-gray-200 text-gray-700"
-                }`}
+                className={`px-4 py-2 rounded-full text-sm font-medium ${activeTab === "scan" ? "bg-[#FF6748] text-white" : "bg-gray-200 text-gray-700"
+                  }`}
               >
                 <Camera className="inline w-4 h-4 mr-1" />
                 Scan Merchant QR
@@ -141,12 +252,71 @@ const QRCodePage = () => {
               <h3 className="text-lg md:text-xl font-semibold text-[#2D2D2D]">
                 Scan Merchant QR
               </h3>
-              <MerchantQRScanner
-                onScanSuccess={handleMerchantScan}
-                active={activeTab === "scan"}
-              />
+              <div className="bg-white shadow rounded-lg p-6">
+
+                <h3 className="text-xl font-bold mb-4">
+                  Scan Merchant QR
+                </h3>
+
+                {!isScanning ? (
+                  <button
+                    onClick={() => {
+                      hasScannedRef.current = false;
+                      setIsScanning(true);
+                    }}
+                    className="w-full h-72 bg-gradient-to-r
+      from-pink-50
+      via-purple-50
+      to-blue-50
+      border
+      border-purple-300
+      rounded-3xl"
+                  >
+                    <Camera className="mx-auto mb-2" />
+                    Start Scanning
+                  </button>
+                ) : (
+                  <div className="relative w-72 h-72 mx-auto">
+                    <div
+                      id="merchant-qr-reader"
+                      className="absolute inset-0"
+                    />
+                  </div>
+                )}
+
+                {error && (
+                  <p className="text-red-600 mt-4">
+                    {error}
+                  </p>
+                )}
+
+                <div className="mt-6 text-black">
+                  <p className="font-semibold mb-2">
+                    Manual Code
+                  </p>
+
+                  <input
+                    value={manualCode}
+                    onChange={(e) => setManualCode(e.target.value)}
+                    className="w-full p-3 border rounded-md"
+                  />
+
+                  <button
+                    onClick={handleValidate}
+                    className="w-full mt-3 bg-gradient-to-r
+      from-pink-500
+      via-purple-700
+      to-blue-600
+      text-white
+      rounded-xl
+      py-2"
+                  >
+                    Validate
+                  </button>
+                </div>
+              </div>
               <p className="text-gray-400 text-sm mt-3">
-                Point your camera at the merchant's QR code to earn stamps
+                Point your camera at the merchant's QR code to view merchant details
               </p>
             </div>
           )}

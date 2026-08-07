@@ -1502,9 +1502,33 @@ const StampCards = () => {
                                             {/* BUTTON */}
                                             <button
                                                 onClick={() => {
-                                                    setSelectedStampId(card.id);
-                                                    setShowConditionsModal(true);
-                                                }}
+    setSelectedStampId(card.id);
+
+    if (card.conditions && card.conditions.length > 0) {
+        setConditions(
+            card.conditions.map((cond) => ({
+                id: cond.id,
+                product_name: cond.product_name || "",
+                variant: cond.variant || "",
+                min_quantity: Number(cond.min_quantity) || 1,
+                points: Number(cond.points) || 1,
+                active: cond.active ?? true,
+            }))
+        );
+    } else {
+        setConditions([
+            {
+                product_name: "",
+                variant: "",
+                min_quantity: 1,
+                points: 1,
+                active: true,
+            },
+        ]);
+    }
+
+    setShowConditionsModal(true);
+}}
                                                 className="
                                         mt-4
                                         w-full
@@ -1602,8 +1626,9 @@ const StampCards = () => {
                         </div>
                     </div>
                 </div>
+
                 {showConditionsModal && (
-                    <div className="fixed inset-0 top-20 bg-black/70 flex items-center justify-center  z-50">
+                    <div className="fixed inset-0 top-24 bg-black/70 flex items-center justify-center  z-100">
                         <div
                             className="
                                         bg-gradient-to-br
@@ -1631,9 +1656,11 @@ const StampCards = () => {
 
                                 {/* HEADER (FIXED) */}
                                 <div className="p-6 border-b flex justify-between items-center">
-                                    <h2 className="text-2xl font-bold">
-                                        Add Stamp Rules
-                                    </h2>
+                                    <h2 className="text-2xl text-black font-bold">
+    {conditions.length > 0 && conditions[0].product_name
+        ? "Edit Stamp Rules"
+        : "Add Stamp Rules"}
+</h2>
 
                                     <button
                                         onClick={() => {
@@ -1647,7 +1674,7 @@ const StampCards = () => {
                                             }]);
                                             setSelectedStampId(null);
                                         }}
-                                        className="text-xl"
+                                        className="text-xl text-black"
                                     >
                                         ✕
                                     </button>
@@ -1671,7 +1698,7 @@ const StampCards = () => {
 
                                                     {/* Product */}
                                                     <div>
-                                                        <label className="flex items-center gap-2 text-sm font-semibold mb-1">
+                                                        <label className="flex items-center gap-2 text-sm text-black font-semibold mb-1">
                                                             <Package className="w-4 h-4 text-[#EC3186]" />
                                                             Product Name *
                                                         </label>
@@ -1681,7 +1708,7 @@ const StampCards = () => {
                                                             onChange={(e) =>
                                                                 handleConditionChange(index, "product_name", e.target.value)
                                                             }
-                                                            className="border px-3 py-2 rounded-lg w-full"
+                                                            className="w-full rounded-lg border border-gray-300 px-3 py-2 bg-white text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500"
                                                         />
                                                         <p className="text-xs text-gray-500 mt-1">
                                                             Enter the product for which points will be awarded.
@@ -1690,7 +1717,7 @@ const StampCards = () => {
 
                                                     {/* Variant */}
                                                     <div>
-                                                        <label className="flex items-center gap-2 text-sm font-semibold mb-1">
+                                                        <label className="flex items-center gap-2 text-sm text-black font-semibold mb-1">
                                                             <Layers className="w-4 h-4 text-[#EC3186]" />
                                                             Variant *
                                                         </label>
@@ -1700,7 +1727,7 @@ const StampCards = () => {
                                                             onChange={(e) =>
                                                                 handleConditionChange(index, "variant", e.target.value)
                                                             }
-                                                            className="border px-3 py-2 rounded-lg w-full"
+                                                             className="w-full rounded-lg border border-gray-300 px-3 py-2 bg-white text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500"
                                                         />
                                                         <p className="text-xs text-gray-500 mt-1">
                                                             Specify product variation like size or type.
@@ -1709,7 +1736,7 @@ const StampCards = () => {
 
                                                     {/* Quantity */}
                                                     <div>
-                                                        <label className="flex items-center gap-2 text-sm font-semibold mb-1">
+                                                        <label className="flex items-center gap-2 text-sm text-black font-semibold mb-1">
                                                             <Hash className="w-4 h-4 text-[#EC3186]" />
                                                             Minimum Quantity *
                                                         </label>
@@ -1719,7 +1746,7 @@ const StampCards = () => {
                                                             onChange={(e) =>
                                                                 handleConditionChange(index, "min_quantity", e.target.value)
                                                             }
-                                                            className="border px-3 py-2 rounded-lg w-full"
+                                                             className="w-full rounded-lg border border-gray-300 px-3 py-2 bg-white text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500"
                                                         />
                                                         <p className="text-xs text-gray-500 mt-1">
                                                             Minimum quantity customer must purchase to earn points.
@@ -1728,7 +1755,7 @@ const StampCards = () => {
 
                                                     {/* Points */}
                                                     <div>
-                                                        <label className="flex items-center gap-2 text-sm font-semibold mb-1">
+                                                        <label className="flex items-center gap-2 text-sm text-black font-semibold mb-1">
                                                             <Star className="w-4 h-4 text-[#EC3186]" />
                                                             Points Reward *
                                                         </label>
@@ -1738,7 +1765,7 @@ const StampCards = () => {
                                                             onChange={(e) =>
                                                                 handleConditionChange(index, "points", e.target.value)
                                                             }
-                                                            className="border px-3 py-2 rounded-lg w-full"
+                                                              className="w-full rounded-lg border border-gray-300 px-3 py-2 bg-white text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500"
                                                         />
                                                         <p className="text-xs text-gray-500 mt-1">
                                                             Number of points user earns for this condition.
@@ -1749,7 +1776,7 @@ const StampCards = () => {
 
                                                 {/* ACTIVE TOGGLE */}
                                                 <div className="flex justify-between items-center mt-4">
-                                                    <span className="text-sm font-medium flex items-center gap-2">
+                                                    <span className="text-sm text-black font-medium flex items-center gap-2">
                                                         <ToggleRight className="w-4 h-4 text-[#EC3186]" />
                                                         Active Rule
                                                     </span>

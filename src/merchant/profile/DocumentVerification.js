@@ -9,6 +9,25 @@ import {
 } from "lucide-react";
 import merchantBusinessSetupService from "../../services/merchantService/merchantBusinessSetupService"
 
+
+const uploadDocuments = [
+    {
+        key: "registration",
+        title: "Business Registration",
+        icon: <UploadCloud className="text-white w-8 h-8" />,
+    },
+    {
+        key: "bank_statement",
+        title: "Bank Statement",
+        icon: <ShieldCheck className="text-white w-8 h-8" />,
+    },
+    {
+        key: "identity_proof",
+        title: "Identity Proof",
+        icon: <FileText className="text-white w-8 h-8" />,
+    },
+];
+
 const DocumentVerification = ({ onContinue, onBack }) => {
 
     const [files, setFiles] = useState({});
@@ -195,208 +214,92 @@ const DocumentVerification = ({ onContinue, onBack }) => {
 
 
                 {/* Upload Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 pt-8">
+                {/* Upload Cards */}
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 mb-12 pt-8">
+                    {uploadDocuments.map((doc) => {
+                        const uploadedDoc = documents.find(
+                            (d) =>
+                                d.doc_type === doc.key &&
+                                ["uploaded", "approved", "processing", "pending"].includes(d.status)
+                        );
 
-                    {/* Proof of Business Registration */}
-                    <div
-                        className="
-                                    bg-gradient-to-br
-                                    from-pink-500
-                                    via-purple-700
-                                    to-blue-600
-                                    p-[1px]
-                                    rounded-3xl
-                                    shadow-xl
-                                    "
-                    >
-                        <div
-                            className="
-                                    bg-white/95
-                                    backdrop-blur-xl
-                                    rounded-3xl
-                                    p-8
-                                    text-center
-                                    h-full
-                                    "
-                        >
-                            <div className="flex justify-center mb-4">
-                                <div
-                                    className="
-                                        w-16
-                                        h-16
-                                        rounded-2xl
-                                        bg-gradient-to-br
-                                        from-pink-500
-                                        to-purple-700
-                                        flex
-                                        items-center
-                                        justify-center
-                                        mx-auto
-                                        shadow-lg
-                                        "
-                                >
-                                    <UploadCloud className="text-white w-8 h-8" />
+                        const isUploaded = !!uploadedDoc;
+
+                        return (
+                            <div
+                                key={doc.key}
+                                className="bg-gradient-to-br from-pink-500 via-purple-700 to-blue-600 p-[1px] rounded-3xl shadow-xl"
+                            >
+                                <div className="bg-white/95 backdrop-blur-xl rounded-3xl p-8 text-center h-full">
+                                    {/* Icon */}
+                                    <div className="flex justify-center mb-4">
+                                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-500 to-purple-700 flex items-center justify-center shadow-lg">
+                                            {doc.icon}
+                                        </div>
+                                    </div>
+
+                                    {/* Title */}
+                                    <h3 className="text-lg font-bold text-[#1e1b4b] mb-2">
+                                        {doc.title}
+                                    </h3>
+
+                                    <p className="text-sm text-gray-500 mb-6">
+                                        Drag & drop or click to browse
+                                        <br />
+                                        PDF, JPG, PNG (Max 5MB)
+                                    </p>
+
+                                    {/* Hidden File Input */}
+                                    <input
+                                        type="file"
+                                        hidden
+                                        id={doc.key}
+                                        disabled={isUploaded}
+                                        onChange={(e) =>
+                                            setFiles((prev) => ({
+                                                ...prev,
+                                                [doc.key]: e.target.files[0],
+                                            }))
+                                        }
+                                    />
+
+                                    {/* Buttons */}
+                                    <div className="flex flex-col sm:flex-row justify-center gap-4">
+                                        {/* Select File */}
+                                        <label
+                                            htmlFor={!isUploaded ? doc.key : undefined}
+                                            className={`px-6 py-3 rounded-2xl font-semibold shadow-lg transition-all duration-300 ${isUploaded
+                                                ? "bg-gray-300 text-gray-500 cursor-not-allowed pointer-events-none"
+                                                : "bg-gradient-to-r from-pink-500 via-purple-700 to-blue-600 text-white hover:scale-105 cursor-pointer"
+                                                }`}
+                                        >
+                                            {isUploaded ? "Already Uploaded" : "Select File"}
+                                        </label>
+
+                                        {/* Upload Button */}
+                                        {files[doc.key] && !isUploaded && (
+                                            <button
+                                                onClick={() => handleUpload(doc.key)}
+                                                disabled={loadingDoc === doc.key}
+                                                className="px-6 py-3 rounded-2xl font-semibold shadow-lg transition-all duration-300 bg-gradient-to-r from-pink-500 via-purple-700 to-blue-600 text-white hover:scale-105"
+                                            >
+                                                {loadingDoc === doc.key ? "Uploading..." : "Upload"}
+                                            </button>
+                                        )}
+
+                                        {/* Status */}
+                                        {isUploaded && (
+                                            <div className="w-full mt-3">
+                                                <span className="inline-flex items-center rounded-full bg-green-100 px-3 py-1 text-sm font-medium text-green-700">
+                                                    ✓ Uploaded
+                                                </span>
+                                            </div>
+                                        )}
+                                    </div>
                                 </div>
                             </div>
-
-                            <h3 className="text-lg font-semibold text-[#1e1b4b] font-bold mb-1">
-                                Proof of Business Registration
-                            </h3>
-                            <p className="text-sm text-gray-500 mb-4">
-                                Drag & drop or click to browse <br />
-                                PDF, JPG, PNG (Max 5MB)
-                            </p>
-
-                            <input
-                                type="file"
-                                hidden
-                                id="business_registration"
-                                onChange={(e) =>
-                                    setFiles((prev) => ({
-                                        ...prev,
-                                        business_registration: e.target.files[0],
-                                    }))
-                                }
-                            />
-
-                            <label
-                                htmlFor="business_registration"
-                                className="
-                                bg-gradient-to-r
-                                from-pink-500
-                                via-purple-700
-                                to-blue-600
-                                text-white
-                                px-6
-                                py-3
-                                rounded-2xl
-                                font-semibold
-                                shadow-lg
-                                hover:scale-105
-                                transition-all
-                                duration-300
-                                cursor-pointer
-                                "
-                            >
-                                Select File
-                            </label>
-
-                            {files.business_registration && (
-                                <button
-                                    onClick={() => handleUpload("business_registration")}
-                                    disabled={loadingDoc === "business_registration"}
-                                    className="
-                                            mt-4
-                                            bg-gradient-to-r
-                                            from-blue-500
-                                            via-purple-700
-                                            to-pink-500
-                                            text-white
-                                            px-5
-                                            py-2
-                                            rounded-xl
-                                            shadow-lg
-                                            hover:scale-105
-                                            transition-all
-                                            duration-300
-                                            "
-                                >
-                                    {loadingDoc === "business_registration"
-                                        ? "Uploading..."
-                                        : "Upload"}
-                                </button>
-                            )}
-
-
-                        </div>
-                    </div>
-
-                    {/* Tax ID Certificate */}
-                    <div
-                        className="
-                            bg-gradient-to-br
-                            from-pink-500
-                            via-purple-700
-                            to-blue-600
-                            p-[1px]
-                            rounded-3xl
-                            shadow-xl
-                            "
-                    >
-                        <div
-                            className="
-                                bg-white/95
-                                backdrop-blur-xl
-                                rounded-3xl
-                                p-8
-                                text-center
-                                h-full
-                                "
-                        >
-                            <div className="flex justify-center mb-4">
-                                <div className="w-12 h-12 rounded-full bg-pink-100 flex items-center justify-center">
-                                    <ShieldCheck className="text-pink-600 w-6 h-6" />
-                                </div>
-                            </div>
-
-                            <h3 className="text-lg font-semibold text-[#093A66] mb-1">
-                                Tax ID Certificate
-                            </h3>
-                            <p className="text-sm text-gray-500 mb-4">
-                                Drag & drop or click to browse <br />
-                                PDF, JPG, PNG (Max 5MB)
-                            </p>
-
-                            <input
-                                type="file"
-                                hidden
-                                id="tax_certificate"
-                                onChange={(e) =>
-                                    setFiles((prev) => ({
-                                        ...prev,
-                                        tax_certificate: e.target.files[0],
-                                    }))
-                                }
-                            />
-
-                            <label
-                                htmlFor="tax_certificate"
-                                className="
-                                    bg-gradient-to-r
-                                    from-pink-500
-                                    via-purple-700
-                                    to-blue-600
-                                    text-white
-                                    px-6
-                                    py-3
-                                    rounded-2xl
-                                    font-semibold
-                                    shadow-lg
-                                    hover:scale-105
-                                    transition-all
-                                    duration-300
-                                    cursor-pointer
-                                    "
-
-                            >
-                                Select File
-                            </label>
-
-                            {files.tax_certificate && (
-                                <button
-                                    onClick={() => handleUpload("tax_certificate")}
-                                    disabled={loadingDoc === "tax_certificate"}
-                                    className="mt-3 bg-green-600 text-white px-4 py-2 rounded-md text-sm"
-                                >
-                                    {loadingDoc === "tax_certificate"
-                                        ? "Uploading..."
-                                        : "Upload"}
-                                </button>
-                            )}
-
-
-                        </div>
-                    </div>
+                        );
+                    })}
                 </div>
 
                 <div

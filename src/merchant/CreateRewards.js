@@ -245,7 +245,7 @@ const CreateRewards = () => {
 
 
     return (
-        <div className="min-h-screen bg-[#fcd600ff] text-white font-sans pt-24 relative overflow-hidden">
+        <div className="min-h-screen text-black font-sans pt-24 relative overflow-hidden">
             {/* Dashboard Content */}
             <main className="px-16 py-6 space-y-8 relative z-10">
                 {/* Header */}

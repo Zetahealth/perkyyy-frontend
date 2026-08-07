@@ -14,10 +14,11 @@ import merchantBusinessSetupService from "../../services/merchantService/merchan
 import { useToast } from "../../components/Toast/toastContext";
 import UserProfileService from "../../services/userService/userProfileService";
 import NeonGradientButton from "../../reUsableComponents/NeonGradientButton";
+import merchantDashboardService from "../../services/merchantService/merchantDashboardService";
 
 const MerchantBusinessProfile = () => {
     const { showToast } = useToast();
-
+    const [branding, setBranding] = useState(null);
     const [business, setBusiness] = useState(null);
     const [preview, setPreview] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -94,6 +95,7 @@ const MerchantBusinessProfile = () => {
 
         fetchBusinessDetails();
         fetchPreview();
+        fetchBranding();
     }, [businessId]);
 
     // ==============================
@@ -144,8 +146,54 @@ const MerchantBusinessProfile = () => {
         }
     };
 
+    const fetchBranding = async () => {
+        try {
+            console.log("🚀 Fetching Branding...");
 
+            const res = await merchantDashboardService.getBranding();
 
+            console.log("✅ Branding API Response:", res);
+
+            const data = res.data || res;
+
+            setBranding(data);
+
+        } catch (err) {
+
+            setBranding(null);
+        }
+    };
+
+    const handleBrandingUpload = async () => {
+        try {
+            if (!logoFile) {
+                alert("Please select a logo");
+                return;
+            }
+
+            const formData = new FormData();
+
+            formData.append("branding[color]", branding?.color || "#FF5733");
+            formData.append("branding[logo]", logoFile);
+
+            if (branding) {
+                await merchantDashboardService.updateBranding(formData);
+                alert("Branding Updated");
+            } else {
+                await merchantDashboardService.createBranding(formData);
+                alert("Branding Created");
+            }
+
+            setLogoFile(null);
+
+            await fetchBranding();
+            await fetchProfilePreview();
+
+        } catch (err) {
+            console.error("Branding Upload Failed:", err);
+            alert("Failed to save branding");
+        }
+    };
 
     if (loading) return <div className="p-10">Loading...</div>;
 
@@ -190,7 +238,7 @@ const MerchantBusinessProfile = () => {
                     {/* Logo + Name */}
                     <div className="absolute bottom-12 left-6 flex items-center gap-6">
                         <img
-                            src={preview?.logo_url || "https://via.placeholder.com/150"}
+                            src={branding?.logo || preview?.logo_url || "https://via.placeholder.com/150"}
                             alt={merchant.name}
                             className="w-28 h-28 rounded-2xl object-cover border-4 border-white shadow-xl"
                         />
@@ -267,22 +315,22 @@ const MerchantBusinessProfile = () => {
                             {/* ACTION BUTTONS */}
                             <div className="flex gap-4 flex-wrap">
 
-                                {/* Upload Logo */}
                                 <label className="bg-gradient-to-r from-[#EC3186] to-[#FF6D48] text-white px-6 py-3 rounded-full cursor-pointer">
-                                    Upload Logo
+                                    Select Logo
                                     <input
                                         type="file"
                                         hidden
+                                        accept="image/*"
                                         onChange={(e) => setLogoFile(e.target.files[0])}
                                     />
                                 </label>
 
                                 {logoFile && (
                                     <button
-                                        onClick={handleLogoUpload}
-                                        className="px-6 py-3 rounded-full bg-green-500 text-white"
+                                        onClick={handleBrandingUpload}
+                                        className="px-6 py-3 rounded-full bg-gradient-to-r from-green-500 to-emerald-600 text-white"
                                     >
-                                        Upload
+                                        {branding ? "Update Logo" : "Create Logo"}
                                     </button>
                                 )}
 
@@ -391,7 +439,7 @@ const MerchantBusinessProfile = () => {
             </div>
 
             {/* ================= DOCUMENTS ================= */}
-                      <div
+            <div
                 className="
                                             bg-gradient-to-br
                                             from-pink-500
@@ -412,19 +460,19 @@ const MerchantBusinessProfile = () => {
                                                 "
                 >
 
-                <h2 className="text-2xl font-bold text-gray-800 mb-6">
-                    Documents
-                </h2>
+                    <h2 className="text-2xl font-bold text-gray-800 mb-6">
+                        Documents
+                    </h2>
 
-                {documents.length === 0 ? (
-                    <p className="text-gray-500">No documents available</p>
-                ) : (
-                    <div className="grid md:grid-cols-3 gap-6">
+                    {documents.length === 0 ? (
+                        <p className="text-gray-500">No documents available</p>
+                    ) : (
+                        <div className="grid md:grid-cols-3 gap-6">
 
-                        {documents.map((doc, index) => (
-                            <div
-                                key={index}
-                              className="
+                            {documents.map((doc, index) => (
+                                <div
+                                    key={index}
+                                    className="
 bg-gradient-to-r
 from-pink-50
 via-purple-50
@@ -437,46 +485,46 @@ shadow-lg
 hover:shadow-xl
 transition
 "
-                            >
-
-                                <h3 className="font-semibold capitalize text-black">
-                                    {doc.doc_type.replace("_", " ")}
-                                </h3>
-
-                                {/* STATUS */}
-                                <span
-                                    className={`text-xs px-3 py-1 rounded-full w-fit ${doc.status === "uploaded"
-                                        ? "bg-green-100 text-green-700"
-                                        : "bg-yellow-100 text-yellow-700"
-                                        }`}
                                 >
-                                    {doc.status}
-                                </span>
 
-                                {/* FILE */}
-                                {doc.file_url ? (
-                                    <a
-                                        href={doc.file_url}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="text-blue-500 text-sm underline"
+                                    <h3 className="font-semibold capitalize text-black">
+                                        {doc.doc_type.replace("_", " ")}
+                                    </h3>
+
+                                    {/* STATUS */}
+                                    <span
+                                        className={`text-xs px-3 py-1 rounded-full w-fit ${doc.status === "uploaded"
+                                            ? "bg-green-100 text-green-700"
+                                            : "bg-yellow-100 text-yellow-700"
+                                            }`}
                                     >
-                                        View Document
-                                    </a>
-                                ) : (
-                                    <p className="text-gray-400 text-sm">
-                                        Not Uploaded
-                                    </p>
-                                )}
+                                        {doc.status}
+                                    </span>
 
-                            </div>
-                        ))}
+                                    {/* FILE */}
+                                    {doc.file_url ? (
+                                        <a
+                                            href={doc.file_url}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="text-blue-500 text-sm underline"
+                                        >
+                                            View Document
+                                        </a>
+                                    ) : (
+                                        <p className="text-gray-400 text-sm">
+                                            Not Uploaded
+                                        </p>
+                                    )}
 
-                    </div>
-                )}
+                                </div>
+                            ))}
 
+                        </div>
+                    )}
+
+                </div>
             </div>
-</div>
 
         </div>
     );

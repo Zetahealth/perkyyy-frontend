@@ -192,12 +192,37 @@ const Login = () => {
   };
 
   return (
-    <div className="relative flex items-center justify-center h-screen bg-[#feed8dff] overflow-hidden">
-      <div className="relative z-10 bg-white rounded-3xl shadow-lg p-8 w-full max-w-md">
+    <div className="relative flex py-12 items-center justify-center min-h-screen   bg-gradient-to-br
+  from-pink-50
+  via-white
+  to-blue-50 overflow-hidden">
+          <div className="relative z-10 bg-gradient-to-br
+    from-pink-500
+    via-purple-700
+    to-blue-600
+    p-[1px]
+    rounded-[32px]
+    shadow-2xl
+    hover:shadow-purple-300/40
+    hover:scale-[1.02]
+    transition-all
+    duration-300 rounded-3xl shadow-lg p-6 w-full max-w-lg">
+                      
+              <div
+        className="
+        relative
+        bg-white/95
+        backdrop-blur-xl
+        rounded-[32px]
+        overflow-hidden
+        h-full
+        p-6
+        "
+    >
         <img
           src={Logo}
           alt="Perkyyy Logo"
-          className="w-52 h-52 mx-auto mb-12"
+          className="w-52 h-52 mx-auto  object-contain mb-12 "
         />
 
         {toast && (
@@ -247,7 +272,7 @@ const Login = () => {
         </form>
 
         {/* 🔹 OAuth Buttons Section */}
-        <div className="flex flex-col space-y-3 mt-6">
+        {/* <div className="flex flex-col space-y-3 mt-6">
           <div className="flex justify-center">
             <GoogleLogin
               onSuccess={handleGoogleSuccess}
@@ -269,7 +294,7 @@ const Login = () => {
               Continue with Facebook
             </span>
           </button>
-        </div>
+        </div> */}
 
         <div className="flex justify-between mt-4 text-md">
           <Link to="/forgot-password" className="text-[#EC3186] hover:underline">
@@ -280,6 +305,7 @@ const Login = () => {
           </Link>
         </div>
       </div>
+    </div>
     </div>
   );
 };

@@ -195,68 +195,178 @@ const ZigZagFlow = ({ steps }) => {
 
 const HowItWorks = () => {
     return (
+        <div
+            className="
+  min-h-screen
+  relative
+  overflow-hidden
+  bg-gradient-to-br
+  from-pink-50
+  via-white
+  to-blue-50
+  py-8
+  lg:pt-24
+  "
+        >
+            {/* Background Glow */}
+            <div className="absolute top-0 right-0 w-96 h-96 bg-pink-400/10 blur-[120px] rounded-full" />
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-400/10 blur-[120px] rounded-full" />
 
-        <div className="w-full pt-20 bg-[#fcd600ff]">
-            <section className="relative bg-[#fcd600ff] overflow-hidden min-h-[80vh] flex items-center">
+            {/* ================= HERO ================= */}
 
-                {/* Pink Circle Background */}
-                {/* <div
-                    className="absolute -right-60 -top-60 w-[800px] h-[800px] rounded-full z-0"
-                    style={{ background: "#EC3186" }}
-                /> */}
+            <section className="relative overflow-hidden px-6 lg:px-10 py-20">
 
-                <div className="max-w-8xl mx-auto px-6 sm:px-10 md:px-24 relative z-10 w-full">
-                    <div className="flex flex-col md:flex-row items-center justify-between gap-10">
+                {/* Background Glow */}
 
-                        {/* LEFT CONTENT */}
-                        <div className="w-full md:w-[50%] text-center md:text-left">
+                <div className="absolute top-0 left-0 w-96 h-96 bg-pink-400/10 rounded-full blur-[140px]" />
+                <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-400/10 rounded-full blur-[140px]" />
 
-                            <h1 className="font-bold text-4xl sm:text-5xl md:text-7xl leading-tight">
-                                <span className="block text-[#EC3186]">
-                                    How Perkyy Works
+                <div className="relative max-w-8xl mx-auto">
+
+                    <div className="grid lg:grid-cols-2 items-center gap-16">
+
+                        {/* LEFT */}
+
+                        <div>
+
+                            <span
+                                className="
+                    inline-flex
+                    items-center
+                    px-5
+                    py-2
+                    rounded-full
+                    bg-gradient-to-r
+                    from-pink-100
+                    via-purple-100
+                    to-blue-100
+                    text-[#EC3186]
+                    font-semibold
+                    mb-6
+                    "
+                            >
+                                🚀 Complete Loyalty Journey
+                            </span>
+
+                            <h1 className="text-5xl lg:text-7xl font-bold leading-tight text-[#1e1b4b]">
+
+                                How
+
+                                <span className="bg-gradient-to-r from-pink-500 via-purple-700 to-blue-600 bg-clip-text text-transparent">
+                                    {" "}Perkyyy{" "}
                                 </span>
-                                <span className="block text-[#0B61FF]">
-                                    Simple. Smart. Powerful.
-                                </span>
+
+                                Works
+
                             </h1>
 
-                            <p className="mt-6 text-lg sm:text-xl md:text-2xl text-[#153571] max-w-2xl">
-                                Discover how businesses create loyalty programs and how customers
-                                earn rewards — all in one seamless digital experience.
+                            <p className="mt-8 text-xl leading-9 text-gray-500 max-w-2xl">
+
+                                Discover how merchants build powerful loyalty programs and
+                                how customers earn rewards through one seamless digital
+                                experience.
+
                             </p>
 
-                            <div className="mt-8 flex flex-col sm:flex-row items-center gap-4">
+                            <div className="flex flex-wrap gap-5 mt-10">
 
-                                {/* CTA */}
                                 <Link
                                     to="/register"
-                                    className="px-8 py-4 bg-[#EC3186] text-white rounded-full text-lg font-semibold flex items-center gap-2 hover:scale-105 transition"
+                                    className="
+                        px-8
+                        py-4
+                        rounded-2xl
+                        bg-gradient-to-r
+                        from-pink-500
+                        via-purple-700
+                        to-blue-600
+                        text-white
+                        font-semibold
+                        shadow-xl
+                        hover:scale-105
+                        transition-all
+                        "
                                 >
-                                    Get Started <ArrowRight size={18} />
+                                    Get Started
                                 </Link>
 
-                                {/* <Link
-                                    to="#flow"
-                                    className="text-[#0B61FF] font-semibold text-lg flex items-center gap-2"
+                                <Link
+                                    to="/pricing"
+                                    className="
+                        px-8
+                        py-4
+                        rounded-2xl
+                        border-2
+                        border-[#EC3186]
+                        text-[#EC3186]
+                        font-semibold
+                        hover:bg-pink-50
+                        transition-all
+                        "
                                 >
-                                    See How It Works <ArrowRight size={16} />
-                                </Link> */}
+                                    View Plans
+                                </Link>
+
                             </div>
+
                         </div>
 
-                        {/* RIGHT IMAGE */}
-                        <div className="w-full md:w-[50%] flex justify-center">
-                            <img
-                                src={howItWorksImg}
-                                alt="How it works"
-                                className="w-full max-w-[650px] h-[450px] object-fill"
-                            />
+                        {/* RIGHT */}
+
+                        <div
+                            className="
+                bg-gradient-to-br
+                from-pink-500
+                via-purple-700
+                to-blue-600
+                p-[1px]
+                rounded-[36px]
+                shadow-2xl
+                "
+                        >
+
+                            <div
+                                className="
+                    relative
+                    bg-white/95
+                    backdrop-blur-xl
+                    rounded-[36px]
+                    overflow-hidden
+                   
+                    "
+                            >
+
+                                {/* Glow */}
+
+                                <div className="absolute -top-12 -right-12 w-44 h-44 bg-pink-400/10 rounded-full blur-3xl"></div>
+
+                                <img
+                                    src={howItWorksImg}
+                                    alt="How Perkyyy Works"
+                                    className="
+                        w-full
+                        h-[500px]
+                        object-fill
+                        "
+                                />
+
+                            </div>
+
                         </div>
 
                     </div>
+
                 </div>
+
             </section>
-            <div className="w-full max-w-8xl min-h-screen mx-auto bg-[#fbe672] px-4 md:px-10 lg:px-16 ">
+
+
+
+            <div className="w-full max-w-8xl min-h-screen mx-auto px-4 md:px-10 lg:px-16 relative overflow-hidden">
+
+                {/* Background Glow */}
+                <div className="absolute top-0 left-0 w-96 h-96  bg-blue-400/10 blur-[140px] rounded-full" />
+                <div className="absolute bottom-0 right-0 w-96 h-96  bg-pink-400/10 blur-[140px] rounded-full" />
                 {/* <div className="text-center mb-12 ">
                     <div className="text-center max-w-2xl mx-auto mb-12">
                         <h1 className="text-3xl md:text-5xl font-bold text-gray-900">
@@ -274,21 +384,27 @@ const HowItWorks = () => {
 
                 {/* MERCHANT FLOW */}
                 <div className="mb-20">
-                    <section className="relative bg-[#fbe672] py-20">
+                    <section className="relative  pb-10">
                         <div className="max-w-7xl mx-auto px-6">
 
                             {/* Heading */}
                             <h2 className="text-3xl md:text-6xl font-bold text-center mb-16">
-                                <span className="text-[#0B61FF]">
-                                    How <span className="text-[#EC3186]">Perkyy</span> Works <br />
+                                <span className="text-[#1e1b4b]">
+                                    How <span className="bg-gradient-to-r from-pink-500 via-purple-700 to-blue-600 bg-clip-text text-transparent">
+                                        {" "}Perkyyy{" "}
+                                    </span>
+                                    Works<br />
                                 </span>
-                                <span className="text-[#EC3186]">for Merchants</span>
+
+                                <span className="text-[#1e1b4b]">
+                                    for Merchants
+                                </span>
                             </h2>
 
                             <div className="grid md:grid-cols-2 items-center gap-10">
 
                                 {/* LEFT SIDE → STEPS */}
-                                <div className="flex flex-col gap-14 items-center">
+                                <div className="flex flex-col gap-8 items-center">
 
                                     {merchantSteps.map((step, index) => (
                                         <div
@@ -297,17 +413,17 @@ const HowItWorks = () => {
                                         >
                                             {/* TEXT */}
                                             <div className="mt-5 pr-6 text-center">
-                                                <h3 className="text-2xl font-semibold text-[#103373]">
+                                                <h3 className="text-3xl font-semibold text-[#1e1b4b]">
                                                     {step.title}
                                                 </h3>
-                                                <p className="text-[#256ef6] mt-2 max-w-sm text-lg">
+                                                <p className="text-gray-500 mt-2 max-w-sm text-lg">
                                                     {step.description}
                                                 </p>
                                             </div>
 
                                             {/* ICON */}
                                             <div className="ml-auto flex-shrink-0">
-                                                <div className="relative flex items-center justify-center w-24 h-24 rounded-full bg-[#EC3186] text-white shadow-lg">
+                                                <div className="relative flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-r from-pink-500 via-purple-700 to-blue-600 text-white shadow-lg">
                                                     {step.icon}
                                                 </div>
                                             </div>
@@ -320,7 +436,7 @@ const HowItWorks = () => {
                                 <div className="flex justify-center relative">
 
                                     {/* Background Circle */}
-                                    <div className="absolute w-[600px] h-[600px] rounded-full bg-[#EC3186] opacity-90" />
+                                    <div className="absolute w-[600px] h-[600px] rounded-full bg-gradient-to-r from-pink-500 via-purple-700 to-blue-600 opacity-90" />
 
                                     {/* IMAGE */}
                                     <img
@@ -340,50 +456,122 @@ const HowItWorks = () => {
 
 
             </div>
-            <section className="pb-12">
-                <div className="max-w-7xl mx-auto px-6">
+
+
+            <section className="py-12 px-6 relative overflow-hidden">
+
+                {/* Background Glow */}
+                <div className="absolute top-0 left-0 w-96 h-96 bg-pink-400/10 blur-[140px] rounded-full" />
+                <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-400/10 blur-[140px] rounded-full" />
+
+                <div className="relative max-w-7xl mx-auto">
 
                     {/* Heading */}
-                    <h2 className="text-3xl md:text-6xl font-bold text-center mb-16">
-                        <span className="text-[#0B61FF]">
-                            How <span className="text-[#EC3186]">Perkyy</span> Works
-                        </span>
-                        <br />
-                        <span className="text-[#EC3186]">for Customers</span>
-                    </h2>
+                    <div className="text-center mb-16">
+
+                        <h2 className="text-3xl md:text-6xl font-bold text-[#1e1b4b]">
+                            How <span className="text-[#EC3186]">Perkyyy</span> Works
+                            <br />
+                            <span className="text-[#1e1b4b]">
+                                for Customers
+                            </span>
+                        </h2>
+
+                        <p className="mt-5 text-xl text-gray-500 max-w-3xl mx-auto">
+                            Enjoy a seamless loyalty experience with just a few simple steps.
+                        </p>
+
+                    </div>
 
                     {/* Cards */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
 
                         {userSteps.map((step, index) => (
+
                             <div
                                 key={step.id}
-                                className="bg-white rounded-[30px] shadow-lg p-8 flex flex-col items-center text-center hover:scale-105 transition duration-300"
+                                className="
+                    bg-gradient-to-br
+                    from-pink-500
+                    via-purple-700
+                    to-blue-600
+                    p-[1px]
+                    rounded-[32px]
+                    shadow-2xl
+                    hover:shadow-purple-300/40
+                    hover:scale-[1.03]
+                    transition-all
+                    duration-300
+                    "
                             >
-                                {/* Icon */}
-                                <div className="w-32 h-32 flex items-center justify-center rounded-full border-4 border-[#EC3186]  text-[#EC3186] mb-6">
-                                    {step.icon}
+
+                                <div
+                                    className="
+                        relative
+                        bg-white/95
+                        backdrop-blur-xl
+                        rounded-[32px]
+                        p-8
+                        h-full
+                        overflow-hidden
+                        flex
+                        flex-col
+                        items-center
+                        text-center
+                        "
+                                >
+
+                                    {/* Glow */}
+                                    <div className="absolute -top-10 -right-10 w-40 h-40 bg-pink-400/10 rounded-full blur-3xl" />
+
+                                    {/* Step Badge */}
+                                    <div className="absolute top-5 right-5">
+                                        <span className="px-3 py-1 rounded-full bg-gradient-to-r from-pink-100 via-purple-100 to-blue-100 text-[#EC3186] text-xs font-bold">
+                                            Step {index + 1}
+                                        </span>
+                                    </div>
+
+                                    {/* Icon */}
+                                    <div
+                                        className="
+                            w-24
+                            h-24
+                            rounded-3xl
+                            bg-gradient-to-br
+                            from-pink-500
+                            via-purple-700
+                            to-blue-600
+                            text-white
+                            flex
+                            items-center
+                            justify-center
+                            shadow-xl
+                            mb-8
+                            "
+                                    >
+                                        {step.icon}
+                                    </div>
+
+                                    {/* Title */}
+                                    <h3 className="text-2xl font-bold text-[#1e1b4b] mb-4">
+                                        {step.title}
+                                    </h3>
+
+                                    {/* Description */}
+                                    <p className="text-lg text-gray-500 leading-8">
+                                        {step.description}
+                                    </p>
+
                                 </div>
 
-                                {/* Step Number */}
-                                {/* <div className="text-sm font-bold text-[#EC3186] mb-2">
-                                    STEP {index + 1}
-                                </div> */}
-
-                                {/* Title */}
-                                <h3 className="text-xl font-semibold text-[#103373] mb-3">
-                                    {step.title}
-                                </h3>
-
-                                {/* Description */}
-                                <p className="text-[#256ef6] text-base">
-                                    {step.description}
-                                </p>
                             </div>
+
                         ))}
 
                     </div>
+
                 </div>
+
             </section>
         </div>
     );

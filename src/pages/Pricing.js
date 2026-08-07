@@ -161,164 +161,593 @@ const Pricing = () => {
 
 
     return (
-        <div className="bg-[#fcd600] pt-12">
+        <div
+            className="
+  min-h-screen
+  relative
+  overflow-hidden
+  bg-gradient-to-br
+  from-pink-50
+  via-white
+  to-blue-50
+  py-8
+  lg:pt-24
+  "
+        >
+            {/* Glow Effects */}
 
-            {/* ================= HERO ================= */}
-            <section className="relative bg-[#fcd600] overflow-hidden min-h-[80vh] flex items-center">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-pink-400/10 blur-[120px] rounded-full" />
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-400/10 blur-[120px] rounded-full" />
 
-                <div className="max-w-8xl mx-auto px-6 md:px-16 relative z-10 w-full">
-                    <div className="flex flex-col md:flex-row items-center  gap-10 md:px-12">
+            <section className="relative px-6 lg:px-10 overflow-hidden pt-12">
 
-                        {/* LEFT CONTENT */}
-                        <div className="w-full md:w-[60%] text-center md:text-left">
+                <div className="max-w-8xl mx-auto px-6 mb-8 relative z-10">
 
-                            <h1 className="font-bold text-4xl sm:text-5xl md:text-6xl leading-tight">
-                                <span className="block text-[#EC3186] pb-1">
-                                    Simple & Transparent
+                    <div className="grid lg:grid-cols-2 gap-14 items-center">
+
+                        {/* ================= LEFT ================= */}
+
+                        <div>
+
+                            <div
+                                className="
+            inline-flex
+            items-center
+            gap-2
+            px-5
+            py-2
+            rounded-full
+            bg-pink-100
+            text-[#EC3186]
+            font-semibold
+            mb-6
+            "
+                            >
+                                <CreditCard size={18} />
+
+                                Flexible Pricing Plans
+                            </div>
+
+                            <h1 className="text-5xl lg:text-7xl font-bold leading-tight">
+
+                                <span className="text-[#1e1b4b]">
+                                    Pricing That
                                 </span>
-                                <span className="block text-[#0B61FF]">
-                                    Pricing
+
+                                <br />
+
+                                <span className="bg-gradient-to-r from-pink-500 via-purple-700 to-blue-600 bg-clip-text text-transparent">
+                                    Grows With You
                                 </span>
+
                             </h1>
 
-                            <p className="mt-6 text-lg md:text-2xl text-[#153571] max-w-xl">
-                                Choose the perfect plan to grow your business and build
-                                long-term customer loyalty with ease.
+                            <p className="mt-8 text-xl leading-9 text-gray-600 max-w-xl">
+
+                                Whether you're a small business or a growing enterprise,
+                                Perkyyy offers powerful loyalty solutions with transparent
+                                pricing and no hidden fees.
+
                             </p>
 
-                            {/* CTA */}
-                            <div className="mt-8 flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start">
+                            {/* Stats */}
+
+                            <div className="grid grid-cols-3 gap-4 mt-10">
+
+                                <div className="bg-gradient-to-r from-pink-50 via-purple-50 to-blue-50 rounded-2xl p-5 border border-purple-100">
+
+                                    <h3 className="text-3xl font-bold text-[#EC3186]">
+                                        14 Days
+                                    </h3>
+
+                                    <p className="text-gray-500 mt-1">
+                                        Free Trial
+                                    </p>
+
+                                </div>
+
+                                <div className="bg-gradient-to-r from-pink-50 via-purple-50 to-blue-50 rounded-2xl p-5 border border-purple-100">
+
+                                    <h3 className="text-3xl font-bold text-blue-600">
+                                        4
+                                    </h3>
+
+                                    <p className="text-gray-500 mt-1">
+                                        Pricing Plans
+                                    </p>
+
+                                </div>
+
+                                <div className="bg-gradient-to-r from-pink-50 via-purple-50 to-blue-50 rounded-2xl p-5 border border-purple-100">
+
+                                    <h3 className="text-3xl font-bold text-purple-600">
+                                        24/7
+                                    </h3>
+
+                                    <p className="text-gray-500 mt-1">
+                                        Support
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            {/* Buttons */}
+
+                            <div className="mt-10 flex flex-wrap gap-5">
 
                                 <Link
                                     to="/register"
-                                    className="px-8 py-4 bg-[#EC3186] text-white rounded-full text-lg font-semibold flex items-center gap-2 hover:scale-105 transition"
+                                    className="
+              px-8
+              py-4
+              rounded-2xl
+              text-white
+              font-semibold
+              bg-gradient-to-r
+              from-pink-500
+              via-purple-700
+              to-blue-600
+              shadow-xl
+              hover:scale-105
+              transition-all
+              flex
+              items-center
+              gap-3
+              "
                                 >
-                                    Get Started <ArrowRight size={18} />
+                                    Start Free Trial
+
+                                    <ArrowRight size={20} />
+                                </Link>
+
+                                <Link
+                                    to="/contact"
+                                    className="
+              px-8
+              py-4
+              rounded-2xl
+              border-2
+              border-pink-300
+              bg-white
+              text-[#1e1b4b]
+              font-semibold
+              hover:bg-pink-50
+              transition-all
+              "
+                                >
+                                    Contact Sales
                                 </Link>
 
                             </div>
+
                         </div>
 
-                        {/* RIGHT VISUAL */}
-                        <div className="w-full md:w-[45%] flex justify-center pt-8">
+                        {/* ================= RIGHT ================= */}
 
-                            <div className="w-[300px] h-[300px] md:w-[680px] md:h-[400px] bg-white/30 rounded-3xl shadow-xl overflow-hidden">
+                        <div className="relative">
 
-                                <img
-                                    src={pricingImage}
-                                    alt="Pricing illustration"
-                                    className="w-full h-full object-fill"
-                                />
+                            <div className="absolute inset-0 bg-gradient-to-r from-pink-500/20 via-purple-600/20 to-blue-600/20 blur-[70px] rounded-full" />
+
+                            <div
+                                className="
+            relative
+            bg-gradient-to-br
+            from-pink-500
+            via-purple-700
+            to-blue-600
+            p-[2px]
+            rounded-[32px]
+            shadow-2xl
+            "
+                            >
+
+                                <div className="bg-white rounded-[30px] overflow-hidden">
+
+                                    <img
+                                        src={pricingImage}
+                                        alt="Pricing"
+                                        className="
+                w-full
+                h-[500px]
+                object-cover
+                hover:scale-105
+                transition-transform
+                duration-700
+                "
+                                    />
+
+                                </div>
 
                             </div>
 
                         </div>
 
                     </div>
+
                 </div>
+
             </section>
 
 
-            <section className="py-10 px-6 bg-[#fbe672]">
-                <div className="max-w-8xl mx-auto">
+            {/* ================= FREE TRIAL ================= */}
 
-                    <div className="bg-white rounded-[30px] shadow-lg border border-[#EC3186]/20 p-6 md:p-8">
+            <section className="py-20 px-16 relative overflow-hidden">
 
-                        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+                {/* Background Glow */}
 
-                            {/* Left */}
-                            <div>
-                                <div className="inline-flex items-center gap-2 bg-[#EC3186]/10 text-[#EC3186] px-4 py-2 rounded-full font-semibold mb-4">
-                                    <FaGift />
-                                    14-Day Free Trial
+                <div className="absolute top-10 left-0 w-96 h-96 bg-pink-400/10 blur-[140px] rounded-full" />
+                <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-400/10 blur-[140px] rounded-full" />
+
+                <div className="relative max-w-8xl mx-auto">
+
+                    <div
+                        className="
+      bg-gradient-to-br
+      from-pink-500
+      via-purple-700
+      to-blue-600
+      p-[1px]
+      rounded-[36px]
+      shadow-2xl
+      "
+                    >
+
+                        <div
+                            className="
+        relative
+        bg-white/95
+        backdrop-blur-xl
+        rounded-[36px]
+        overflow-hidden
+        px-8
+        py-10
+        lg:px-14
+        lg:py-14
+        "
+                        >
+
+                            {/* Decorative Glow */}
+
+                            <div className="absolute -top-16 right-0 w-80 h-80 bg-pink-400/10 rounded-full blur-[120px]" />
+                            <div className="absolute bottom-0 left-0 w-72 h-72 bg-blue-400/10 rounded-full blur-[120px]" />
+
+                            <div className="relative grid lg:grid-cols-[1.5fr_auto] gap-10 items-center">
+
+                                {/* LEFT */}
+
+                                <div>
+
+                                    <div
+                                        className="
+              inline-flex
+              items-center
+              gap-2
+              px-5
+              py-2
+              rounded-full
+              bg-pink-100
+              text-[#EC3186]
+              font-semibold
+              mb-6
+              "
+                                    >
+                                        <FaGift />
+
+                                        14-Day Free Trial
+                                    </div>
+
+                                    <h2 className="text-5xl font-bold text-[#1e1b4b] leading-tight">
+
+                                        Try Perkyyy Before
+                                        <br />
+
+                                        You Subscribe
+
+                                    </h2>
+
+                                    <p className="mt-6 text-xl text-gray-600 leading-9 max-w-3xl">
+
+                                        Experience every feature included in the Growth Plan for
+                                        14 days. Build customer loyalty, increase repeat visits,
+                                        and grow your business before making a commitment.
+
+                                    </p>
+
+                                    {/* Feature Cards */}
+
+                                    <div className="grid md:grid-cols-3 gap-5 mt-10">
+
+                                        <div
+                                            className="
+                bg-gradient-to-r
+                from-pink-50
+                via-purple-50
+                to-blue-50
+                border
+                border-purple-100
+                rounded-2xl
+                p-5
+                "
+                                        >
+
+                                            <FaCheckCircle className="text-[#EC3186] text-2xl mb-3" />
+
+                                            <h4 className="font-bold text-[#1e1b4b]">
+                                                Full Access
+                                            </h4>
+
+                                            <p className="text-gray-500 text-sm mt-2">
+                                                All Growth Plan features included.
+                                            </p>
+
+                                        </div>
+
+                                        <div
+                                            className="
+                bg-gradient-to-r
+                from-pink-50
+                via-purple-50
+                to-blue-50
+                border
+                border-purple-100
+                rounded-2xl
+                p-5
+                "
+                                        >
+
+                                            <FaCreditCard className="text-blue-600 text-2xl mb-3" />
+
+                                            <h4 className="font-bold text-[#1e1b4b]">
+                                                No Credit Card
+                                            </h4>
+
+                                            <p className="text-gray-500 text-sm mt-2">
+                                                Start instantly with zero commitment.
+                                            </p>
+
+                                        </div>
+
+                                        <div
+                                            className="
+                bg-gradient-to-r
+                from-pink-50
+                via-purple-50
+                to-blue-50
+                border
+                border-purple-100
+                rounded-2xl
+                p-5
+                "
+                                        >
+
+                                            <FaRocket className="text-purple-600 text-2xl mb-3" />
+
+                                            <h4 className="font-bold text-[#1e1b4b]">
+                                                Quick Setup
+                                            </h4>
+
+                                            <p className="text-gray-500 text-sm mt-2">
+                                                Launch your loyalty program within minutes.
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
                                 </div>
 
-                                <h3 className="text-2xl md:text-3xl font-bold text-[#103373]">
-                                    Try Perkyyy Before You Subscribe
-                                </h3>
+                                {/* RIGHT */}
 
-                                <p className="text-gray-600 mt-2 max-w-2xl">
-                                    Explore all Growth Plan features for 14 days and see how Perkyyy
-                                    can increase customer loyalty, repeat visits, and revenue.
-                                </p>
+                                <div className="flex flex-col items-center gap-6">
 
-                                <div className="flex flex-wrap gap-3 mt-4">
+                                    {/* Trial Counter */}
 
-                                    <div className="flex items-center gap-2 text-[#EC3186] font-medium">
-                                        <FaCheckCircle />
-                                        Full Growth Plan Access
+                                    <div
+                                        className="
+              w-48
+              h-48
+              rounded-full
+              bg-gradient-to-br
+              from-pink-500
+              via-purple-700
+              to-blue-600
+              flex
+              flex-col
+              items-center
+              justify-center
+              text-white
+              shadow-2xl
+              "
+                                    >
+
+                                        <span className="text-6xl font-black">
+                                            14
+                                        </span>
+
+                                        <span className="text-lg font-semibold">
+                                            Days Free
+                                        </span>
+
                                     </div>
 
-                                    <div className="flex items-center gap-2 text-[#EC3186] font-medium">
-                                        <FaCreditCard />
-                                        No Credit Card Required
-                                    </div>
+                                    <Link
+                                        to="/register"
+                                        className="
+              w-full
+              text-center
+              px-10
+              py-4
+              rounded-2xl
+              font-semibold
+              text-lg
+              text-white
+              bg-gradient-to-r
+              from-pink-500
+              via-purple-700
+              to-blue-600
+              shadow-xl
+              hover:scale-105
+              transition-all
+              "
+                                    >
+                                        Start Free Trial
+                                    </Link>
 
-                                    <div className="flex items-center gap-2 text-[#EC3186] font-medium">
-                                        <FaRocket />
-                                        Setup in Minutes
-                                    </div>
+                                    <p className="text-sm text-gray-500 text-center max-w-xs">
+                                        Cancel anytime. No hidden fees. Upgrade whenever you're ready.
+                                    </p>
 
                                 </div>
+
                             </div>
 
-                            {/* Right */}
-                            <Link
-                                to="/register"
-                                className="bg-[#EC3186] text-white px-8 py-4 rounded-full font-semibold whitespace-nowrap hover:scale-105 transition"
-                            >
-                                Start Free Trial
-                            </Link>
-
                         </div>
+
                     </div>
 
                 </div>
+
             </section>
 
             {/* ================= BENEFITS ================= */}
-            <section className="py-10 px-6 bg-[#fbe672]">
+            {/* ================= WHY CHOOSE PERKYYY ================= */}
 
-                {/* HEADING */}
-                <div className="max-w-3xl mx-auto text-center mb-14">
-                    <h2 className="text-3xl md:text-5xl font-bold">
-                        <span className="text-[#0B61FF]">Why Choose</span>{" "}
-                        <span className="text-[#EC3186]">Perkyy?</span>
-                    </h2>
+            <section className="py-12 px-16 relative overflow-hidden">
 
-                    <p className="text-gray-600 mt-4 text-lg">
-                        Everything you need to manage loyalty programs and grow your business efficiently.
-                    </p>
-                </div>
+                {/* Background Glow */}
 
-                {/* GRID */}
-                <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
-                    {benefits.map((b, i) => (
-                        <div
-                            key={i}
-                            className="bg-white rounded-3xl p-8 text-center shadow-md"
-                        >
-                            <div className="w-16 h-16 mx-auto mb-4 flex items-center justify-center rounded-full bg-[#EC3186]/10 text-[#EC3186]">
-                                {b.icon}
+                <div className="absolute top-0 left-0 w-96 h-96 bg-pink-400/10 rounded-full blur-[140px]" />
+                <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-400/10 rounded-full blur-[140px]" />
+
+                <div className="relative max-w-8xl mx-auto">
+
+                    {/* Heading */}
+
+                    <div className="text-center mb-16">
+
+
+                        <h2 className="mt-6 text-5xl font-bold text-[#1e1b4b]">
+
+                            Everything You Need To
+                            <br />
+
+                            Grow Customer Loyalty
+
+                        </h2>
+
+                        <p className="mt-5 text-xl text-gray-500 max-w-3xl mx-auto">
+                            Powerful loyalty tools, customer insights, automation, and rewards
+                            management—all in one modern platform.
+                        </p>
+
+                    </div>
+
+                    {/* Cards */}
+
+                    <div className="grid lg:grid-cols-3 gap-8">
+
+                        {benefits.map((b, i) => (
+
+                            <div
+                                key={i}
+                                className="
+          bg-gradient-to-br
+          from-pink-500
+          via-purple-700
+          to-blue-600
+          p-[1px]
+          rounded-[32px]
+          shadow-2xl
+          hover:scale-[1.03]
+          hover:shadow-purple-300/40
+          transition-all
+          duration-300
+          "
+                            >
+
+                                <div
+                                    className="
+            relative
+            bg-white/95
+            backdrop-blur-xl
+            rounded-[32px]
+            p-8
+            h-full
+            overflow-hidden
+            "
+                                >
+
+                                    {/* Decorative Glow */}
+
+                                    <div className="absolute -top-10 right-0 w-40 h-40 bg-pink-400/10 rounded-full blur-3xl" />
+
+                                    {/* Icon */}
+
+                                    <div
+                                        className="
+              w-20
+              h-20
+              rounded-3xl
+              bg-gradient-to-br
+              from-pink-500
+              via-purple-700
+              to-blue-600
+              flex
+              items-center
+              justify-center
+              text-white
+              shadow-xl
+              mb-8
+              "
+                                    >
+                                        {b.icon}
+                                    </div>
+
+                                    {/* Title */}
+
+                                    <h3 className="text-3xl font-bold text-[#1e1b4b]">
+
+                                        {b.title}
+
+                                    </h3>
+
+                                    {/* Description */}
+
+                                    <p className="mt-5 text-gray-500 text-lg leading-8">
+
+                                        {b.desc}
+
+                                    </p>
+
+
+
+                                </div>
+
                             </div>
-                            <h3 className="text-xl font-semibold text-[#103373]">{b.title}</h3>
-                            <p className="text-gray-600 mt-3">{b.desc}</p>
-                        </div>
-                    ))}
+
+                        ))}
+
+                    </div>
+
                 </div>
+
             </section>
 
 
             {/* ================= PRICING CARDS ================= */}
-            <section className="py-20 px-6">
+            <section className="py-20 px-6 relative overflow-hidden">
+
+                <div className="absolute top-0 left-0 w-96 h-96 bg-pink-400/10 rounded-full blur-[140px]" />
+                <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-400/10 rounded-full blur-[140px]" />
 
                 {/* HEADING */}
-                <div className="max-w-3xl mx-auto text-center mb-14">
+                <div className="max-w-3xl mx-auto text-center mb-10">
                     <h2 className="text-3xl md:text-5xl font-bold">
-                        <span className="text-[#EC3186]">Pricing Plans</span>
+                        <span className="text-[#1e1b4b]">Pricing Plans</span>
                     </h2>
 
-                    <p className="text-gray-600 mt-4 text-lg">
+                    <p className="text-gray-500 mt-4 text-lg">
                         Choose the plan that fits your business needs and scale as you grow.
                     </p>
                 </div>
@@ -329,75 +758,105 @@ const Pricing = () => {
                     {plans.map((plan, index) => (
                         <div
                             key={index}
-                            className={`rounded-[30px] shadow-lg overflow-hidden hover:scale-105 transition ${plan.name === "Enterprise"
-                                ? "bg-gradient-to-r from-[#ff7cb7] to-[#EC3186] text-white"
-                                : "bg-white"
-                                }`}
+                            className={`
+bg-gradient-to-br
+from-pink-500
+via-purple-700
+to-blue-600
+p-[1px]
+rounded-[30px]
+shadow-2xl
+hover:shadow-purple-300/40
+hover:scale-[1.03]
+transition-all
+duration-300
+`}
                         >
-                            {/* HEADER */}
                             <div
-                                className={`m-4 rounded-2xl px-6 py-3 ${plan.name === "Enterprise"
-                                    ? "bg-white text-[#EC3186]"
-                                    : "bg-gradient-to-r from-[#ff7cb7] to-[#EC3186] text-white"
-                                    }`}
+                                className="
+    bg-white/95
+    backdrop-blur-xl
+    rounded-[30px]
+    h-full
+    overflow-hidden
+    relative
+    "
                             >
-                                <h3 className="text-xl font-bold text-center">{plan.name}</h3>
-                            </div>
 
-                            {/* PRICE */}
-                            <div className="text-center mt-2">
-                                <p className="text-3xl font-bold">
-                                    ₱{plan.monthlyPrice.toLocaleString()}
-                                </p>
-                                <p className="text-sm text-gray-500">per month</p>
-
-                                <div className="flex justify-center mt-3 text-sm">
-                                    <p className="text-green-600 font-semibold">
-                                        ₱{plan.yearlyPrice.toLocaleString()}/year -
-                                    </p>
-                                    <p className="text-green-500">
-                                        Save ₱{plan.yearlySave.toLocaleString()}
-                                    </p>
+                                <div className="absolute -top-12 right-0 w-40 h-40 bg-pink-400/10 rounded-full blur-3xl"></div>
+                                {/* HEADER */}
+                                <div
+                                    className="
+m-4
+rounded-2xl
+px-6
+py-2.5
+bg-gradient-to-r
+from-pink-500
+via-purple-700
+to-blue-600
+text-white
+shadow-lg
+"
+                                >
+                                    <h3 className="text-xl font-bold text-center">{plan.name}</h3>
                                 </div>
-                            </div>
 
-                            {/* FEATURES */}
-                            <div className="px-6 py-4">
-                                <ul className="space-y-2">
-                                    {plan.features.map((f, i) => (
-                                        <li key={i} className="flex gap-2 items-start">
-                                            <Check
-                                                className={`w-5 h-5 mt-1 ${plan.name === "Enterprise"
-                                                    ? "text-white"
-                                                    : "text-[#EC3186]"
-                                                    }`}
-                                            />
-                                            <span className="text-sm">{f}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
+                                {/* PRICE */}
+                                <div className="text-center ">
+                                    <p className="text-4xl font-bold text-[#1e1b4b]">
+                                        ₱{plan.monthlyPrice.toLocaleString()}
+                                    </p>
+                                   
 
-                            {/* CTA Button */}
-                            <div className="px-6 py-6 flex justify-center">
-                                <NeonGradientButton
-                                    label={plan.name === "Enterprise Plan" ? "Contact Us" : "Select Plan"}
-                                    onClick={() => {
-                                        if (plan.name === "Enterprise Plan") {
-                                            navigate("/contact");
-                                        } else {
-                                            navigate("/pricing");
-                                        }
-                                    }}
-                                    rounded="full"
-                                    customColors={{
-                                        from: "#ff7cb7ff",
-                                        via: "#EC3186",
-                                        to: "#ff7cb7ff",
-                                        shadow: "#EC3186",
-                                    }}
-                                    className="px-6 sm:px-8 py-4 sm:py-3 w-full sm:w-auto text-lg sm:text-xl"
-                                />
+                                    <div className="flex justify-center mt-2 text-sm">
+                                        <p className="text-green-600 font-semibold">
+                                            ₱{plan.yearlyPrice.toLocaleString()}/year -
+                                        </p>
+                                        <p className="text-green-500">
+                                            Save ₱{plan.yearlySave.toLocaleString()}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                {/* FEATURES */}
+                                <div className="px-6 py-2">
+                                    <ul className="space-y-2">
+                                        {plan.features.map((f, i) => (
+                                            <li key={i} className="flex gap-2 items-start">
+                                                <Check
+                                                    className={`w-5 h-5 mt-1 ${plan.name === "Enterprise"
+                                                        ? "text-white"
+                                                        : "text-[#EC3186]"
+                                                        }`}
+                                                />
+                                                <span className="text-sm">{f}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+
+                                {/* CTA Button */}
+                                <div className="px-6 py-6 flex justify-center border-t border-purple-100">
+                                    <NeonGradientButton
+                                        label={plan.name === "Enterprise Plan" ? "Contact Us" : "Select Plan"}
+                                        onClick={() => {
+                                            if (plan.name === "Enterprise Plan") {
+                                                navigate("/contact");
+                                            } else {
+                                                navigate("/pricing");
+                                            }
+                                        }}
+                                        rounded="full"
+                                        customColors={{
+                                            from: "#ff7cb7ff",
+                                            via: "#EC3186",
+                                            to: "#ff7cb7ff",
+                                            shadow: "#EC3186",
+                                        }}
+                                        className="px-6 sm:px-8 py-4 sm:py-3 w-full sm:w-auto text-lg sm:text-xl"
+                                    />
+                                </div>
                             </div>
                         </div>
                     ))}
@@ -406,169 +865,506 @@ const Pricing = () => {
             </section>
 
             {/* ================= HOW TO PURCHASE ================= */}
-            <section className="py-24 px-6 bg-[#fbe672]">
+{/* ================= HOW TO GET STARTED ================= */}
 
-                {/* HEADING */}
-                <div className="text-center max-w-3xl mx-auto mb-16">
-                    <h2 className="text-3xl md:text-5xl font-bold">
-                        <span className="text-[#0B61FF]">How to</span>{" "}
-                        <span className="text-[#EC3186]">Get Started</span>
-                    </h2>
+<section className="py-2 px-6 relative overflow-hidden">
 
-                    <p className="text-gray-600 mt-4 text-lg">
-                        Start using Perkyy in just a few simple steps and grow your business faster.
-                    </p>
-                </div>
+    {/* Background Glow */}
 
-                {/* STEPS */}
-                <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-10">
+    <div className="absolute top-0 left-0 w-96 h-96 bg-pink-400/10 rounded-full blur-[140px]" />
+    <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-400/10 rounded-full blur-[140px]" />
 
-                    {[
-                        {
-                            title: "Choose Your Plan",
-                            desc: "Select the pricing plan that best fits your business size and goals.",
-                        },
-                        {
-                            title: "Register & Setup",
-                            desc: "Create your account, verify your business, and set up your loyalty program.",
-                        },
-                        {
-                            title: "Start Growing",
-                            desc: "Launch campaigns, engage customers, and increase repeat sales instantly.",
-                        },
-                    ].map((step, i) => (
-                        <div
-                            key={i}
-                            className="bg-white rounded-3xl p-8 text-center shadow-md hover:scale-[1.03] transition"
-                        >
-                            {/* STEP NUMBER */}
-                            <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-gradient-to-r from-[#ff7cb7] to-[#EC3186] text-white flex items-center justify-center text-xl font-bold shadow-lg">
-                                {i + 1}
-                            </div>
+    <div className="relative max-w-7xl mx-auto">
 
-                            {/* TITLE */}
-                            <h3 className="text-xl font-semibold text-[#103373]">
-                                {step.title}
-                            </h3>
+        {/* Heading */}
 
-                            {/* DESCRIPTION */}
-                            <p className="text-gray-600 mt-3 text-sm md:text-base">
-                                {step.desc}
-                            </p>
-                        </div>
-                    ))}
+        <div className="text-center max-w-4xl mx-auto mb-12">
 
-                </div>
+            <h2 className="mt-6 text-5xl font-bold text-[#1e1b4b]">
 
-            </section>
+                Get Started
+                <br />
 
-            {/* ================= TESTIMONIALS ================= */}
-            {/* ================= TESTIMONIALS ================= */}
-            <section className="py-24 px-6 bg-[#fcd600] overflow-hidden">
+                In Just 3 Simple Steps
 
-                {/* HEADING */}
-                <div className="text-center max-w-3xl mx-auto mb-16">
-                    <h2 className="text-3xl md:text-5xl font-bold">
-                        <span className="text-[#0B61FF]">What Businesses</span>{" "}
-                        <span className="text-[#EC3186]">Love</span>
-                    </h2>
+            </h2>
 
-                    <p className="text-gray-700 mt-4 text-lg">
-                        Real results from businesses using Perkyy.
-                    </p>
-                </div>
+            <p className="mt-6 text-xl text-gray-500 leading-9">
+                Launch your loyalty program in minutes with our simple onboarding process.
+            </p>
 
-                {/* SLIDER */}
+        </div>
+
+        {/* Cards */}
+
+        <div className="grid lg:grid-cols-3 gap-10 pb-6">
+
+            {[
+                {
+                    title: "Choose Your Plan",
+                    desc: "Select the pricing plan that best fits your business size and future growth.",
+                },
+                {
+                    title: "Register & Setup",
+                    desc: "Create your account, verify your business and configure your loyalty program.",
+                },
+                {
+                    title: "Start Growing",
+                    desc: "Launch your campaigns, engage customers and increase repeat sales instantly.",
+                },
+            ].map((step, i) => (
+
                 <div
-                    ref={scrollRef}
-                    className="flex gap-6 overflow-x-hidden "
+                    key={i}
+                    className="
+                    bg-gradient-to-br
+                    from-pink-500
+                    via-purple-700
+                    to-blue-600
+                    p-[1px]
+                    rounded-[32px]
+                    shadow-2xl
+                    hover:shadow-purple-300/40
+                    hover:scale-[1.03]
+                    transition-all
+                    duration-300
+                    "
                 >
-                    {[...testimonials, ...testimonials].map((t, i) => (
-                        <div
-                            key={i}
-                            className="min-w-[320px] md:min-w-[420px] bg-white/40 backdrop-blur-lg rounded-3xl p-6 shadow-lg inline-block whitespace-normal break-words"
-                        >
 
-                            {/* STARS */}
-                            <div className="flex gap-1 mb-3 text-[#EC3186]">
-                                {[...Array(5)].map((_, i) => (
-                                    <Star key={i} size={16} fill="#EC3186" />
+                    <div
+                        className="
+                        relative
+                        bg-white/95
+                        backdrop-blur-xl
+                        rounded-[32px]
+                        p-8
+                        h-full
+                        overflow-hidden
+                        "
+                    >
+
+                        {/* Glow */}
+
+                        <div className="absolute -top-12 right-0 w-44 h-44 bg-pink-400/10 rounded-full blur-3xl"></div>
+
+                        <div className="absolute bottom-0 left-0 w-40 h-40 bg-blue-400/10 rounded-full blur-3xl"></div>
+
+                        {/* Step */}
+
+                        <div
+                            className="
+                            inline-flex
+                            px-4
+                            py-2
+                            rounded-full
+                            bg-gradient-to-r
+                            from-pink-50
+                            via-purple-50
+                            to-blue-50
+                            border
+                            border-purple-100
+                            text-[#EC3186]
+                            text-sm
+                            font-semibold
+                            mb-6
+                            "
+                        >
+                            Step {i + 1}
+                        </div>
+
+                        {/* Title */}
+
+                        <h3 className="text-3xl font-bold text-[#1e1b4b]">
+
+                            {step.title}
+
+                        </h3>
+
+                        {/* Description */}
+
+                        <p className="mt-6 text-lg leading-8 text-gray-500">
+
+                            {step.desc}
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            ))}
+
+        </div>
+
+    </div>
+
+</section>
+
+           
+         
+{/* ================= WHAT BUSINESSES LOVE ================= */}
+
+<section className="pt-12 px-6 relative overflow-hidden">
+
+    {/* Background Glow */}
+
+    <div className="absolute top-0 left-0 w-96 h-96 bg-pink-400/10 rounded-full blur-[140px]" />
+    <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-400/10 rounded-full blur-[140px]" />
+
+    <div className="relative max-w-8xl mx-auto">
+
+        {/* Heading */}
+
+        <div className="text-center max-w-4xl mx-auto mb-8">
+            <h2 className="mt-6 text-5xl font-bold text-[#1e1b4b]">
+                What Businesses Love
+            </h2>
+
+            <p className="mt-5 text-xl text-gray-500 max-w-3xl mx-auto">
+                Real stories from merchants who are growing faster with Perkyyy.
+            </p>
+
+        </div>
+
+        {/* Slider */}
+
+        <div
+            ref={scrollRef}
+            className="flex gap-8 overflow-x-hidden py-12"
+        >
+
+            {[...testimonials, ...testimonials].map((t, i) => (
+
+                <div
+                    key={i}
+                    className="
+                    min-w-[350px]
+                    md:min-w-[430px]
+                    bg-gradient-to-br
+                    from-pink-500
+                    via-purple-700
+                    to-blue-600
+                    p-[1px]
+                    rounded-[32px]
+                    shadow-2xl
+                    hover:scale-[1.02]
+                    hover:shadow-purple-300/40
+                    transition-all
+                    duration-300
+                    "
+                >
+
+                    <div
+                        className="
+                        relative
+                        bg-white/95
+                        backdrop-blur-xl
+                        rounded-[32px]
+                        p-8
+                        h-full
+                        overflow-hidden
+                        "
+                    >
+
+                        {/* Glow */}
+
+                        <div className="absolute -top-10 right-0 w-44 h-44 bg-pink-400/10 rounded-full blur-3xl"></div>
+
+                        <div className="absolute bottom-0 left-0 w-44 h-44 bg-blue-400/10 rounded-full blur-3xl"></div>
+
+                        {/* Rating */}
+
+                        <div className="flex items-center justify-between mb-8">
+
+                            <div className="flex gap-1">
+
+                                {[...Array(5)].map((_, index) => (
+
+                                    <Star
+                                        key={index}
+                                        size={18}
+                                        fill="#EC3186"
+                                        className="text-[#EC3186]"
+                                    />
+
                                 ))}
+
                             </div>
 
-                            {/* TEXT */}
-                            <p className="text-gray-800 text-base leading-relaxed break-words">
-                                “{t.text}”
-                            </p>
+                            <span
+                                className="
+                                px-4
+                                py-2
+                                rounded-full
+                                bg-gradient-to-r
+                                from-pink-100
+                                via-purple-100
+                                to-blue-100
+                                text-[#EC3186]
+                                text-sm
+                                font-semibold
+                                "
+                            >
+                                Verified Review
+                            </span>
 
-                            {/* USER */}
-                            <div className="mt-6 flex items-center justify-between">
+                        </div>
 
-                                <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 rounded-full bg-[#EC3186]/20 flex items-center justify-center text-[#EC3186] font-bold">
-                                        {t.name.charAt(0)}
-                                    </div>
+                        {/* Quote */}
 
-                                    <div>
-                                        <p className="font-semibold text-[#103373]">{t.name}</p>
-                                        <p className="text-sm text-gray-500">{t.role}</p>
-                                    </div>
+                        <p className="text-lg leading-9 text-gray-600 italic min-h-[60px]">
+                            "{t.text}"
+                        </p>
+
+                        {/* Divider */}
+
+                        <div className="border-t border-purple-100 my-8"></div>
+
+                        {/* User */}
+
+                        <div className="flex justify-between items-center">
+
+                            <div className="flex items-center gap-4">
+
+                                <div
+                                    className="
+                                    w-16
+                                    h-16
+                                    rounded-2xl
+                                    bg-gradient-to-br
+                                    from-pink-500
+                                    via-purple-700
+                                    to-blue-600
+                                    flex
+                                    items-center
+                                    justify-center
+                                    text-white
+                                    text-2xl
+                                    font-bold
+                                    shadow-xl
+                                    "
+                                >
+                                    {t.name.charAt(0)}
                                 </div>
+
+                                <div>
+
+                                    <h4 className="text-xl font-bold text-[#1e1b4b]">
+                                        {t.name}
+                                    </h4>
+
+                                    <p className="text-gray-500">
+                                        {t.role}
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div
+                                className="
+                                w-16
+                                h-16
+                                rounded-2xl
+                                bg-gradient-to-r
+                                from-pink-50
+                                via-purple-50
+                                to-blue-50
+                                border
+                                border-purple-100
+                                flex
+                                items-center
+                                justify-center
+                                "
+                            >
 
                                 <img
                                     src={t.logo}
                                     alt="company"
                                     className="w-10 h-10 object-contain"
                                 />
+
                             </div>
 
                         </div>
-                    ))}
-                </div>
-
-            </section>
-
-            {/* ================= CTA ================= */}
-            <section className="relative py-24 px-6 bg-[#fcd600] overflow-hidden text-center">
-
-                {/* BACKGROUND GLOW */}
-                <div className="absolute inset-0 flex justify-center items-center pointer-events-none">
-                    <div className="w-[400px] h-[400px] bg-[#EC3186]/20 blur-3xl rounded-full"></div>
-                </div>
-
-                <div className="relative z-10 max-w-3xl mx-auto">
-
-                    {/* HEADING */}
-                    <h2 className="text-3xl md:text-5xl font-bold text-[#EC3186] leading-tight">
-                        Ready to Grow Your Business?
-                    </h2>
-
-                    {/* SUBTEXT */}
-                    <p className="mt-4 text-lg md:text-xl text-[#153571]">
-                        Join hundreds of businesses using Perkyy to boost customer loyalty and increase revenue.
-                    </p>
-
-                    {/* CTA BUTTONS */}
-                    <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-
-                        <a
-                            href="mailto:sales@perkyyy.com?subject=Perkyyy Enterprise Inquiry"
-                            className="px-10 py-5 bg-[#EC3186] text-white rounded-full text-lg font-semibold flex items-center gap-2 hover:scale-105 transition shadow-lg"
-                        >
-                            Contact Us <ArrowRight size={20} />
-                        </a>
-
-                        <Link
-                            to="/contact"
-                            className="px-8 py-5 border-2 border-[#EC3186] text-[#EC3186] rounded-full text-lg font-semibold hover:bg-[#EC3186] hover:text-white transition"
-                        >
-                            Talk to Sales
-                        </Link>
 
                     </div>
 
                 </div>
-            </section>
+
+            ))}
+
+        </div>
+
+    </div>
+
+</section>
+
+           
+{/* ================= CTA ================= */}
+
+<section className="py-24 px-12 relative overflow-hidden">
+
+    {/* Background Glow */}
+
+    <div className="absolute top-0 left-0 w-96 h-96 bg-pink-400/10 rounded-full blur-[140px]" />
+    <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-400/10 rounded-full blur-[140px]" />
+
+    <div className="relative max-w-8xl mx-auto">
+
+        <div
+            className="
+            bg-gradient-to-br
+            from-pink-500
+            via-purple-700
+            to-blue-600
+            p-[1px]
+            rounded-[36px]
+            shadow-2xl
+            "
+        >
+
+            <div
+                className="
+                relative
+                bg-white/95
+                backdrop-blur-xl
+                rounded-[36px]
+                overflow-hidden
+                px-10
+                py-16
+                text-center
+                "
+            >
+
+                {/* Decorative Glow */}
+
+                <div className="absolute -top-20 left-0 w-80 h-80 bg-pink-400/10 rounded-full blur-[120px]" />
+
+                <div className="absolute -bottom-20 right-0 w-80 h-80 bg-blue-400/10 rounded-full blur-[120px]" />
+
+            
+
+                {/* Heading */}
+
+                <h2 className=" text-5xl font-bold text-[#1e1b4b] leading-tight">
+
+                    Ready to Grow
+                    <br />
+
+                    Your Business?
+
+                </h2>
+
+                {/* Description */}
+
+                <p className="mt-6 text-xl text-gray-500 leading-9 max-w-3xl mx-auto">
+
+                    Join hundreds of businesses using Perkyyy to increase
+                    customer loyalty, improve repeat visits, and grow revenue
+                    with an all-in-one loyalty platform.
+
+                </p>
+
+                {/* Buttons */}
+
+                <div className="mt-12 flex flex-col sm:flex-row justify-center gap-5">
+
+                    <a
+                        href="mailto:sales@perkyyy.com?subject=Perkyyy Enterprise Inquiry"
+                        className="
+                        px-10
+                        py-4
+                        rounded-2xl
+                        font-semibold
+                        text-lg
+                        text-white
+                        bg-gradient-to-r
+                        from-pink-500
+                        via-purple-700
+                        to-blue-600
+                        shadow-xl
+                        hover:scale-105
+                        transition-all
+                        "
+                    >
+                        Contact Us
+                    </a>
+
+                    <Link
+                        to="/contact"
+                        className="
+                        px-10
+                        py-4
+                        rounded-2xl
+                        font-semibold
+                        text-lg
+                        border-2
+                        border-purple-200
+                        bg-gradient-to-r
+                        from-pink-50
+                        via-purple-50
+                        to-blue-50
+                        text-[#1e1b4b]
+                        hover:shadow-lg
+                        hover:scale-105
+                        transition-all
+                        "
+                    >
+                        Talk to Sales
+                    </Link>
+
+                </div>
+
+                {/* Bottom Stats */}
+
+                <div className="mt-14 grid grid-cols-3 gap-6">
+
+                    <div>
+
+                        <h3 className="text-4xl font-black text-[#EC3186]">
+                            500+
+                        </h3>
+
+                        <p className="text-gray-500">
+                            Businesses
+                        </p>
+
+                    </div>
+
+                    <div>
+
+                        <h3 className="text-4xl font-black text-[#2563EB]">
+                            50K+
+                        </h3>
+
+                        <p className="text-gray-500">
+                            Members
+                        </p>
+
+                    </div>
+
+                    <div>
+
+                        <h3 className="text-4xl font-black text-[#7C3AED]">
+                            99%
+                        </h3>
+
+                        <p className="text-gray-500">
+                            Satisfaction
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
         </div>
     );
 };
